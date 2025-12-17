@@ -39,7 +39,11 @@ public abstract class AbstractPrint extends AbstractInst {
     protected void verifyInst(DecacCompiler compiler, EnvironmentExp localEnv,
             ClassDefinition currentClass, Type returnType)
             throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+        // throw new UnsupportedOperationException("not yet implemented");
+        // A FAIRE : AbstractPrint verifier que ca marche
+        for (AbstractExpr expr : arguments.getList()) {
+            expr.verifyExpr(compiler, localEnv, currentClass);
+        }
     }
 
     @Override
