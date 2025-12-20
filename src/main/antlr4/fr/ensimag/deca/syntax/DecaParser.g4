@@ -106,20 +106,31 @@ list_inst returns[ListInst tree]
 inst returns[AbstractInst tree]
     : e1=expr SEMI {
             assert($e1.tree != null);
+            $tree = $e1.tree;
         }
     | SEMI {
+        $tree = new NoOperation();
+        setLocation($tree,$SEMI);
         }
     | PRINT OPARENT list_expr CPARENT SEMI {
             assert($list_expr.tree != null);
+            $tree = new Print(false,$list_expr.tree);
+            setLocation($tree,$PRINT);
         }
     | PRINTLN OPARENT list_expr CPARENT SEMI {
             assert($list_expr.tree != null);
+            $tree = new Print(false,$list_expr.tree);
+            setLocation($tree,$PRINTLN);
         }
     | PRINTX OPARENT list_expr CPARENT SEMI {
             assert($list_expr.tree != null);
+            $tree = new Print(true, $list_expr.tree);
+            setLocation($tree,$PRINTX);
         }
     | PRINTLNX OPARENT list_expr CPARENT SEMI {
             assert($list_expr.tree != null);
+            $tree = new Print(true, $list_expr.tree);
+            setLocation($tree,$PRINTLNX);
         }
     | if_then_else {
             assert($if_then_else.tree != null);
@@ -148,6 +159,7 @@ if_then_else returns[IfThenElse tree]
 
 list_expr returns[ListExpr tree]
 @init   {
+    $tree = new ListExpr();
         }
     : (e1=expr {
         }
@@ -338,9 +350,11 @@ type returns[AbstractIdentifier tree]
 literal returns[AbstractExpr tree]
     : INT {
         }
-    | fd=FLOAT {
+    | fd=FLOAT {      
         }
     | STRING {
+        $tree = new StringLiteral($STRING.getText());
+        setLocation($tree,$STRING);
         }
     | TRUE {
         }
