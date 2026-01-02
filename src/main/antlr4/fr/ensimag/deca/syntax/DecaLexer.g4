@@ -62,7 +62,7 @@ fragment LETTER : ('a' .. 'z') | ('A' .. 'Z') ;
 fragment DIGIT : '0' .. '9';
 IDENT : (LETTER | '$' | '_')(LETTER | DIGIT | '$' | '_')* ;
 fragment STRING_CAR : ~["\\\r\n] ;
-STRING : '"' ( STRING_CAR | '\\"' | '\\\\' )* '"' ;
+STRING : '"' ( STRING_CAR | '\\"' | '\\\\' )* '"' { setText(getText().substring(1, getText().length()-1)); };
 MULTI_LINE_STRING : '"' (STRING_CAR + EOL + '\\"' + '\\\\')*'"' ;
 fragment POSITIVE_DIGIT : '1' ..  '9';
 INT :'0' | POSITIVE_DIGIT DIGIT*;
