@@ -3,10 +3,13 @@
 //
 // Resultats:
 //    Hello
+//    World
 //
 // Historique:
 //    cree le 01/01/2026
 
 {
         println("Hello");
+        println("World");
+
 }
