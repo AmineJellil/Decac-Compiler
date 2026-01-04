@@ -28,6 +28,7 @@ public class StringLiteral extends AbstractStringLiteral {
 
     public StringLiteral(String value) {
         Validate.notNull(value);
+        System.out.print(value);
         this.value = value;
     }
 
