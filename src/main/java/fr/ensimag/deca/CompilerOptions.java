@@ -90,7 +90,6 @@ public class CompilerOptions {
                     case "-w": warnings = true; break;
 
                     default:
-                        displayUsage();
                         throw new CLIException("Erreur: Option inconnu "+arg);
                 }
             }
