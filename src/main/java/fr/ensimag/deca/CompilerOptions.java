@@ -39,11 +39,71 @@ public class CompilerOptions {
     private int debug = 0;
     private boolean parallel = false;
     private boolean printBanner = false;
+    private boolean parse = false; // -p
+    private boolean verification = false; // -v
+    private boolean noCheck = false; // -n
+    private int registers = 0; // -r X
+    private boolean warnings = false; // -w
+
     private List<File> sourceFiles = new ArrayList<File>();
 
     
     public void parseArgs(String[] args) throws CLIException {
         // A FAIRE : parcourir args pour positionner les options correctement.
+        for(int i =0; i< args.length; i++){
+            String arg = args[i];
+
+            if(arg.charAt(0)!='-'){
+                sourceFiles.add(new File(arg));
+            }else{
+                switch (arg){
+                    case "-b": printBanner = true; break;
+
+                    case "-P": parallel = true; break;
+                    
+                    case "-p": parse = true; break;
+
+                    case "-v": verification = true; break;
+
+                    case "-n": noCheck = true; break;
+
+                    case "-r":
+                        if(i+1>=args.length){
+                            throw new CLIException("Erreur usage: -r X (4 <= X <= 16");
+                        }
+                        String rX = args[i++];
+                        int x;
+                        try{
+                            x = Integer.parseInt(rX);
+                        }catch (NumberFormatException e) {
+                            throw new CLIException("Erreur usage: -r X (4 <= X <= 16");
+                        }
+
+                        if (x < 4 || x > 16) {
+                            throw new CLIException("Erreur usage: -r X (4 <= X <= 16");
+                        }
+                        registers = x;
+                        break;
+                    
+                    case "-d": debug++; break;
+
+                    case "-w": warnings = true; break;
+
+                    default:
+                        throw new CLIException("Erreur: Option inconnu "+arg);
+                }
+            }
+        }
+
+        if(printBanner){ //Option -b doit etre seul
+            if((debug >0) || parallel || parse || verification || noCheck || (registers>0) || warnings || (sourceFiles.size()>0)){
+                throw new CLIException("Erreur: l'option -b doit etre seul");
+            }
+        }
+        if(parse || verification){
+            throw new CLIException("Erreur: Les options'-p' et '-v' sont incompatibles");
+        }
+        
         Logger logger = Logger.getRootLogger();
         // map command-line debug option to log4j's level.
         switch (getDebug()) {
