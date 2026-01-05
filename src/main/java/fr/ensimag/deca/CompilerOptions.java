@@ -54,7 +54,12 @@ public class CompilerOptions {
             String arg = args[i];
 
             if(arg.charAt(0)!='-'){
-                sourceFiles.add(new File(arg));
+                if (!arg.endsWith(".deca")) {
+                    throw new CLIException("Erreur: fichier doit etre .deca " + arg);
+                }
+                if(!sourceFiles.contains(new File(arg))){
+                    sourceFiles.add(new File(arg));
+                }
             }else{
                 switch (arg){
                     case "-b": printBanner = true; break;
