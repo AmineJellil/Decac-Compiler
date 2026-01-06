@@ -47,7 +47,12 @@ public class Main extends AbstractMain {
 
     @Override
     protected void codeGenMain(DecacCompiler compiler) {
+        compiler.addComment("Variables declarations:");
+        
         // A FAIRE: traiter les déclarations de variables.
+        for( AbstractDeclVar dv : declVariables.getList()){
+
+        }
         compiler.addComment("Beginning of main instructions:");
         insts.codeGenListInst(compiler);
     }
@@ -72,5 +77,9 @@ public class Main extends AbstractMain {
     protected void prettyPrintChildren(PrintStream s, String prefix) {
         declVariables.prettyPrint(s, prefix, false);
         insts.prettyPrint(s, prefix, true);
+    }
+
+    public int getNbVariables() {
+        return declVariables.size();
     }
 }

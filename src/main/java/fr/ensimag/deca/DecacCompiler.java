@@ -20,7 +20,7 @@ import java.io.PrintStream;
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
 import org.apache.log4j.Logger;
-
+import fr.ensimag.ima.pseudocode.Line;
 /**
  * Decac compiler instance.
  *
@@ -105,6 +105,16 @@ public class DecacCompiler {
         program.addInstruction(instruction, comment);
     }
     
+    public void addFirst(Instruction i) {
+        program.addFirst(i);
+    }
+    public void addFirst(Instruction i, String comment) {
+        program.addFirst(i, comment);
+    }
+    public void addFirstComment(String comment) {
+        program.addFirst(new Line(comment));
+    }
+
     /**
      * @see 
      * fr.ensimag.ima.pseudocode.IMAProgram#display()
@@ -200,9 +210,9 @@ public class DecacCompiler {
             return false;
         }
 
-        addComment("start main program");
+        //addComment("start main program");
         prog.codeGenProgram(this);
-        addComment("end main program");
+        //addComment("end main program");
         LOG.debug("Generated assembly code:" + nl + program.display());
         LOG.info("Output file assembly file is: " + destName);
 
