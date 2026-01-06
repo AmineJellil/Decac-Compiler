@@ -189,7 +189,10 @@ public class DecacCompiler {
             return true;
         }
         assert(prog.checkAllLocations());
-
+        if(compilerOptions.getParse()){
+            prog.decompile(out);
+            return false;
+        }
 
         prog.verifyProgram(this);
         assert(prog.checkAllDecorations());

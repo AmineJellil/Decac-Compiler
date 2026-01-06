@@ -38,10 +38,9 @@ public class DecacMain {
             System.exit(0);
         }
         if (options.getSourceFiles().isEmpty()) {
-            throw new UnsupportedOperationException("decac without argument not yet implemented");
-        }
-        if(options.getParse()){ //-p
-            throw new UnsupportedOperationException("decac -p not yet implemented");
+            //throw new UnsupportedOperationException("decac without argument not yet implemented");
+            options.displayUsage();
+            System.exit(0);
         }
         if(options.getNoCheck()){ //-n
             throw new UnsupportedOperationException("decac -n not yet implemented");
