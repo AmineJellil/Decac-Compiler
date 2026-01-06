@@ -1,6 +1,7 @@
 package fr.ensimag.deca.tree;
 
 import fr.ensimag.deca.context.Type;
+import fr.ensimag.deca.context.TypeDefinition;
 import fr.ensimag.deca.context.ClassType;
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
@@ -176,7 +177,26 @@ public class Identifier extends AbstractIdentifier {
      */
     @Override
     public Type verifyType(DecacCompiler compiler) throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+
+        //throw new UnsupportedOperationException("not yet implemented");
+
+        //On chcerche le typedefinition courant
+        TypeDefinition typeDefinition = compiler.environmentType.defOfType(getName());
+
+        if (typeDefinition == null){
+            throw new ContextualError("Type null", getLocation());
+        }
+        else{
+            //mise a jour de la definition
+            setDefinition(typeDefinition);
+
+            // mise a jour du type (AbstractExpr)
+            setType(typeDefinition.getType());
+
+            //return le type
+            return typeDefinition.getType();
+
+        }
     }
     
     
