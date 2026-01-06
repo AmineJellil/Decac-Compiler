@@ -1,10 +1,8 @@
 package fr.ensimag.deca.tree;
-
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import org.apache.log4j.Logger;
-
 /**
  *
  * @author gl55
@@ -20,7 +18,6 @@ public class ListDeclClass extends TreeList<AbstractDeclClass> {
             s.println();
         }
     }
-
     /**
      * Pass 1 of [SyntaxeContextuelle]
      */
@@ -29,7 +26,6 @@ public class ListDeclClass extends TreeList<AbstractDeclClass> {
         // throw new UnsupportedOperationException("not yet implemented");
         LOG.debug("verify listClass: end");
     }
-
     /**
      * Pass 2 of [SyntaxeContextuelle]
      */
@@ -43,6 +39,5 @@ public class ListDeclClass extends TreeList<AbstractDeclClass> {
     public void verifyListClassBody(DecacCompiler compiler) throws ContextualError {
         throw new UnsupportedOperationException("not yet implemented");
     }
-
-
 }
+

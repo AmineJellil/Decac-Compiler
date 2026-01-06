@@ -30,7 +30,12 @@ public class ListInst extends TreeList<AbstractInst> {
         // throw new UnsupportedOperationException("not yet implemented");
         // A FAIRE : ListInst verifier que ca marche
         for (AbstractInst inst : this.getList()) {
-            inst.verifyInst(compiler, localEnv, currentClass, returnType);
+            try {
+                inst.verifyInst(compiler, localEnv, currentClass, returnType);
+            } catch (ContextualError ex) {
+                // A FAIRE : refaire les messages d'erreurs
+                // LOG.fatal("verify Inst");
+            }
         }
     }
 

@@ -33,7 +33,11 @@ public class Main extends AbstractMain {
         EnvironmentExp localEnv = null;
         ClassDefinition localClass = null;
         // this.declVariables.verifyListDeclVariable(compiler);
-        this.insts.verifyListInst(compiler, localEnv, localClass, compiler.environmentType.VOID);
+        try {
+            this.insts.verifyListInst(compiler, localEnv, localClass, compiler.environmentType.VOID);
+        } catch (ContextualError ex) {
+            LOG.fatal("verify Main: context error", ex);
+        }
         // A FAIRE: Appeler méthodes "verify*" de ListDeclVarSet et ListInst.
         // Vous avez le droit de changer le profil fourni pour ces méthodes
         // (mais ce n'est à priori pas nécessaire).

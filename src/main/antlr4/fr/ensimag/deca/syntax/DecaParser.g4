@@ -361,7 +361,7 @@ type returns[AbstractIdentifier tree]
 literal returns[AbstractExpr tree]
     : INT {
         }
-    | fd=FLOAT {      
+    | fd=FLOAT {
         }
     | STRING {
         $tree = new StringLiteral($STRING.getText());
