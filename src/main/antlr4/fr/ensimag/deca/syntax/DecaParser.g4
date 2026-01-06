@@ -180,6 +180,7 @@ list_expr returns[ListExpr tree]
         $tree.add($e1.tree);
         }
        (COMMA e2=expr {
+       $tree.add($e2.tree);
         }
        )* )?
     ;
@@ -365,7 +366,7 @@ primary_expr returns[AbstractExpr tree]
     | m=ident OPARENT args=list_expr CPARENT {
             assert($args.tree != null);
             assert($m.tree != null);
-            // @Oussama : TODO : expression avec appel de fonction
+            // @Oussama : TODO : Programme avec objets - expression avec appel de fonction
         }
     | OPARENT expr CPARENT {
             assert($expr.tree != null);
