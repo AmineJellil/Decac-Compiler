@@ -67,13 +67,13 @@ MULTI_LINE_STRING : '"' (STRING_CAR + EOL + '\\"' + '\\\\')*'"' ;
 fragment POSITIVE_DIGIT : '1' ..  '9';
 INT :'0' | POSITIVE_DIGIT DIGIT*;
 fragment NUM : DIGIT+;
-fragment SIGN : '+' | '-' | '_';
-fragment EXP : ('E' + 'e') SIGN NUM ;
+fragment SIGN : ('+' | '-')?;
+fragment EXP : ('E' | 'e') SIGN NUM ;
 fragment DEC : NUM '.' NUM ;
-fragment FLOATDEC : (DEC | DEC EXP) ('F' | 'f' | '_') ;
+fragment FLOATDEC : (DEC | DEC EXP) ('F' | 'f')? ;
 fragment DIGITHEX : ('0' .. '9') | ('A' .. 'F') | ('a' .. 'f') ;
 fragment NUMHEX: DIGITHEX+ ;
-fragment FLOATHEX : ('0x' | '0X') NUMHEX '.' NUMHEX ('P' | 'p') SIGN NUM ('F' | 'f' | '_');
+fragment FLOATHEX : ('0x' | '0X') NUMHEX '.' NUMHEX ('P' | 'p') SIGN NUM ('F' | 'f')?;
 FLOAT : FLOATDEC | FLOATHEX;
 
 ESPACE : ' ' { skip(); } ;
