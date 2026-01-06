@@ -1,0 +1,14 @@
+// Description:
+//    Programme minimaliste utilisant println avec
+//    deux parametres en entree.
+//
+// Resultats:
+//    HelloWorld
+//
+// Historique:
+//    cree le 01/01/2026
+
+{
+        println("Hello", "World");
+
+}
