@@ -36,6 +36,26 @@ public class CompilerOptions {
         return Collections.unmodifiableList(sourceFiles);
     }
 
+    public boolean getParse(){
+        return parse;
+    }
+
+    public boolean getVerification(){
+        return verification;
+    }
+
+    public boolean getNoCheck(){
+        return noCheck;
+    }
+
+    public int getRegisters(){
+        return registers;
+    }
+
+    public boolean getWarnings(){
+        return warnings;
+    }
+
     private int debug = 0;
     private boolean parallel = false;
     private boolean printBanner = false;
@@ -105,7 +125,7 @@ public class CompilerOptions {
                 throw new CLIException("Erreur: l'option -b doit etre seul");
             }
         }
-        if(parse || verification){
+        if(parse && verification){
             throw new CLIException("Erreur: Les options'-p' et '-v' sont incompatibles");
         }
         

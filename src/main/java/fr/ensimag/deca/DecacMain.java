@@ -30,10 +30,27 @@ public class DecacMain {
             System.exit(1);
         }
         if (options.getPrintBanner()) {
-            throw new UnsupportedOperationException("decac -b not yet implemented");
+            //throw new UnsupportedOperationException("decac -b not yet implemented");
+            System.out.println("----------------------------------------------------------------------------------------");
+            System.out.println("                                    Equipe gl55");                                            
+            System.out.println("CHAGH Othamne - OZGUR Bora - BLGRIM Oussama - EL BARKANY Mohammed - JELLIL Mohamed-Amine");
+            System.out.println("----------------------------------------------------------------------------------------");
+            System.exit(0);
         }
         if (options.getSourceFiles().isEmpty()) {
             throw new UnsupportedOperationException("decac without argument not yet implemented");
+        }
+        if(options.getParse()){ //-p
+            throw new UnsupportedOperationException("decac -p not yet implemented");
+        }
+        if(options.getNoCheck()){ //-n
+            throw new UnsupportedOperationException("decac -n not yet implemented");
+        }
+        if(options.getRegisters()>0){ //-r X
+            throw new UnsupportedOperationException("decac -r X not yet implemented");
+        }
+        if(options.getWarnings()){ //-w
+            throw new UnsupportedOperationException("decac -w not yet implemented");
         }
         if (options.getParallel()) {
             // A FAIRE : instancier DecacCompiler pour chaque fichier à
