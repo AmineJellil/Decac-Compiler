@@ -1,4 +1,4 @@
-// Generated from /home/jellilm/ensimag/GL/Projet_GL/src/main/antlr4/fr/ensimag/deca/syntax/DecaParser.g4 by ANTLR 4.13.1
+// Generated from /user/0/ozgurb/ensimag/GL/Projet_GL/src/main/antlr4/fr/ensimag/deca/syntax/DecaParser.g4 by ANTLR 4.13.1
 
     import fr.ensimag.deca.tree.*;
     import fr.ensimag.deca.tools.SymbolTable;
@@ -594,7 +594,9 @@ public class DecaParser extends AbstractDecaParser {
 		public Token SEMI;
 		public Token PRINT;
 		public List_exprContext list_expr;
+		public Token PRINTLN;
 		public Token PRINTX;
+		public Token PRINTLNX;
 		public If_then_elseContext if_then_else;
 		public ExprContext condition;
 		public List_instContext body;
@@ -696,7 +698,7 @@ public class DecaParser extends AbstractDecaParser {
 				enterOuterAlt(_localctx, 4);
 				{
 				setState(143);
-				match(PRINTLN);
+				((InstContext)_localctx).PRINTLN = match(PRINTLN);
 				setState(144);
 				match(OPARENT);
 				setState(145);
@@ -707,6 +709,8 @@ public class DecaParser extends AbstractDecaParser {
 				match(SEMI);
 
 				            assert(((InstContext)_localctx).list_expr.tree != null);
+				            ((InstContext)_localctx).tree =  new Println(false,((InstContext)_localctx).list_expr.tree);
+				            setLocation(_localctx.tree,((InstContext)_localctx).PRINTLN);
 				        
 				}
 				break;
@@ -734,7 +738,7 @@ public class DecaParser extends AbstractDecaParser {
 				enterOuterAlt(_localctx, 6);
 				{
 				setState(157);
-				match(PRINTLNX);
+				((InstContext)_localctx).PRINTLNX = match(PRINTLNX);
 				setState(158);
 				match(OPARENT);
 				setState(159);
@@ -745,6 +749,8 @@ public class DecaParser extends AbstractDecaParser {
 				match(SEMI);
 
 				            assert(((InstContext)_localctx).list_expr.tree != null);
+				            ((InstContext)_localctx).tree =  new Println(true, ((InstContext)_localctx).list_expr.tree);
+				            setLocation(_localctx.tree,((InstContext)_localctx).PRINTLNX);
 				        
 				}
 				break;
