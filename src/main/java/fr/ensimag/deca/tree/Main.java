@@ -30,7 +30,7 @@ public class Main extends AbstractMain {
     @Override
     protected void verifyMain(DecacCompiler compiler) throws ContextualError {
         LOG.debug("verify Main: start");
-        EnvironmentExp localEnv = null;
+        EnvironmentExp localEnv = new EnvironmentExp(null);
         ClassDefinition localClass = null;
         // this.declVariables.verifyListDeclVariable(compiler);
         try {
@@ -39,6 +39,12 @@ public class Main extends AbstractMain {
             LOG.fatal("verify Main: context error", ex);
         }
         // A FAIRE: Appeler méthodes "verify*" de ListDeclVarSet et ListInst.
+
+        try {
+            this.declVariables.verifyListDeclVariable(compiler, localEnv, localClass);
+        } catch (ContextualError ex) {
+            LOG.fatal("verify Main: context error", ex);
+        }
         // Vous avez le droit de changer le profil fourni pour ces méthodes
         // (mais ce n'est à priori pas nécessaire).
         LOG.debug("verify Main: end");

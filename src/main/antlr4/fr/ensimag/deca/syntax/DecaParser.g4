@@ -426,7 +426,7 @@ literal returns[AbstractExpr tree]
 
 ident returns[AbstractIdentifier tree]
     : IDENT {
-        $tree = new Identifier(new SymbolTable().create($IDENT.getText()));
+        $tree = new Identifier(getDecacCompiler().createSymbol($IDENT.getText()));
         setLocation($tree,$IDENT);
         }
     ;

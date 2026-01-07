@@ -184,7 +184,7 @@ public class Identifier extends AbstractIdentifier {
         TypeDefinition typeDefinition = compiler.environmentType.defOfType(getName());
 
         if (typeDefinition == null){
-            throw new ContextualError("Type null", getLocation());
+            throw new ContextualError("Type non reconnu", getLocation());
         }
         else{
             //mise a jour de la definition
