@@ -82,8 +82,18 @@ public abstract class AbstractExpr extends AbstractInst {
             EnvironmentExp localEnv, ClassDefinition currentClass, 
             Type expectedType)
             throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+        //throw new UnsupportedOperationException("not yet implemented");
+        Type typeExpr = this.verifyExpr(compiler, localEnv, currentClass);
+        if (!(typeExpr.assignCompatible(expectedType))){
+            throw new ContextualError("Type non compatible pour l'affectation", getLocation());
+        }
+        else if(type.isInt() && expectedType.isFloat()){
+            AbstractExpr converted = new ConvFloat(this);
+            return converted;         
+        }
+        return this;
     }
+
     
     
     @Override
