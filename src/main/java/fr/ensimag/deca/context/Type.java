@@ -19,6 +19,16 @@ public abstract class Type {
      * True if this and otherType represent the same type (in the case of
      * classes, this means they represent the same class).
      */
+    public boolean assignCompatible(Type type2){
+        if (this.sameType(type2)){
+            return true;
+        }
+        else if(this.isInt() && type2.isFloat()){
+            return true;
+        }
+        return false;
+    }
+
     public abstract boolean sameType(Type otherType);
 
     private final Symbol name;
