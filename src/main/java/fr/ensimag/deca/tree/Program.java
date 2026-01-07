@@ -4,6 +4,7 @@ import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import fr.ensimag.ima.pseudocode.instructions.*;
+import fr.ensimag.ima.pseudocode.Label;
 import java.io.PrintStream;
 import org.apache.commons.lang.Validate;
 import org.apache.log4j.Logger;
@@ -45,10 +46,29 @@ public class Program extends AbstractProgram {
     @Override
     public void codeGenProgram(DecacCompiler compiler) {
         // A FAIRE: compléter ce squelette très rudimentaire de code
+        //AJoute debut de prpgram principal TSTO #d1 ; taille maximale de la pile BOV pile_pleine ADDSP #d2 ; variables globales
+        int d2 = main.getNbVariables();
+        int d1 = d2; //tmp
+
         compiler.addComment("Main program");
         main.codeGenMain(compiler);
         compiler.addInstruction(new HALT());
+
+        compiler.addFirst(new ADDSP(d2), "variables globales");
+        compiler.addFirst(new BOV(new Label("pile_pleine")));
+        compiler.addFirst(new TSTO(d1), "taille maximale de la pile");
+        compiler.addFirstComment("Debut du programme principal");
+
+        compiler.addComment("end main program");
+        
+        compiler.addComment("Messages d'erreurs");
+        Label pilePleine = new Label("pile_pleine");
+        compiler.addLabel(pilePleine);
+        compiler.addInstruction(new WSTR("Erreur : pile pleine"));
+        compiler.addInstruction(new WNL());
+        compiler.addInstruction(new ERROR());
     }
+
 
     @Override
     public void decompile(IndentPrintStream s) {
