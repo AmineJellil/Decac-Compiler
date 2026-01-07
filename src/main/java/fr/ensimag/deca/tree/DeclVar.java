@@ -1,10 +1,12 @@
 package fr.ensimag.deca.tree;
 
 import fr.ensimag.deca.context.Type;
+import fr.ensimag.deca.context.VariableDefinition;
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
+import fr.ensimag.deca.context.EnvironmentExp.DoubleDefException;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import java.io.PrintStream;
 import org.apache.commons.lang.Validate;
@@ -28,13 +30,29 @@ public class DeclVar extends AbstractDeclVar {
         this.varName = varName;
         this.initialization = initialization;
     }
+    
 
     @Override
     protected void verifyDeclVar(DecacCompiler compiler,
-            EnvironmentExp localEnv, ClassDefinition currentClass)
-            throws ContextualError {
-    }
+        EnvironmentExp localEnv, ClassDefinition currentClass)
+        throws ContextualError {
 
+        type.verifyType(compiler);
+
+        if (type.getType().isVoid()){
+        throw new ContextualError("Une variable ne peut pas être de type void (règle 3.17)", getLocation());
+        }
+        String name = varName.getName().getName();
+        VariableDefinition varDef = new VariableDefinition(type.getType(), varName.getLocation());
+        try{ 
+            localEnv.declare(varName.getName(), varDef);
+            this.varName.setDefinition(varDef);
+        }
+        catch (DoubleDefException d) {
+            throw new ContextualError("Erreur contectuelle : variable " + name + " déjà déclarée.", getLocation());
+        }
+        initialization.verifyInitialization(compiler, type.getType(), localEnv, currentClass);
+    }
     
     @Override
     public void decompile(IndentPrintStream s) {

@@ -20,7 +20,7 @@ import java.io.PrintStream;
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
 import org.apache.log4j.Logger;
-
+import fr.ensimag.ima.pseudocode.Line;
 /**
  * Decac compiler instance.
  *
@@ -105,6 +105,16 @@ public class DecacCompiler {
         program.addInstruction(instruction, comment);
     }
     
+    public void addFirst(Instruction i) {
+        program.addFirst(i);
+    }
+    public void addFirst(Instruction i, String comment) {
+        program.addFirst(i, comment);
+    }
+    public void addFirstComment(String comment) {
+        program.addFirst(new Line(comment));
+    }
+
     /**
      * @see 
      * fr.ensimag.ima.pseudocode.IMAProgram#display()
@@ -137,8 +147,8 @@ public class DecacCompiler {
     public boolean compile() {
         String sourceFile = source.getAbsolutePath();
         String destFile = null;
-        // A FAIRE: calculer le nom du fichier .ass à partir du nom du
-        // A FAIRE: fichier .deca.
+        String racine = sourceFile.substring(0,sourceFile.length()-5);
+        destFile = racine + ".ass";
         PrintStream err = System.err;
         PrintStream out = System.out;
         LOG.debug("Compiling file " + sourceFile + " to assembly file " + destFile);
@@ -188,14 +198,20 @@ public class DecacCompiler {
             return true;
         }
         assert(prog.checkAllLocations());
-
+        if(compilerOptions.getParse()){
+            prog.decompile(out);
+            return false;
+        }
 
         prog.verifyProgram(this);
         assert(prog.checkAllDecorations());
+        if(compilerOptions.getVerification()){
+            return false;
+        }
 
-        addComment("start main program");
+        //addComment("start main program");
         prog.codeGenProgram(this);
-        addComment("end main program");
+        //addComment("end main program");
         LOG.debug("Generated assembly code:" + nl + program.display());
         LOG.info("Output file assembly file is: " + destName);
 

@@ -1,7 +1,8 @@
 package fr.ensimag.deca.context;
 
 import fr.ensimag.deca.tools.SymbolTable.Symbol;
-
+import java.util.Map;
+import java.util.HashMap;
 /**
  * Dictionary associating identifier's ExpDefinition to their names.
  * 
@@ -25,9 +26,11 @@ public class EnvironmentExp {
     // d'empilement).
 
     EnvironmentExp parentEnvironment;
+    private Map<Symbol, ExpDefinition> env;
     
     public EnvironmentExp(EnvironmentExp parentEnvironment) {
         this.parentEnvironment = parentEnvironment;
+        this.env = new HashMap<>();
     }
 
     public static class DoubleDefException extends Exception {
@@ -39,7 +42,21 @@ public class EnvironmentExp {
      * symbol is undefined.
      */
     public ExpDefinition get(Symbol key) {
-        throw new UnsupportedOperationException("not yet implemented");
+
+        ExpDefinition def = env.get(key);
+
+        
+        if (def != null){
+            return def;
+        }
+        // on cherche dans le parent si current fail
+        if (parentEnvironment.get(key) != null){
+            return parentEnvironment.get(key);
+        }
+
+        // si le parent fail aussi
+        return null;
+
     }
 
     /**
@@ -58,7 +75,10 @@ public class EnvironmentExp {
      *
      */
     public void declare(Symbol name, ExpDefinition def) throws DoubleDefException {
-        throw new UnsupportedOperationException("not yet implemented");
+        if (env.containsKey(name)){
+            throw new DoubleDefException();
+        }
+        env.put(name,def);
     }
 
 }
