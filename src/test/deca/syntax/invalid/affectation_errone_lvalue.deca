@@ -1,0 +1,15 @@
+// Description:
+//    tests de programme lexicalement correct
+//    mais contient une affectation erronee (
+//    la valeur de gauche n'est pas une lvalue).
+//
+// Resultats:
+//    Ligne 2 : Erreur de syntaxe.
+//    test_lex ne doit pas donner d'erreur.
+//
+// Historique:
+//    cree le 01/01/2026
+
+{
+int x = 1 = 1;
+}
