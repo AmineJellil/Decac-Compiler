@@ -1,8 +1,9 @@
 package fr.ensimag.deca.context;
 
-import fr.ensimag.deca.tools.SymbolTable.Symbol;
-import java.util.Map;
 import java.util.HashMap;
+import java.util.Map;
+
+import fr.ensimag.deca.tools.SymbolTable.Symbol;
 /**
  * Dictionary associating identifier's ExpDefinition to their names.
  * 
@@ -50,7 +51,7 @@ public class EnvironmentExp {
             return def;
         }
         // on cherche dans le parent si current fail
-        if (parentEnvironment.get(key) != null){
+        if (parentEnvironment != null){
             return parentEnvironment.get(key);
         }
 
