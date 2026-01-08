@@ -24,7 +24,7 @@ public class Modulo extends AbstractOpArith {
         Type leftType = this.getLeftOperand().verifyExpr(compiler, localEnv, currentClass);
         Type rightType = this.getRightOperand().verifyExpr(compiler, localEnv, currentClass);
         if (!leftType.isInt() || !rightType.isInt()){
-            throw new ContextualError("Opération arithmétique invalide: les deux opérandes doivent être de type int ", getLocation());
+            throw new ContextualError("Opération arithmétique invalide: les deux opérandes doivent être de type int (règle 3.33)", getLocation());
         }
         this.setType(compiler.environmentType.INT);
         return compiler.environmentType.INT;
