@@ -25,7 +25,6 @@ options {
 // which packages should be imported?
 @header {
     import fr.ensimag.deca.tree.*;
-    import fr.ensimag.deca.tools.SymbolTable;
     import java.io.PrintStream;
 }
 

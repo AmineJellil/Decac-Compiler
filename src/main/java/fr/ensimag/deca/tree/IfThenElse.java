@@ -30,9 +30,6 @@ public class IfThenElse extends AbstractInst {
         this.elseBranch = elseBranch;
     }
 
-    public ListInst getElseBranch() {
-        return this.elseBranch;
-    }
     public void setElseBranch(ListInst elseBranch) {
         this.elseBranch = elseBranch;
     }
