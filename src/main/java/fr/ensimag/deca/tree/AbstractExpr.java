@@ -88,7 +88,7 @@ public abstract class AbstractExpr extends AbstractInst {
         if (!(typeExpr.assignCompatible(expectedType))){
             throw new ContextualError("Type non compatible pour l'affectation", getLocation());
         }
-        else if(type.isInt() && expectedType.isFloat()){
+        else if(typeExpr.isInt() && expectedType.isFloat()){
             AbstractExpr converted = new ConvFloat(this);
             converted.verifyExpr(compiler, localEnv, currentClass);
             return converted;         
