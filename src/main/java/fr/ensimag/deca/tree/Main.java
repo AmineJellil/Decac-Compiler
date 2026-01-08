@@ -39,7 +39,8 @@ public class Main extends AbstractMain {
             LOG.fatal("verify Main: context error", ex);
         }
         // A FAIRE: Appeler méthodes "verify*" de ListDeclVarSet et ListInst.
-
+        declVariables.verifyListDeclVarSet(compiler, localEnv, null);
+        insts.verifyListInst(compiler, localEnv, null, compiler.environmentType.VOID);
         try {
             this.declVariables.verifyListDeclVariable(compiler, localEnv, localClass);
         } catch (ContextualError ex) {
@@ -57,8 +58,9 @@ public class Main extends AbstractMain {
         
         // A FAIRE: traiter les déclarations de variables.
         for( AbstractDeclVar dv : declVariables.getList()){
-
+            dv.codeGenDeclVar(compiler);
         }
+        declVariables.codeGenListDeclVar(compiler);
         compiler.addComment("Beginning of main instructions:");
         insts.codeGenListInst(compiler);
     }
