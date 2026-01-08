@@ -1,16 +1,15 @@
 package fr.ensimag.deca.tree;
 
-import fr.ensimag.deca.context.Type;
-import fr.ensimag.deca.context.FloatType;
-import fr.ensimag.deca.context.IntType;
+import java.io.PrintStream;
+
+import org.apache.commons.lang.Validate;
+
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
+import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.tools.IndentPrintStream;
-import fr.ensimag.ima.pseudocode.Label;
-import java.io.PrintStream;
-import org.apache.commons.lang.Validate;
 
 /**
  * Print statement (print, println, ...).
@@ -42,7 +41,10 @@ public abstract class AbstractPrint extends AbstractInst {
         // throw new UnsupportedOperationException("not yet implemented");
         // A FAIRE : AbstractPrint verifier que ca marche
         for (AbstractExpr expr : arguments.getList()) {
-            expr.verifyExpr(compiler, localEnv, currentClass);
+            Type argType = expr.verifyExpr(compiler, localEnv, currentClass); 
+            if (!argType.isInt() && !argType.isFloat() && !argType.isString()){
+                throw new ContextualError("Type " + argType + " non supporté par print", expr.getLocation());
+            } 
         }
     }
 
