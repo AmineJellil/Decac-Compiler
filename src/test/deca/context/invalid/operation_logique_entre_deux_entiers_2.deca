@@ -1,0 +1,19 @@
+// Description:
+//    Programme contenant une operation
+//    logique entre deux entiers
+//    utilisant une variable indefine.
+//
+// Resultats:
+//    Erreur: Ligne 3: Identificateur
+//    variable_indefinie non défini.
+//    La premiere erreur qui a eu lieu
+//    est levee et le programme s'arrete.
+//
+// Historique:
+//    cree le 09/01/2026
+//    ajoute au test context le 09/01/2026
+
+{
+    int x = 1, y = 2;
+    boolean z = x && variable_indefinie;
+}

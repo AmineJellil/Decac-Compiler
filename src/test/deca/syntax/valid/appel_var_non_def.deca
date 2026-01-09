@@ -1,0 +1,12 @@
+// Description:
+//    Programme contenant une affectation
+//    a une variable non definie.
+//
+// Resultats:
+//
+// Historique:
+//    cree le 09/01/2026
+
+{
+   x = 1;
+}

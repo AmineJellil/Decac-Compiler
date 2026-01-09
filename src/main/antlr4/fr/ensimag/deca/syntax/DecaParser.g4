@@ -25,7 +25,6 @@ options {
 // which packages should be imported?
 @header {
     import fr.ensimag.deca.tree.*;
-    import fr.ensimag.deca.tools.SymbolTable;
     import java.io.PrintStream;
 }
 
@@ -94,15 +93,15 @@ decl_var[AbstractIdentifier t] returns[AbstractDeclVar tree]
     : i=ident {
         assert($t != null);
         assert($ident.tree != null);
-        $tree = new DeclVar($t, $ident.tree, new NoInitialization());
+        AbstractInitialization init = new NoInitialization();
         }
       (EQUALS e=expr {
-        assert($t != null);
-        assert($ident.tree != null);
         assert($e.tree != null);
-        $tree = new DeclVar($t, $ident.tree, new Initialization($e.tree));
+        init = new Initialization($e.tree);
         }
       )? {
+        $tree = new DeclVar($t, $ident.tree, init);
+        setLocation($tree, $ident.start);
         }
     ;
 
@@ -154,30 +153,36 @@ inst returns[AbstractInst tree]
             assert($condition.tree != null);
             assert($body.tree != null);
             $tree = new While($condition.tree, $body.tree);
+            setLocation($tree, $WHILE);
         }
     | RETURN expr SEMI {
             assert($expr.tree != null);
             $tree = $expr.tree;
+            setLocation($tree, $RETURN);
         }
     ;
 
 if_then_else returns[IfThenElse tree]
 @init {
     IfThenElse brancheCourante = null;
+    ListInst l;
 }
     : if1=IF OPARENT condition=expr CPARENT OBRACE li_if=list_inst CBRACE {
             assert($condition.tree != null);
             assert($li_if.tree != null);
             $tree = new IfThenElse($condition.tree, $li_if.tree, new ListInst());
+            setLocation($tree, $if1);
             brancheCourante = $tree;
         }
       (ELSE elsif=IF OPARENT elsif_cond=expr CPARENT OBRACE elsif_li=list_inst CBRACE {
             assert($elsif_cond.tree != null);
             assert($elsif_li.tree != null);
-            ListInst l = new ListInst();
-            l.add(new IfThenElse($elsif_cond.tree, $elsif_li.tree, new ListInst()));
+            l = new ListInst();
+            IfThenElse elseBranche = new IfThenElse($elsif_cond.tree, $elsif_li.tree, new ListInst());
+            setLocation(elseBranche, $elsif);
+            l.add(elseBranche);
             brancheCourante.setElseBranch(l);
-            brancheCourante = (IfThenElse) brancheCourante.getElseBranch().getList().get(0);
+            brancheCourante = elseBranche;
         }
       )*
       (ELSE OBRACE li_else=list_inst CBRACE {
@@ -217,6 +222,7 @@ assign_expr returns[AbstractExpr tree]
             assert($e.tree != null);
             assert($e2.tree != null);
             $tree = new Assign((AbstractLValue) $e.tree, $e2.tree);
+            setLocation($tree, $EQUALS);
         }
       | /* epsilon */ {
             assert($e.tree != null);
@@ -234,6 +240,7 @@ or_expr returns[AbstractExpr tree]
             assert($e1.tree != null);
             assert($e2.tree != null);
             $tree = new Or($e1.tree, $e2.tree);
+            setLocation($tree, $OR);
        }
     ;
 
@@ -246,6 +253,7 @@ and_expr returns[AbstractExpr tree]
             assert($e1.tree != null);
             assert($e2.tree != null);
             $tree = new And($e1.tree, $e2.tree);
+            setLocation($tree, $AND);
         }
     ;
 
@@ -258,11 +266,13 @@ eq_neq_expr returns[AbstractExpr tree]
             assert($e1.tree != null);
             assert($e2.tree != null);
             $tree = new Equals($e1.tree, $e2.tree);
+            setLocation($tree, $EQEQ);
         }
     | e1=eq_neq_expr NEQ e2=inequality_expr {
             assert($e1.tree != null);
             assert($e2.tree != null);
             $tree = new NotEquals($e1.tree, $e2.tree);
+            setLocation($tree, $NEQ);
         }
     ;
 
@@ -275,25 +285,30 @@ inequality_expr returns[AbstractExpr tree]
             assert($e1.tree != null);
             assert($e2.tree != null);
             $tree = new LowerOrEqual($e1.tree, $e2.tree);
+            setLocation($tree, $LEQ);
         }
     | e1=inequality_expr GEQ e2=sum_expr {
             assert($e1.tree != null);
             assert($e2.tree != null);
             $tree = new GreaterOrEqual($e1.tree, $e2.tree);
+            setLocation($tree, $GEQ);
         }
     | e1=inequality_expr GT e2=sum_expr {
             assert($e1.tree != null);
             assert($e2.tree != null);
             $tree = new Greater($e1.tree, $e2.tree);
+            setLocation($tree, $GT);
         }
     | e1=inequality_expr LT e2=sum_expr {
             assert($e1.tree != null);
             assert($e2.tree != null);
             $tree = new Lower($e1.tree, $e2.tree);
+            setLocation($tree, $LT);
         }
     | e1=inequality_expr INSTANCEOF type {
             assert($e1.tree != null);
             assert($type.tree != null);
+            // @Oussama : Optional TODO : Programme complet
         }
     ;
 
@@ -307,11 +322,13 @@ sum_expr returns[AbstractExpr tree]
             assert($e1.tree != null);
             assert($e2.tree != null);
             $tree = new Plus($e1.tree, $e2.tree);
+            setLocation($tree, $PLUS);
         }
     | e1=sum_expr MINUS e2=mult_expr {
             assert($e1.tree != null);
             assert($e2.tree != null);
             $tree = new Minus($e1.tree, $e2.tree);
+            setLocation($tree, $MINUS);
         }
     ;
 
@@ -324,16 +341,19 @@ mult_expr returns[AbstractExpr tree]
             assert($e1.tree != null);
             assert($e2.tree != null);
             $tree = new Multiply($e1.tree, $e2.tree);
+            setLocation($tree, $TIMES);
         }
     | e1=mult_expr SLASH e2=unary_expr {
             assert($e1.tree != null);
             assert($e2.tree != null);
             $tree = new Divide($e1.tree, $e2.tree);
+            setLocation($tree, $SLASH);
         }
     | e1=mult_expr PERCENT e2=unary_expr {
             assert($e1.tree != null);
             assert($e2.tree != null);
             $tree = new Modulo($e1.tree, $e2.tree);
+            setLocation($tree, $PERCENT);
         }
     ;
 
@@ -341,10 +361,12 @@ unary_expr returns[AbstractExpr tree]
     : op=MINUS e=unary_expr {
             assert($e.tree != null);
             $tree = new UnaryMinus($e.tree);
+            setLocation($tree, $op);
         }
     | op=EXCLAM e=unary_expr {
             assert($e.tree != null);
             $tree = new Not($e.tree);
+            setLocation($tree, $op);
         }
     | select_expr {
             assert($select_expr.tree != null);
@@ -388,9 +410,11 @@ primary_expr returns[AbstractExpr tree]
         }
     | READINT OPARENT CPARENT {
             $tree = new ReadInt();
+            setLocation($tree, $READINT);
         }
     | READFLOAT OPARENT CPARENT {
             $tree = new ReadFloat();
+            setLocation($tree, $READFLOAT);
         }
     | NEW ident OPARENT CPARENT {
             assert($ident.tree != null);
@@ -417,23 +441,23 @@ type returns[AbstractIdentifier tree]
 literal returns[AbstractExpr tree]
     : INT {
         $tree = new IntLiteral(Integer.parseInt($INT.getText()));
-        setLocation($tree,$INT);
+        setLocation($tree, $INT);
         }
     | fd=FLOAT {
         $tree = new FloatLiteral(Float.parseFloat($fd.getText()));
-        setLocation($tree,$fd);
+        setLocation($tree, $fd);
         }
     | STRING {
         $tree = new StringLiteral($STRING.getText());
-        setLocation($tree,$STRING);
+        setLocation($tree, $STRING);
         }
     | TRUE {
         $tree = new BooleanLiteral(true);
-        setLocation($tree,$TRUE);
+        setLocation($tree, $TRUE);
         }
     | FALSE {
         $tree = new BooleanLiteral(false);
-        setLocation($tree,$FALSE);
+        setLocation($tree, $FALSE);
         }
     | THIS {
             // @Oussama : TODO : Programme avec objets
@@ -446,7 +470,7 @@ literal returns[AbstractExpr tree]
 ident returns[AbstractIdentifier tree]
     : IDENT {
         $tree = new Identifier(getDecacCompiler().createSymbol($IDENT.getText()));
-        setLocation($tree,$IDENT);
+        setLocation($tree, $IDENT);
         }
     ;
 

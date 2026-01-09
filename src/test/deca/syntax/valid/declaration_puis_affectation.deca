@@ -1,0 +1,14 @@
+// Description:
+//    Programme contenant une declaration
+//    de variable sans initialisation puis
+//    affectation.
+//
+// Resultats:
+//
+// Historique:
+//    cree le 09/01/2026
+
+{
+   int x;
+   x = 1;
+}
