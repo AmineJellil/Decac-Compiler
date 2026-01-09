@@ -5,11 +5,6 @@ import java.io.PrintStream;
 import org.apache.commons.lang.Validate;
 import org.apache.log4j.Logger;
 
-import java.io.PrintStream;
-
-import org.apache.commons.lang.Validate;
-import org.apache.log4j.Logger;
-
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
@@ -68,9 +63,7 @@ public class Main extends AbstractMain {
         compiler.addComment("Variables declarations:");
         
         // A FAIRE: traiter les déclarations de variables.
-        for( AbstractDeclVar dv : declVariables.getList()){
-
-        }
+        declVariables.codeGenListDeclVar(compiler);
         compiler.addComment("Beginning of main instructions:");
         insts.codeGenListInst(compiler);
     }

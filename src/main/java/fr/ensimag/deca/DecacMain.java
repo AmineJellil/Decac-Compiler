@@ -45,9 +45,6 @@ public class DecacMain {
         if(options.getNoCheck()){ //-n
             throw new UnsupportedOperationException("decac -n not yet implemented");
         }
-        if(options.getRegisters()>0){ //-r X
-            throw new UnsupportedOperationException("decac -r X not yet implemented");
-        }
         if(options.getWarnings()){ //-w
             throw new UnsupportedOperationException("decac -w not yet implemented");
         }

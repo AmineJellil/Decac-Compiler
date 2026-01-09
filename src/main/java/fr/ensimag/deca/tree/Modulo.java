@@ -5,6 +5,8 @@ import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.context.Type;
+import fr.ensimag.ima.pseudocode.GPRegister;
+import fr.ensimag.ima.pseudocode.instructions.REM;
 
 /**
  *
@@ -34,6 +36,17 @@ public class Modulo extends AbstractOpArith {
     @Override
     protected String getOperatorName() {
         return "%";
+    }
+
+    @Override
+    public void codeGenExpr(DecacCompiler compiler, GPRegister targetReg) {
+        getLeftOperand().codeGenExpr(compiler, targetReg);
+        GPRegister r = compiler.getRegistreGestion().getRegistre();
+
+        getRightOperand().codeGenExpr(compiler, r);
+
+        compiler.addInstruction(new REM(r, targetReg));
+        compiler.getRegistreGestion().freeRegistre(r);
     }
 
 }

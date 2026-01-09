@@ -5,6 +5,8 @@ import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.context.Type;
+import fr.ensimag.ima.pseudocode.GPRegister;
+import fr.ensimag.ima.pseudocode.instructions.OPP;
 
 /**
  * @author gl55
@@ -32,6 +34,13 @@ public class UnaryMinus extends AbstractUnaryExpr {
     @Override
     protected String getOperatorName() {
         return "-";
+    }
+
+    @Override
+    public void codeGenExpr(DecacCompiler compiler, GPRegister targetReg) {
+        getOperand().codeGenExpr(compiler, targetReg);
+
+        compiler.addInstruction(new OPP(targetReg, targetReg));
     }
 
 }

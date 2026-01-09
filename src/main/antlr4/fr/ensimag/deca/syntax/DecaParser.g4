@@ -98,6 +98,7 @@ decl_var[AbstractIdentifier t] returns[AbstractDeclVar tree]
       (EQUALS e=expr {
         assert($e.tree != null);
         init = new Initialization($e.tree);
+        setLocation(init, $EQUALS);
         }
       )? {
         $tree = new DeclVar($t, $ident.tree, init);
@@ -156,6 +157,9 @@ inst returns[AbstractInst tree]
             setLocation($tree, $WHILE);
         }
     | RETURN expr SEMI {
+            if (true) {
+            throw new UnsupportedOperationException("Return statements are not yet implemented");
+            }
             assert($expr.tree != null);
             $tree = $expr.tree;
             setLocation($tree, $RETURN);

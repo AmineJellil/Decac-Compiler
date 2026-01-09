@@ -1,5 +1,8 @@
 package fr.ensimag.deca.tree;
 
+import fr.ensimag.deca.DecacCompiler;
+import fr.ensimag.ima.pseudocode.GPRegister;
+import fr.ensimag.ima.pseudocode.instructions.ADD;
 
 /**
  * @author gl55
@@ -15,4 +18,16 @@ public class Plus extends AbstractOpArith {
     protected String getOperatorName() {
         return "+";
     }
+
+    @Override
+    public void codeGenExpr(DecacCompiler compiler, GPRegister targetReg) {
+        getLeftOperand().codeGenExpr(compiler, targetReg);
+        GPRegister r = compiler.getRegistreGestion().getRegistre();
+
+        getRightOperand().codeGenExpr(compiler, r);
+
+        compiler.addInstruction(new ADD(r, targetReg));
+        compiler.getRegistreGestion().freeRegistre(r);
+    }
+
 }

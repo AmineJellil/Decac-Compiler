@@ -1,0 +1,27 @@
+// Description:
+//    tests d'expressions entieres, if else, compairasion, initialisation
+//
+// Resultats:
+//    ok
+//    ok
+//    i=1
+//    j=2
+
+{
+   int i = 3;
+   int j = 2;
+   if (i >= j) {
+      println("ok"); 
+   } else { 
+      println("ko");
+   }
+   i = 1;
+   if (i < j) {
+      println("ok"); 
+   } else { 
+      println("ko");
+   }
+   println("i=",i);
+   println("j=",j);
+}
+
