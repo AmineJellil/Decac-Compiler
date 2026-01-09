@@ -1,16 +1,22 @@
 package fr.ensimag.deca.tree;
 
-import fr.ensimag.deca.context.Type;
+import java.io.PrintStream;
+
+import org.apache.commons.lang.Validate;
+
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
+import fr.ensimag.deca.context.Type;
+import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.tools.DecacInternalError;
 import fr.ensimag.deca.tools.IndentPrintStream;
-import fr.ensimag.ima.pseudocode.Label;
-import java.io.PrintStream;
-import org.apache.commons.lang.Validate;
-
+import fr.ensimag.ima.pseudocode.GPRegister;
+import fr.ensimag.ima.pseudocode.Register;
+import fr.ensimag.ima.pseudocode.instructions.WINT;
+import fr.ensimag.ima.pseudocode.instructions.WFLOAT;
+import fr.ensimag.ima.pseudocode.instructions.LOAD;
 /**
  * Expression, i.e. anything that has a value.
  *
@@ -18,6 +24,7 @@ import org.apache.commons.lang.Validate;
  * @date 01/01/2026
  */
 public abstract class AbstractExpr extends AbstractInst {
+    
     /**
      * @return true if the expression does not correspond to any concrete token
      * in the source code (and should be decompiled to the empty string).
@@ -27,7 +34,8 @@ public abstract class AbstractExpr extends AbstractInst {
     }
 
     /**
-     * Get the type decoration associated to this expression (i.e. the type computed by contextual verification).
+     * Get the type decoration associated to this expression (i.e. the type
+     * computed by contextual verification).
      */
     public Type getType() {
         return type;
@@ -48,38 +56,34 @@ public abstract class AbstractExpr extends AbstractInst {
 
     /**
      * Verify the expression for contextual error.
-     * 
-     * implements non-terminals "expr" and "lvalue" 
-     *    of [SyntaxeContextuelle] in pass 3
      *
-     * @param compiler  (contains the "env_types" attribute)
-     * @param localEnv
-     *            Environment in which the expression should be checked
-     *            (corresponds to the "env_exp" attribute)
-     * @param currentClass
-     *            Definition of the class containing the expression
-     *            (corresponds to the "class" attribute)
-     *             is null in the main bloc.
-     * @return the Type of the expression
-     *            (corresponds to the "type" attribute)
+     * implements non-terminals "expr" and "lvalue" of [SyntaxeContextuelle] in
+     * pass 3
+     *
+     * @param compiler (contains the "env_types" attribute)
+     * @param localEnv Environment in which the expression should be checked
+     * (corresponds to the "env_exp" attribute)
+     * @param currentClass Definition of the class containing the expression
+     * (corresponds to the "class" attribute) is null in the main bloc.
+     * @return the Type of the expression (corresponds to the "type" attribute)
      */
     public abstract Type verifyExpr(DecacCompiler compiler,
             EnvironmentExp localEnv, ClassDefinition currentClass)
             throws ContextualError;
 
     /**
-     * Verify the expression in right hand-side of (implicit) assignments 
-     * 
+     * Verify the expression in right hand-side of (implicit) assignments
+     *
      * implements non-terminal "rvalue" of [SyntaxeContextuelle] in pass 3
      *
-     * @param compiler  contains the "env_types" attribute
+     * @param compiler contains the "env_types" attribute
      * @param localEnv corresponds to the "env_exp" attribute
      * @param currentClass corresponds to the "class" attribute
-     * @param expectedType corresponds to the "type1" attribute            
+     * @param expectedType corresponds to the "type1" attribute
      * @return this with an additional ConvFloat if needed...
      */
     public AbstractExpr verifyRValue(DecacCompiler compiler,
-            EnvironmentExp localEnv, ClassDefinition currentClass, 
+            EnvironmentExp localEnv, ClassDefinition currentClass,
             Type expectedType)
             throws ContextualError {
         //throw new UnsupportedOperationException("not yet implemented");
@@ -87,34 +91,40 @@ public abstract class AbstractExpr extends AbstractInst {
         if (!(typeExpr.assignCompatible(expectedType))){
             throw new ContextualError("Type non compatible pour l'affectation", getLocation());
         }
-        else if(type.isInt() && expectedType.isFloat()){
+        else if(typeExpr.isInt() && expectedType.isFloat()){
             AbstractExpr converted = new ConvFloat(this);
+            converted.verifyExpr(compiler, localEnv, currentClass);
             return converted;         
         }
         return this;
     }
+
     
     
     @Override
     protected void verifyInst(DecacCompiler compiler, EnvironmentExp localEnv,
             ClassDefinition currentClass, Type returnType)
             throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+        //throw new UnsupportedOperationException("not yet implemented");
+        this.verifyExpr(compiler, localEnv, currentClass);
     }
 
     /**
      * Verify the expression as a condition, i.e. check that the type is
      * boolean.
      *
-     * @param localEnv
-     *            Environment in which the condition should be checked.
-     * @param currentClass
-     *            Definition of the class containing the expression, or null in
-     *            the main program.
+     * @param localEnv Environment in which the condition should be checked.
+     * @param currentClass Definition of the class containing the expression, or
+     * null in the main program.
      */
     void verifyCondition(DecacCompiler compiler, EnvironmentExp localEnv,
             ClassDefinition currentClass) throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+        //throw new UnsupportedOperationException("not yet implemented");
+        Type t = verifyExpr(compiler, localEnv, currentClass);
+        if (!t.isBoolean()){
+            throw new ContextualError("La condition doit être de type boolean pas: " +t+ " (règle 3.29)", getLocation());
+        }
+        setType(compiler.environmentType.BOOLEAN);
     }
 
     /**
@@ -123,14 +133,33 @@ public abstract class AbstractExpr extends AbstractInst {
      * @param compiler
      */
     protected void codeGenPrint(DecacCompiler compiler) {
-        throw new UnsupportedOperationException("not yet implemented");
+        GPRegister r = compiler.getRegistreGestion().getRegistre();
+        try {
+            this.codeGenExpr(compiler, r);
+            compiler.addInstruction(new LOAD(r, Register.getR(1)));
+            if (this.getType().isInt() || this.getType().isBoolean()) {
+                compiler.addInstruction(new WINT());
+            } else if (this.getType().isFloat()) {
+                compiler.addInstruction(new WFLOAT());
+            } else {
+                throw new UnsupportedOperationException(
+                    "Print n'exist pas pour type: " + this.getType()
+                );
+            }
+        } finally {
+            compiler.getRegistreGestion().freeRegistre(r);
+        }
     }
 
     @Override
     protected void codeGenInst(DecacCompiler compiler) {
-        throw new UnsupportedOperationException("not yet implemented");
+        GPRegister r = compiler.getRegistreGestion().getRegistre();
+        try {
+            this.codeGenExpr(compiler, r);
+        } finally {
+            compiler.getRegistreGestion().freeRegistre(r);
+        }
     }
-    
 
     @Override
     protected void decompileInst(IndentPrintStream s) {
@@ -148,4 +177,9 @@ public abstract class AbstractExpr extends AbstractInst {
             s.println();
         }
     }
+    public void codeGenExpr(DecacCompiler compiler, GPRegister reg){
+        throw new UnsupportedOperationException("");
+    }
+
+   
 }

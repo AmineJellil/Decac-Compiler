@@ -76,7 +76,7 @@ fragment NUMHEX: DIGITHEX+ ;
 fragment FLOATHEX : ('0x' | '0X') NUMHEX '.' NUMHEX ('P' | 'p') SIGN NUM ('F' | 'f')?;
 FLOAT : FLOATDEC | FLOATHEX;
 
-ESPACE : ' ' { skip(); } ;
+ESPACE : [ \t] { skip(); } ;
 
 fragment FILENAME : (LETTER | DIGIT | '.' | '-' | '_')+ ;
 INCLUDE : '#include' (' ')*'"' FILENAME '"' { String t = getText();

@@ -96,7 +96,8 @@ public class CompilerOptions {
                         if(i+1>=args.length){
                             throw new CLIException("Erreur usage: -r X (4 <= X <= 16");
                         }
-                        String rX = args[i++];
+                        i++;
+                        String rX = args[i];
                         int x;
                         try{
                             x = Integer.parseInt(rX);

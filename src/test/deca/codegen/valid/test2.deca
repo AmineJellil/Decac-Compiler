@@ -1,0 +1,19 @@
+// Description:
+//    tests de while
+//
+// Resultats:
+//    ok
+//    ok
+//    i=1
+//    j=2
+
+{
+   int i = 10;
+   int j = 2;
+   while (i >= j) {
+      println("ok i=",i); 
+      i = i-1;
+   }
+   println("i=",i);
+   println("j=",j);
+}

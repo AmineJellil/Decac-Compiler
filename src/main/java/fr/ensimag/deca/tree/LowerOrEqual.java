@@ -1,6 +1,12 @@
 package fr.ensimag.deca.tree;
 
-
+import fr.ensimag.deca.DecacCompiler;
+import fr.ensimag.ima.pseudocode.GPRegister;
+import fr.ensimag.ima.pseudocode.Label;
+import fr.ensimag.ima.pseudocode.instructions.BLE;
+import fr.ensimag.ima.pseudocode.instructions.BRA;
+import fr.ensimag.ima.pseudocode.instructions.CMP;
+import fr.ensimag.ima.pseudocode.instructions.LOAD;
 /**
  *
  * @author gl55
@@ -17,4 +23,24 @@ public class LowerOrEqual extends AbstractOpIneq {
         return "<=";
     }
 
+    @Override
+    public void codeGenExpr(DecacCompiler compiler, GPRegister targetReg) {
+        Label lTrue = compiler.getLabelGestion().create("Vrai");
+        Label lFin = compiler.getLabelGestion().create("Fin");
+
+        getLeftOperand().codeGenExpr(compiler, targetReg);
+        GPRegister r = compiler.getRegistreGestion().getRegistre();
+        getRightOperand().codeGenExpr(compiler, r);
+        compiler.addInstruction(new CMP(r, targetReg));
+        compiler.addInstruction(new BLE(lTrue));
+
+        compiler.addInstruction(new LOAD(0, targetReg));
+        compiler.addInstruction(new BRA(lFin));
+
+        compiler.addLabel(lTrue);
+        compiler.addInstruction(new LOAD(1, targetReg));
+
+        compiler.addLabel(lFin);
+        compiler.getRegistreGestion().freeRegistre(r);
+    }
 }

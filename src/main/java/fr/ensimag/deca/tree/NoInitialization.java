@@ -1,16 +1,17 @@
 package fr.ensimag.deca.tree;
 
-import fr.ensimag.deca.context.Type;
+import java.io.PrintStream;
+
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
+import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.tools.IndentPrintStream;
-import java.io.PrintStream;
+import fr.ensimag.ima.pseudocode.GPRegister;
 
 /**
- * Absence of initialization (e.g. "int x;" as opposed to "int x =
- * 42;").
+ * Absence of initialization (e.g. "int x;" as opposed to "int x = 42;").
  *
  * @author gl55
  * @date 01/01/2026
@@ -23,7 +24,6 @@ public class NoInitialization extends AbstractInitialization {
             throws ContextualError {
         //throw new UnsupportedOperationException("not yet implemented");
     }
-
 
     /**
      * Node contains no real information, nothing to check.
@@ -48,4 +48,8 @@ public class NoInitialization extends AbstractInitialization {
         // leaf node => nothing to do
     }
 
+    @Override
+    protected void codeGenInitialization(DecacCompiler compiler, GPRegister Reg) {
+        // nothing
+    }
 }

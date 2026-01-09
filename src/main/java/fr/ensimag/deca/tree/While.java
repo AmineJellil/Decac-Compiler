@@ -1,14 +1,21 @@
 package fr.ensimag.deca.tree;
 
-import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
+import fr.ensimag.deca.context.Type;
+import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.tools.IndentPrintStream;
-import fr.ensimag.ima.pseudocode.Label;
 import java.io.PrintStream;
 import org.apache.commons.lang.Validate;
+import fr.ensimag.ima.pseudocode.Label;
+import fr.ensimag.ima.pseudocode.Register;
+import fr.ensimag.ima.pseudocode.GPRegister;
+import fr.ensimag.ima.pseudocode.instructions.BEQ;
+import fr.ensimag.ima.pseudocode.instructions.BRA;
+import fr.ensimag.ima.pseudocode.instructions.CMP;
+
 
 /**
  *
@@ -36,13 +43,29 @@ public class While extends AbstractInst {
 
     @Override
     protected void codeGenInst(DecacCompiler compiler) {
-        throw new UnsupportedOperationException("not yet implemented");
+        Label labelCond = compiler.getLabelGestion().create("while_cond");
+        Label labelEnd  = compiler.getLabelGestion().create("while_end");
+
+    compiler.addLabel(labelCond);
+    GPRegister r = compiler.getRegistreGestion().getRegistre();
+    condition.codeGenExpr(compiler, r);
+
+    compiler.addInstruction(new CMP(0, r));
+    compiler.addInstruction(new BEQ(labelEnd)); //sortir si la condition n'est pas vérifiée
+
+    body.codeGenListInst(compiler);
+    compiler.addInstruction(new BRA(labelCond)); //toujours revenir au début avant la fin de la boucle
+    
+    compiler.addLabel(labelEnd);
+        
     }
 
     @Override
     protected void verifyInst(DecacCompiler compiler, EnvironmentExp localEnv,
             ClassDefinition currentClass, Type returnType)
             throws ContextualError {
+            condition.verifyCondition(compiler, localEnv, currentClass);
+            body.verifyListInst(compiler, localEnv, currentClass, returnType);
     }
 
     @Override

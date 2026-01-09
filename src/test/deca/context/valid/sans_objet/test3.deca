@@ -1,0 +1,6 @@
+{
+    boolean x = 1 > 2;
+    int y = 1;
+    float z = y + 3;
+    print(z);
+}
