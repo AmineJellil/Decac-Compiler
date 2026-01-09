@@ -61,7 +61,7 @@ public class FloatLiteral extends AbstractExpr {
 
     
     @Override
-    protected void codeGenExpr(DecacCompiler compiler, GPRegister reg) {
+    public void codeGenExpr(DecacCompiler compiler, GPRegister reg) {
         compiler.addInstruction(new LOAD(getValue(), reg));
     }
 }

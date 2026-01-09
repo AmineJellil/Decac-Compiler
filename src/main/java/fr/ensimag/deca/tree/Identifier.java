@@ -236,7 +236,8 @@ public class Identifier extends AbstractIdentifier {
         }
     }
     
-    protected void codeGenExpr(DecacCompiler compiler, GPRegister reg) {
+    @Override
+    public void codeGenExpr(DecacCompiler compiler, GPRegister reg) {
         compiler.addInstruction(new LOAD(getExpDefinition().getOperand(), reg));
     }
 

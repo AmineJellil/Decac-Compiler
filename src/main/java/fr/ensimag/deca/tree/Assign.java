@@ -39,8 +39,8 @@ public class Assign extends AbstractBinaryExpr {
         return "=";
     }
 
-
-    protected void codeGenExpr(DecacCompiler compiler, GPRegister reg) {
+    @Override
+    public void codeGenExpr(DecacCompiler compiler, GPRegister reg) {
         getRightOperand().codeGenExpr(compiler, reg);
         DAddr addr = getLeftOperand().codeGenAddr(compiler);
         compiler.addInstruction(new STORE(reg, addr));

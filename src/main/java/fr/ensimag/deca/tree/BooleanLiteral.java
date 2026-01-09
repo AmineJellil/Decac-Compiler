@@ -55,7 +55,7 @@ public class BooleanLiteral extends AbstractExpr {
     }
 
     @Override
-    protected void codeGenExpr(DecacCompiler compiler, GPRegister reg) {
+    public void codeGenExpr(DecacCompiler compiler, GPRegister reg) {
         int val;
         if (getValue()){val=1;}
         else { val=0; }

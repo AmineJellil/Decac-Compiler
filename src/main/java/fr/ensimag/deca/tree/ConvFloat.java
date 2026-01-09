@@ -30,7 +30,8 @@ public class ConvFloat extends AbstractUnaryExpr {
         return "/* conv float */";
     }
 
-    protected void codeGenExpr(DecacCompiler compiler, GPRegister reg) {
+    @Override
+    public void codeGenExpr(DecacCompiler compiler, GPRegister reg) {
         getOperand().codeGenExpr(compiler, reg);
         compiler.addInstruction(new FLOAT(reg, reg));
     }
