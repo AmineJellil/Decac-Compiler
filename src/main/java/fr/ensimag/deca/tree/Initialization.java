@@ -58,7 +58,7 @@ public class Initialization extends AbstractInitialization {
     }
 
     @Override
-    protected void codeGenInitValue(DecacCompiler compiler, GPRegister Reg) {
+    protected void codeGenInitialization(DecacCompiler compiler, GPRegister Reg) {
         expression.codeGenExpr(compiler, Reg);
     }
 
