@@ -154,7 +154,9 @@ public abstract class AbstractExpr extends AbstractInst {
             s.println();
         }
     }
-    public abstract void codeGenExpr(DecacCompiler compiler, GPRegister reg);
+    public void codeGenExpr(DecacCompiler compiler, GPRegister reg){
+        throw new UnsupportedOperationException("not yet implemented");
+    }
 
    
 }
