@@ -1,0 +1,12 @@
+// Description:
+//    Programme contenant une declaration
+//    de variable de type indefini.
+//
+// Resultats:
+//
+// Historique:
+//    cree le 09/01/2026
+
+{
+   x x = 1;
+}

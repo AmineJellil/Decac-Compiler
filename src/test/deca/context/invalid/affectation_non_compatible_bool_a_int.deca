@@ -1,0 +1,17 @@
+// Description:
+//    Programme contenant une affectation
+//    a un entier a partir d'un booleen.
+//
+// Resultats:
+//    Erreur: Ligne 4: Type non compatible
+//    pour l'affectation
+//
+// Historique:
+//    cree le 09/01/2026
+//    ajoute au test context le 09/01/2026
+
+{
+    int x;
+    boolean y = true, z = true;
+    x = y || z;
+}

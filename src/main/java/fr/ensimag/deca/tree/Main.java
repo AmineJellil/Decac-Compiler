@@ -5,6 +5,11 @@ import java.io.PrintStream;
 import org.apache.commons.lang.Validate;
 import org.apache.log4j.Logger;
 
+import java.io.PrintStream;
+
+import org.apache.commons.lang.Validate;
+import org.apache.log4j.Logger;
+
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
@@ -48,6 +53,8 @@ public class Main extends AbstractMain {
             LOG.fatal("verify Main: context error", ex);
             throw ex;
         }
+        
+
         
 
         // Vous avez le droit de changer le profil fourni pour ces méthodes

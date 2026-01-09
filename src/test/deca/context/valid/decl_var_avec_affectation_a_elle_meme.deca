@@ -1,0 +1,12 @@
+// Description:
+//    Programme qui contient une declaration
+//    de variable qui s'affecte a elle meme.
+//
+// Resultats:
+//
+// Historique:
+//    cree le 06/01/2026
+
+{
+    int x = x;
+}
