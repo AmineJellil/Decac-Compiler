@@ -52,4 +52,9 @@ public class NoInitialization extends AbstractInitialization {
     protected void codeGenInitialization(DecacCompiler compiler, GPRegister Reg) {
         // nothing
     }
+
+    @Override
+    protected boolean isInitialization(){
+        return false;
+    }
 }
