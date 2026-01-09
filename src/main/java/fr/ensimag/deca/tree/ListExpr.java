@@ -18,6 +18,14 @@ public class ListExpr extends TreeList<AbstractExpr> {
 
     @Override
     public void decompile(IndentPrintStream s) {
-        throw new UnsupportedOperationException("Not yet implemented");
+        //throw new UnsupportedOperationException("Not yet implemented");
+        boolean firstexpr = true;
+        for (AbstractExpr expr : getList()) {
+            if (!firstexpr) {
+                s.print(", ");
+            }
+            expr.decompile(s);
+            firstexpr = false;
+        }
     }
 }

@@ -1,7 +1,6 @@
-// Generated from /user/0/ozgurb/ensimag/GL/Projet_GL/src/main/antlr4/fr/ensimag/deca/syntax/DecaParser.g4 by ANTLR 4.13.1
+// Generated from /home/jellilm/ensimag/GL/Projet_GL/src/main/antlr4/fr/ensimag/deca/syntax/DecaParser.g4 by ANTLR 4.13.1
 
     import fr.ensimag.deca.tree.*;
-    import fr.ensimag.deca.tools.SymbolTable;
     import java.io.PrintStream;
 
 import org.antlr.v4.runtime.atn.*;
@@ -59,8 +58,7 @@ public class DecaParser extends AbstractDecaParser {
 			"'if'", "'else'", "'||'", "'&&'", "'=='", "'!='", "'<='", "'>='", "'>'", 
 			"'<'", "'instanceof'", "'+'", "'-'", "'*'", "'/'", "'%'", "'!'", "'.'", 
 			"'readInt'", "'readFloat'", "'new'", "'true'", "'false'", "'this'", "'null'", 
-			"'class'", "'extends'", "'protected'", "'asm'", null, null, null, null, 
-			null, "' '"
+			"'class'", "'extends'", "'protected'", "'asm'"
 		};
 	}
 	private static final String[] _LITERAL_NAMES = makeLiteralNames();
@@ -465,6 +463,7 @@ public class DecaParser extends AbstractDecaParser {
 		public AbstractDeclVar tree;
 		public IdentContext i;
 		public IdentContext ident;
+		public Token EQUALS;
 		public ExprContext e;
 		public IdentContext ident() {
 			return getRuleContext(IdentContext.class,0);
@@ -495,7 +494,7 @@ public class DecaParser extends AbstractDecaParser {
 
 			        assert(_localctx.t != null);
 			        assert(((Decl_varContext)_localctx).ident.tree != null);
-			        ((Decl_varContext)_localctx).tree =  new DeclVar(_localctx.t, ((Decl_varContext)_localctx).ident.tree, new NoInitialization());
+			        AbstractInitialization init = new NoInitialization();
 			        
 			setState(118);
 			_errHandler.sync(this);
@@ -503,19 +502,20 @@ public class DecaParser extends AbstractDecaParser {
 			if (_la==EQUALS) {
 				{
 				setState(114);
-				match(EQUALS);
+				((Decl_varContext)_localctx).EQUALS = match(EQUALS);
 				setState(115);
 				((Decl_varContext)_localctx).e = expr();
 
-				        assert(_localctx.t != null);
-				        assert(((Decl_varContext)_localctx).ident.tree != null);
 				        assert(((Decl_varContext)_localctx).e.tree != null);
-				        ((Decl_varContext)_localctx).tree =  new DeclVar(_localctx.t, ((Decl_varContext)_localctx).ident.tree, new Initialization(((Decl_varContext)_localctx).e.tree));
+				        init = new Initialization(((Decl_varContext)_localctx).e.tree);
+				        setLocation(init, ((Decl_varContext)_localctx).EQUALS);
 				        
 				}
 			}
 
 
+			        ((Decl_varContext)_localctx).tree =  new DeclVar(_localctx.t, ((Decl_varContext)_localctx).ident.tree, init);
+			        setLocation(_localctx.tree, (((Decl_varContext)_localctx).ident!=null?(((Decl_varContext)_localctx).ident.start):null));
 			        
 			}
 		}
@@ -598,8 +598,10 @@ public class DecaParser extends AbstractDecaParser {
 		public Token PRINTX;
 		public Token PRINTLNX;
 		public If_then_elseContext if_then_else;
+		public Token WHILE;
 		public ExprContext condition;
 		public List_instContext body;
+		public Token RETURN;
 		public ExprContext expr;
 		public TerminalNode SEMI() { return getToken(DecaParser.SEMI, 0); }
 		public ExprContext expr() {
@@ -761,6 +763,7 @@ public class DecaParser extends AbstractDecaParser {
 				((InstContext)_localctx).if_then_else = if_then_else();
 
 				            assert(((InstContext)_localctx).if_then_else.tree != null);
+				            ((InstContext)_localctx).tree =  ((InstContext)_localctx).if_then_else.tree;
 				        
 				}
 				break;
@@ -768,7 +771,7 @@ public class DecaParser extends AbstractDecaParser {
 				enterOuterAlt(_localctx, 8);
 				{
 				setState(167);
-				match(WHILE);
+				((InstContext)_localctx).WHILE = match(WHILE);
 				setState(168);
 				match(OPARENT);
 				setState(169);
@@ -784,6 +787,8 @@ public class DecaParser extends AbstractDecaParser {
 
 				            assert(((InstContext)_localctx).condition.tree != null);
 				            assert(((InstContext)_localctx).body.tree != null);
+				            ((InstContext)_localctx).tree =  new While(((InstContext)_localctx).condition.tree, ((InstContext)_localctx).body.tree);
+				            setLocation(_localctx.tree, ((InstContext)_localctx).WHILE);
 				        
 				}
 				break;
@@ -791,7 +796,7 @@ public class DecaParser extends AbstractDecaParser {
 				enterOuterAlt(_localctx, 9);
 				{
 				setState(176);
-				match(RETURN);
+				((InstContext)_localctx).RETURN = match(RETURN);
 				setState(177);
 				((InstContext)_localctx).expr = expr();
 				setState(178);
@@ -799,6 +804,7 @@ public class DecaParser extends AbstractDecaParser {
 
 				            assert(((InstContext)_localctx).expr.tree != null);
 				            ((InstContext)_localctx).tree =  ((InstContext)_localctx).expr.tree;
+				            setLocation(_localctx.tree, ((InstContext)_localctx).RETURN);
 				        
 				}
 				break;
@@ -873,6 +879,8 @@ public class DecaParser extends AbstractDecaParser {
 		If_then_elseContext _localctx = new If_then_elseContext(_ctx, getState());
 		enterRule(_localctx, 18, RULE_if_then_else);
 
+		    IfThenElse brancheCourante = null;
+		    ListInst l;
 
 		int _la;
 		try {
@@ -894,6 +902,11 @@ public class DecaParser extends AbstractDecaParser {
 			setState(189);
 			match(CBRACE);
 
+			            assert(((If_then_elseContext)_localctx).condition.tree != null);
+			            assert(((If_then_elseContext)_localctx).li_if.tree != null);
+			            ((If_then_elseContext)_localctx).tree =  new IfThenElse(((If_then_elseContext)_localctx).condition.tree, ((If_then_elseContext)_localctx).li_if.tree, new ListInst());
+			            setLocation(_localctx.tree, ((If_then_elseContext)_localctx).if1);
+			            brancheCourante = _localctx.tree;
 			        
 			setState(203);
 			_errHandler.sync(this);
@@ -919,6 +932,14 @@ public class DecaParser extends AbstractDecaParser {
 					setState(198);
 					match(CBRACE);
 
+					            assert(((If_then_elseContext)_localctx).elsif_cond.tree != null);
+					            assert(((If_then_elseContext)_localctx).elsif_li.tree != null);
+					            l = new ListInst();
+					            IfThenElse elseBranche = new IfThenElse(((If_then_elseContext)_localctx).elsif_cond.tree, ((If_then_elseContext)_localctx).elsif_li.tree, new ListInst());
+					            setLocation(elseBranche, ((If_then_elseContext)_localctx).elsif);
+					            l.add(elseBranche);
+					            brancheCourante.setElseBranch(l);
+					            brancheCourante = elseBranche;
 					        
 					}
 					} 
@@ -941,6 +962,7 @@ public class DecaParser extends AbstractDecaParser {
 				setState(209);
 				match(CBRACE);
 
+				           brancheCourante.setElseBranch(((If_then_elseContext)_localctx).li_else.tree);
 				        
 				}
 			}
@@ -1010,6 +1032,7 @@ public class DecaParser extends AbstractDecaParser {
 					setState(217);
 					((List_exprContext)_localctx).e2 = expr();
 
+					       _localctx.tree.add(((List_exprContext)_localctx).e2.tree);
 					        
 					}
 					}
@@ -1075,6 +1098,7 @@ public class DecaParser extends AbstractDecaParser {
 	public static class Assign_exprContext extends ParserRuleContext {
 		public AbstractExpr tree;
 		public Or_exprContext e;
+		public Token EQUALS;
 		public Assign_exprContext e2;
 		public Or_exprContext or_expr() {
 			return getRuleContext(Or_exprContext.class,0);
@@ -1108,13 +1132,14 @@ public class DecaParser extends AbstractDecaParser {
 				            }
 				        
 				setState(232);
-				match(EQUALS);
+				((Assign_exprContext)_localctx).EQUALS = match(EQUALS);
 				setState(233);
 				((Assign_exprContext)_localctx).e2 = assign_expr();
 
 				            assert(((Assign_exprContext)_localctx).e.tree != null);
 				            assert(((Assign_exprContext)_localctx).e2.tree != null);
 				            ((Assign_exprContext)_localctx).tree =  new Assign((AbstractLValue) ((Assign_exprContext)_localctx).e.tree, ((Assign_exprContext)_localctx).e2.tree);
+				            setLocation(_localctx.tree, ((Assign_exprContext)_localctx).EQUALS);
 				        
 				}
 				break;
@@ -1149,6 +1174,7 @@ public class DecaParser extends AbstractDecaParser {
 		public AbstractExpr tree;
 		public Or_exprContext e1;
 		public And_exprContext e;
+		public Token OR;
 		public And_exprContext e2;
 		public And_exprContext and_expr() {
 			return getRuleContext(And_exprContext.class,0);
@@ -1202,13 +1228,14 @@ public class DecaParser extends AbstractDecaParser {
 					setState(243);
 					if (!(precpred(_ctx, 1))) throw new FailedPredicateException(this, "precpred(_ctx, 1)");
 					setState(244);
-					match(OR);
+					((Or_exprContext)_localctx).OR = match(OR);
 					setState(245);
 					((Or_exprContext)_localctx).e2 = and_expr(0);
 
 					                      assert(((Or_exprContext)_localctx).e1.tree != null);
 					                      assert(((Or_exprContext)_localctx).e2.tree != null);
 					                      ((Or_exprContext)_localctx).tree =  new Or(((Or_exprContext)_localctx).e1.tree, ((Or_exprContext)_localctx).e2.tree);
+					                      setLocation(_localctx.tree, ((Or_exprContext)_localctx).OR);
 					                 
 					}
 					} 
@@ -1235,6 +1262,7 @@ public class DecaParser extends AbstractDecaParser {
 		public AbstractExpr tree;
 		public And_exprContext e1;
 		public Eq_neq_exprContext e;
+		public Token AND;
 		public Eq_neq_exprContext e2;
 		public Eq_neq_exprContext eq_neq_expr() {
 			return getRuleContext(Eq_neq_exprContext.class,0);
@@ -1288,13 +1316,14 @@ public class DecaParser extends AbstractDecaParser {
 					setState(257);
 					if (!(precpred(_ctx, 1))) throw new FailedPredicateException(this, "precpred(_ctx, 1)");
 					setState(258);
-					match(AND);
+					((And_exprContext)_localctx).AND = match(AND);
 					setState(259);
 					((And_exprContext)_localctx).e2 = eq_neq_expr(0);
 
 					                      assert(((And_exprContext)_localctx).e1.tree != null);
 					                      assert(((And_exprContext)_localctx).e2.tree != null);
 					                      ((And_exprContext)_localctx).tree =  new And(((And_exprContext)_localctx).e1.tree, ((And_exprContext)_localctx).e2.tree);
+					                      setLocation(_localctx.tree, ((And_exprContext)_localctx).AND);
 					                  
 					}
 					} 
@@ -1321,7 +1350,9 @@ public class DecaParser extends AbstractDecaParser {
 		public AbstractExpr tree;
 		public Eq_neq_exprContext e1;
 		public Inequality_exprContext e;
+		public Token EQEQ;
 		public Inequality_exprContext e2;
+		public Token NEQ;
 		public Inequality_exprContext inequality_expr() {
 			return getRuleContext(Inequality_exprContext.class,0);
 		}
@@ -1379,13 +1410,14 @@ public class DecaParser extends AbstractDecaParser {
 						setState(271);
 						if (!(precpred(_ctx, 2))) throw new FailedPredicateException(this, "precpred(_ctx, 2)");
 						setState(272);
-						match(EQEQ);
+						((Eq_neq_exprContext)_localctx).EQEQ = match(EQEQ);
 						setState(273);
 						((Eq_neq_exprContext)_localctx).e2 = inequality_expr(0);
 
 						                      assert(((Eq_neq_exprContext)_localctx).e1.tree != null);
 						                      assert(((Eq_neq_exprContext)_localctx).e2.tree != null);
 						                      ((Eq_neq_exprContext)_localctx).tree =  new Equals(((Eq_neq_exprContext)_localctx).e1.tree, ((Eq_neq_exprContext)_localctx).e2.tree);
+						                      setLocation(_localctx.tree, ((Eq_neq_exprContext)_localctx).EQEQ);
 						                  
 						}
 						break;
@@ -1397,13 +1429,14 @@ public class DecaParser extends AbstractDecaParser {
 						setState(276);
 						if (!(precpred(_ctx, 1))) throw new FailedPredicateException(this, "precpred(_ctx, 1)");
 						setState(277);
-						match(NEQ);
+						((Eq_neq_exprContext)_localctx).NEQ = match(NEQ);
 						setState(278);
 						((Eq_neq_exprContext)_localctx).e2 = inequality_expr(0);
 
 						                      assert(((Eq_neq_exprContext)_localctx).e1.tree != null);
 						                      assert(((Eq_neq_exprContext)_localctx).e2.tree != null);
 						                      ((Eq_neq_exprContext)_localctx).tree =  new NotEquals(((Eq_neq_exprContext)_localctx).e1.tree, ((Eq_neq_exprContext)_localctx).e2.tree);
+						                      setLocation(_localctx.tree, ((Eq_neq_exprContext)_localctx).NEQ);
 						                  
 						}
 						break;
@@ -1432,7 +1465,11 @@ public class DecaParser extends AbstractDecaParser {
 		public AbstractExpr tree;
 		public Inequality_exprContext e1;
 		public Sum_exprContext e;
+		public Token LEQ;
 		public Sum_exprContext e2;
+		public Token GEQ;
+		public Token GT;
+		public Token LT;
 		public TypeContext type;
 		public Sum_exprContext sum_expr() {
 			return getRuleContext(Sum_exprContext.class,0);
@@ -1497,13 +1534,14 @@ public class DecaParser extends AbstractDecaParser {
 						setState(290);
 						if (!(precpred(_ctx, 5))) throw new FailedPredicateException(this, "precpred(_ctx, 5)");
 						setState(291);
-						match(LEQ);
+						((Inequality_exprContext)_localctx).LEQ = match(LEQ);
 						setState(292);
 						((Inequality_exprContext)_localctx).e2 = sum_expr(0);
 
 						                      assert(((Inequality_exprContext)_localctx).e1.tree != null);
 						                      assert(((Inequality_exprContext)_localctx).e2.tree != null);
 						                      ((Inequality_exprContext)_localctx).tree =  new LowerOrEqual(((Inequality_exprContext)_localctx).e1.tree, ((Inequality_exprContext)_localctx).e2.tree);
+						                      setLocation(_localctx.tree, ((Inequality_exprContext)_localctx).LEQ);
 						                  
 						}
 						break;
@@ -1515,13 +1553,14 @@ public class DecaParser extends AbstractDecaParser {
 						setState(295);
 						if (!(precpred(_ctx, 4))) throw new FailedPredicateException(this, "precpred(_ctx, 4)");
 						setState(296);
-						match(GEQ);
+						((Inequality_exprContext)_localctx).GEQ = match(GEQ);
 						setState(297);
 						((Inequality_exprContext)_localctx).e2 = sum_expr(0);
 
 						                      assert(((Inequality_exprContext)_localctx).e1.tree != null);
 						                      assert(((Inequality_exprContext)_localctx).e2.tree != null);
 						                      ((Inequality_exprContext)_localctx).tree =  new GreaterOrEqual(((Inequality_exprContext)_localctx).e1.tree, ((Inequality_exprContext)_localctx).e2.tree);
+						                      setLocation(_localctx.tree, ((Inequality_exprContext)_localctx).GEQ);
 						                  
 						}
 						break;
@@ -1533,13 +1572,14 @@ public class DecaParser extends AbstractDecaParser {
 						setState(300);
 						if (!(precpred(_ctx, 3))) throw new FailedPredicateException(this, "precpred(_ctx, 3)");
 						setState(301);
-						match(GT);
+						((Inequality_exprContext)_localctx).GT = match(GT);
 						setState(302);
 						((Inequality_exprContext)_localctx).e2 = sum_expr(0);
 
 						                      assert(((Inequality_exprContext)_localctx).e1.tree != null);
 						                      assert(((Inequality_exprContext)_localctx).e2.tree != null);
 						                      ((Inequality_exprContext)_localctx).tree =  new Greater(((Inequality_exprContext)_localctx).e1.tree, ((Inequality_exprContext)_localctx).e2.tree);
+						                      setLocation(_localctx.tree, ((Inequality_exprContext)_localctx).GT);
 						                  
 						}
 						break;
@@ -1551,13 +1591,14 @@ public class DecaParser extends AbstractDecaParser {
 						setState(305);
 						if (!(precpred(_ctx, 2))) throw new FailedPredicateException(this, "precpred(_ctx, 2)");
 						setState(306);
-						match(LT);
+						((Inequality_exprContext)_localctx).LT = match(LT);
 						setState(307);
 						((Inequality_exprContext)_localctx).e2 = sum_expr(0);
 
 						                      assert(((Inequality_exprContext)_localctx).e1.tree != null);
 						                      assert(((Inequality_exprContext)_localctx).e2.tree != null);
 						                      ((Inequality_exprContext)_localctx).tree =  new Lower(((Inequality_exprContext)_localctx).e1.tree, ((Inequality_exprContext)_localctx).e2.tree);
+						                      setLocation(_localctx.tree, ((Inequality_exprContext)_localctx).LT);
 						                  
 						}
 						break;
@@ -1575,6 +1616,7 @@ public class DecaParser extends AbstractDecaParser {
 
 						                      assert(((Inequality_exprContext)_localctx).e1.tree != null);
 						                      assert(((Inequality_exprContext)_localctx).type.tree != null);
+						                      // @Oussama : Optional TODO : Programme complet
 						                  
 						}
 						break;
@@ -1603,7 +1645,9 @@ public class DecaParser extends AbstractDecaParser {
 		public AbstractExpr tree;
 		public Sum_exprContext e1;
 		public Mult_exprContext e;
+		public Token PLUS;
 		public Mult_exprContext e2;
+		public Token MINUS;
 		public Mult_exprContext mult_expr() {
 			return getRuleContext(Mult_exprContext.class,0);
 		}
@@ -1661,13 +1705,14 @@ public class DecaParser extends AbstractDecaParser {
 						setState(324);
 						if (!(precpred(_ctx, 2))) throw new FailedPredicateException(this, "precpred(_ctx, 2)");
 						setState(325);
-						match(PLUS);
+						((Sum_exprContext)_localctx).PLUS = match(PLUS);
 						setState(326);
 						((Sum_exprContext)_localctx).e2 = mult_expr(0);
 
 						                      assert(((Sum_exprContext)_localctx).e1.tree != null);
 						                      assert(((Sum_exprContext)_localctx).e2.tree != null);
 						                      ((Sum_exprContext)_localctx).tree =  new Plus(((Sum_exprContext)_localctx).e1.tree, ((Sum_exprContext)_localctx).e2.tree);
+						                      setLocation(_localctx.tree, ((Sum_exprContext)_localctx).PLUS);
 						                  
 						}
 						break;
@@ -1679,13 +1724,14 @@ public class DecaParser extends AbstractDecaParser {
 						setState(329);
 						if (!(precpred(_ctx, 1))) throw new FailedPredicateException(this, "precpred(_ctx, 1)");
 						setState(330);
-						match(MINUS);
+						((Sum_exprContext)_localctx).MINUS = match(MINUS);
 						setState(331);
 						((Sum_exprContext)_localctx).e2 = mult_expr(0);
 
 						                      assert(((Sum_exprContext)_localctx).e1.tree != null);
 						                      assert(((Sum_exprContext)_localctx).e2.tree != null);
 						                      ((Sum_exprContext)_localctx).tree =  new Minus(((Sum_exprContext)_localctx).e1.tree, ((Sum_exprContext)_localctx).e2.tree);
+						                      setLocation(_localctx.tree, ((Sum_exprContext)_localctx).MINUS);
 						                  
 						}
 						break;
@@ -1714,7 +1760,10 @@ public class DecaParser extends AbstractDecaParser {
 		public AbstractExpr tree;
 		public Mult_exprContext e1;
 		public Unary_exprContext e;
+		public Token TIMES;
 		public Unary_exprContext e2;
+		public Token SLASH;
+		public Token PERCENT;
 		public Unary_exprContext unary_expr() {
 			return getRuleContext(Unary_exprContext.class,0);
 		}
@@ -1773,13 +1822,14 @@ public class DecaParser extends AbstractDecaParser {
 						setState(343);
 						if (!(precpred(_ctx, 3))) throw new FailedPredicateException(this, "precpred(_ctx, 3)");
 						setState(344);
-						match(TIMES);
+						((Mult_exprContext)_localctx).TIMES = match(TIMES);
 						setState(345);
 						((Mult_exprContext)_localctx).e2 = unary_expr();
 
 						                      assert(((Mult_exprContext)_localctx).e1.tree != null);
 						                      assert(((Mult_exprContext)_localctx).e2.tree != null);
 						                      ((Mult_exprContext)_localctx).tree =  new Multiply(((Mult_exprContext)_localctx).e1.tree, ((Mult_exprContext)_localctx).e2.tree);
+						                      setLocation(_localctx.tree, ((Mult_exprContext)_localctx).TIMES);
 						                  
 						}
 						break;
@@ -1791,13 +1841,14 @@ public class DecaParser extends AbstractDecaParser {
 						setState(348);
 						if (!(precpred(_ctx, 2))) throw new FailedPredicateException(this, "precpred(_ctx, 2)");
 						setState(349);
-						match(SLASH);
+						((Mult_exprContext)_localctx).SLASH = match(SLASH);
 						setState(350);
 						((Mult_exprContext)_localctx).e2 = unary_expr();
 
 						                      assert(((Mult_exprContext)_localctx).e1.tree != null);
 						                      assert(((Mult_exprContext)_localctx).e2.tree != null);
 						                      ((Mult_exprContext)_localctx).tree =  new Divide(((Mult_exprContext)_localctx).e1.tree, ((Mult_exprContext)_localctx).e2.tree);
+						                      setLocation(_localctx.tree, ((Mult_exprContext)_localctx).SLASH);
 						                  
 						}
 						break;
@@ -1809,13 +1860,14 @@ public class DecaParser extends AbstractDecaParser {
 						setState(353);
 						if (!(precpred(_ctx, 1))) throw new FailedPredicateException(this, "precpred(_ctx, 1)");
 						setState(354);
-						match(PERCENT);
+						((Mult_exprContext)_localctx).PERCENT = match(PERCENT);
 						setState(355);
 						((Mult_exprContext)_localctx).e2 = unary_expr();
 
 						                      assert(((Mult_exprContext)_localctx).e1.tree != null);
 						                      assert(((Mult_exprContext)_localctx).e2.tree != null);
 						                      ((Mult_exprContext)_localctx).tree =  new Modulo(((Mult_exprContext)_localctx).e1.tree, ((Mult_exprContext)_localctx).e2.tree);
+						                      setLocation(_localctx.tree, ((Mult_exprContext)_localctx).PERCENT);
 						                  
 						}
 						break;
@@ -1876,6 +1928,7 @@ public class DecaParser extends AbstractDecaParser {
 
 				            assert(((Unary_exprContext)_localctx).e.tree != null);
 				            ((Unary_exprContext)_localctx).tree =  new UnaryMinus(((Unary_exprContext)_localctx).e.tree);
+				            setLocation(_localctx.tree, ((Unary_exprContext)_localctx).op);
 				        
 				}
 				break;
@@ -1889,6 +1942,7 @@ public class DecaParser extends AbstractDecaParser {
 
 				            assert(((Unary_exprContext)_localctx).e.tree != null);
 				            ((Unary_exprContext)_localctx).tree =  new Not(((Unary_exprContext)_localctx).e.tree);
+				            setLocation(_localctx.tree, ((Unary_exprContext)_localctx).op);
 				        
 				}
 				break;
@@ -2057,6 +2111,8 @@ public class DecaParser extends AbstractDecaParser {
 		public IdentContext m;
 		public List_exprContext args;
 		public ExprContext expr;
+		public Token READINT;
+		public Token READFLOAT;
 		public Token cast;
 		public TypeContext type;
 		public LiteralContext literal;
@@ -2124,7 +2180,7 @@ public class DecaParser extends AbstractDecaParser {
 
 				            assert(((Primary_exprContext)_localctx).args.tree != null);
 				            assert(((Primary_exprContext)_localctx).m.tree != null);
-				            // @Oussama : TODO : expression avec appel de fonction
+				            // @Oussama : TODO : Programme avec objets - expression avec appel de fonction
 				        
 				}
 				break;
@@ -2147,13 +2203,14 @@ public class DecaParser extends AbstractDecaParser {
 				enterOuterAlt(_localctx, 4);
 				{
 				setState(411);
-				match(READINT);
+				((Primary_exprContext)_localctx).READINT = match(READINT);
 				setState(412);
 				match(OPARENT);
 				setState(413);
 				match(CPARENT);
 
 				            ((Primary_exprContext)_localctx).tree =  new ReadInt();
+				            setLocation(_localctx.tree, ((Primary_exprContext)_localctx).READINT);
 				        
 				}
 				break;
@@ -2161,13 +2218,14 @@ public class DecaParser extends AbstractDecaParser {
 				enterOuterAlt(_localctx, 5);
 				{
 				setState(415);
-				match(READFLOAT);
+				((Primary_exprContext)_localctx).READFLOAT = match(READFLOAT);
 				setState(416);
 				match(OPARENT);
 				setState(417);
 				match(CPARENT);
 
 				            ((Primary_exprContext)_localctx).tree =  new ReadFloat();
+				            setLocation(_localctx.tree, ((Primary_exprContext)_localctx).READFLOAT);
 				        
 				}
 				break;
@@ -2307,7 +2365,7 @@ public class DecaParser extends AbstractDecaParser {
 				((LiteralContext)_localctx).INT = match(INT);
 
 				        ((LiteralContext)_localctx).tree =  new IntLiteral(Integer.parseInt(((LiteralContext)_localctx).INT.getText()));
-				        setLocation(_localctx.tree,((LiteralContext)_localctx).INT);
+				        setLocation(_localctx.tree, ((LiteralContext)_localctx).INT);
 				        
 				}
 				break;
@@ -2318,7 +2376,7 @@ public class DecaParser extends AbstractDecaParser {
 				((LiteralContext)_localctx).fd = match(FLOAT);
 
 				        ((LiteralContext)_localctx).tree =  new FloatLiteral(Float.parseFloat(((LiteralContext)_localctx).fd.getText()));
-				        setLocation(_localctx.tree,((LiteralContext)_localctx).fd);
+				        setLocation(_localctx.tree, ((LiteralContext)_localctx).fd);
 				        
 				}
 				break;
@@ -2329,7 +2387,7 @@ public class DecaParser extends AbstractDecaParser {
 				((LiteralContext)_localctx).STRING = match(STRING);
 
 				        ((LiteralContext)_localctx).tree =  new StringLiteral(((LiteralContext)_localctx).STRING.getText());
-				        setLocation(_localctx.tree,((LiteralContext)_localctx).STRING);
+				        setLocation(_localctx.tree, ((LiteralContext)_localctx).STRING);
 				        
 				}
 				break;
@@ -2340,7 +2398,7 @@ public class DecaParser extends AbstractDecaParser {
 				((LiteralContext)_localctx).TRUE = match(TRUE);
 
 				        ((LiteralContext)_localctx).tree =  new BooleanLiteral(true);
-				        setLocation(_localctx.tree,((LiteralContext)_localctx).TRUE);
+				        setLocation(_localctx.tree, ((LiteralContext)_localctx).TRUE);
 				        
 				}
 				break;
@@ -2351,7 +2409,7 @@ public class DecaParser extends AbstractDecaParser {
 				((LiteralContext)_localctx).FALSE = match(FALSE);
 
 				        ((LiteralContext)_localctx).tree =  new BooleanLiteral(false);
-				        setLocation(_localctx.tree,((LiteralContext)_localctx).FALSE);
+				        setLocation(_localctx.tree, ((LiteralContext)_localctx).FALSE);
 				        
 				}
 				break;
@@ -2411,7 +2469,7 @@ public class DecaParser extends AbstractDecaParser {
 			((IdentContext)_localctx).IDENT = match(IDENT);
 
 			        ((IdentContext)_localctx).tree =  new Identifier(getDecacCompiler().createSymbol(((IdentContext)_localctx).IDENT.getText()));
-			        setLocation(_localctx.tree,((IdentContext)_localctx).IDENT);
+			        setLocation(_localctx.tree, ((IdentContext)_localctx).IDENT);
 			        
 			}
 		}
