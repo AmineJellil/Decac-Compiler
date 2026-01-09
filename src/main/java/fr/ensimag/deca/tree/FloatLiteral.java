@@ -1,15 +1,18 @@
 package fr.ensimag.deca.tree;
 
-import fr.ensimag.deca.context.Type;
+import java.io.PrintStream;
+
+import org.apache.commons.lang.Validate;
+
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
+import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.tools.IndentPrintStream;
-import java.io.PrintStream;
-import org.apache.commons.lang.Validate;
-import fr.ensimag.ima.pseudocode.instructions.LOAD;
 import fr.ensimag.ima.pseudocode.GPRegister;
+import fr.ensimag.ima.pseudocode.ImmediateFloat;
+import fr.ensimag.ima.pseudocode.instructions.LOAD;
 /**
  * Single precision, floating-point literal
  *
@@ -62,6 +65,6 @@ public class FloatLiteral extends AbstractExpr {
     
     @Override
     public void codeGenExpr(DecacCompiler compiler, GPRegister reg) {
-        compiler.addInstruction(new LOAD(getValue(), reg));
+        compiler.addInstruction(new LOAD(new ImmediateFloat(getValue()), reg));
     }
 }
