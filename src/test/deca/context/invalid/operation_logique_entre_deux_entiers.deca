@@ -1,0 +1,17 @@
+// Description:
+//    Programme contenant une operation
+//    logique entre deux entiers.
+//
+// Resultats:
+//    Erreur: Ligne 3: Opération booléenne
+//    invalide: les opérandes doivent être
+//    de type boolean (règle 3.33)
+//
+// Historique:
+//    cree le 09/01/2026
+//    ajoute au test context le 09/01/2026
+
+{
+    int x = 1, y = 2;
+    boolean z = x && y;
+}

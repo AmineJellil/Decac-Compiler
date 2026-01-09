@@ -1,0 +1,15 @@
+// Description:
+//    Affichage en flottant de la moitié
+//    du carre d'un entier.
+//
+// Resultats:
+//    0.5*([input]^2)
+//
+// Historique:
+//    cree le 09/01/2026
+
+{
+   int x ;
+   x=readInt() ;
+   println(0.5*(x*x)) ;
+}
