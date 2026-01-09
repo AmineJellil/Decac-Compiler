@@ -57,9 +57,6 @@ public class Main extends AbstractMain {
         compiler.addComment("Variables declarations:");
         
         // A FAIRE: traiter les déclarations de variables.
-        for( AbstractDeclVar dv : declVariables.getList()){
-            dv.codeGenDeclVar(compiler);
-        }
         declVariables.codeGenListDeclVar(compiler);
         compiler.addComment("Beginning of main instructions:");
         insts.codeGenListInst(compiler);

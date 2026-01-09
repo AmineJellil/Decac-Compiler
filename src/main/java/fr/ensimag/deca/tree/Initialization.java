@@ -56,4 +56,10 @@ public class Initialization extends AbstractInitialization {
     protected void prettyPrintChildren(PrintStream s, String prefix) {
         expression.prettyPrint(s, prefix, true);
     }
+
+    @Override
+    protected void codeGenInitValue(DecacCompiler compiler, GPRegister Reg) {
+        expression.codeGenExpr(compiler, Reg);
+    }
+
 }

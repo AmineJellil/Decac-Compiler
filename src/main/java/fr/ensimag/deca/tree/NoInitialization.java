@@ -48,4 +48,8 @@ public class NoInitialization extends AbstractInitialization {
         // leaf node => nothing to do
     }
 
+    @Override
+    protected void codeGenInitValue(DecacCompiler compiler, GPRegister Reg) {
+        // nothing
+    }
 }

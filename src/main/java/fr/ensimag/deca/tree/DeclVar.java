@@ -73,4 +73,15 @@ public class DeclVar extends AbstractDeclVar {
         varName.prettyPrint(s, prefix, false);
         initialization.prettyPrint(s, prefix, true);
     }
+
+    @Override
+    protected void codeGenDeclVar(DecacCompiler compiler, int gb) {
+        DAddr addr = new RegisterOffset(gb, Register.GB);
+        varName.getDefinition().setOperand(addr);
+
+        GPRegister r = Register.R2; //tmp
+
+        initialization.codeGenInitValue(compiler, r);
+        compiler.addInstruction(new STORE(r, addr));
+    }
 }
