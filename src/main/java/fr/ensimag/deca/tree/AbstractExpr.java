@@ -11,6 +11,7 @@ import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.tools.DecacInternalError;
 import fr.ensimag.deca.tools.IndentPrintStream;
+import fr.ensimag.ima.pseudocode.GPRegister;
 
 /**
  * Expression, i.e. anything that has a value.
@@ -142,4 +143,6 @@ public abstract class AbstractExpr extends AbstractInst {
             s.println();
         }
     }
+
+    public abstract void codeGenExpr(DecacCompiler compiler, GPRegister targetReg);
 }

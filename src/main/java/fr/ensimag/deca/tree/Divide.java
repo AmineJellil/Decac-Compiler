@@ -1,5 +1,8 @@
 package fr.ensimag.deca.tree;
 
+import fr.ensimag.deca.DecacCompiler;
+import fr.ensimag.ima.pseudocode.GPRegister;
+import fr.ensimag.ima.pseudocode.instructions.DIV;
 
 /**
  *
@@ -17,4 +20,13 @@ public class Divide extends AbstractOpArith {
         return "/";
     }
 
+    @Override
+    public void codeGenExpr(DecacCompiler compiler, GPRegister targetReg) {
+        getLeftOperand().codeGenExpr(compiler, targetReg);
+        GPRegister r = targetReg ;// tmp il faut changer
+
+        getRightOperand().codeGenExpr(compiler, r);
+
+        compiler.addInstruction(new DIV(r, targetReg));
+    }
 }
