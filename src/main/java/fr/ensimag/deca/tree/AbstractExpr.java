@@ -11,6 +11,7 @@ import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.tools.DecacInternalError;
 import fr.ensimag.deca.tools.IndentPrintStream;
+import fr.ensimag.ima.pseudocode.GPRegister;
 
 /**
  * Expression, i.e. anything that has a value.
@@ -19,7 +20,7 @@ import fr.ensimag.deca.tools.IndentPrintStream;
  * @date 01/01/2026
  */
 public abstract class AbstractExpr extends AbstractInst {
-
+    protected abstract void codeGenExpr(DecacCompiler compiler, GPRegister reg);
     /**
      * @return true if the expression does not correspond to any concrete token
      * in the source code (and should be decompiled to the empty string).
@@ -143,5 +144,5 @@ public abstract class AbstractExpr extends AbstractInst {
         }
     }
 
-    protected abstract void codeGenExpr(DecacCompiler compiler, GPRegister reg);
+   
 }

@@ -8,7 +8,8 @@ import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import java.io.PrintStream;
 import org.apache.commons.lang.Validate;
-
+import fr.ensimag.ima.pseudocode.instructions.LOAD;
+import fr.ensimag.ima.pseudocode.GPRegister;
 /**
  * Single precision, floating-point literal
  *
@@ -58,4 +59,8 @@ public class FloatLiteral extends AbstractExpr {
         // leaf node => nothing to do
     }
 
+    
+    protected void codeGenExpr(DecacCompiler compiler, GPRegister reg) {
+        compiler.addInstruction(new LOAD(getValue(), reg));
+    }
 }
