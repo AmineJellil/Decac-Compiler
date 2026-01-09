@@ -1,0 +1,29 @@
+// Description:
+//    Programme calculant factorielle
+//    d'un entier en entree entre 1
+//    et 100.
+//
+// Resultats:
+//
+//
+// Historique:
+//    cree le 09/01/2026
+
+{
+    int i, j, res;
+    print("Bienvenue, entrer un nombre entre 1 et 100 : ");
+    i = readInt();
+    println(i);
+    if (!(i > 0 && i <= 100)) {
+        println("Votre entier '", i, "' n'est pas accepte. Au revoir!");
+    } else {
+        res = 1;
+        j = 0;
+        while (j < i) {
+            res = res * (j+1);
+            j = j + 1;
+        }
+        println(i, "! = ", res);
+
+    }
+}
