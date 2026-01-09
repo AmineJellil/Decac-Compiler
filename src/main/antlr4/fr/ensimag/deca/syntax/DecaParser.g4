@@ -148,13 +148,12 @@ inst returns[AbstractInst tree]
     | if_then_else {
             assert($if_then_else.tree != null);
             $tree = $if_then_else.tree;
-            setLocation($tree, $if_then_else.start);
         }
     | WHILE OPARENT condition=expr CPARENT OBRACE body=list_inst CBRACE {
             assert($condition.tree != null);
             assert($body.tree != null);
             $tree = new While($condition.tree, $body.tree);
-            setLocation($tree, $body.start);
+            setLocation($tree, $WHILE);
         }
     | RETURN expr SEMI {
             assert($expr.tree != null);
@@ -172,6 +171,7 @@ if_then_else returns[IfThenElse tree]
             assert($condition.tree != null);
             assert($li_if.tree != null);
             $tree = new IfThenElse($condition.tree, $li_if.tree, new ListInst());
+            setLocation($tree, $if1);
             brancheCourante = $tree;
         }
       (ELSE elsif=IF OPARENT elsif_cond=expr CPARENT OBRACE elsif_li=list_inst CBRACE {
@@ -179,6 +179,7 @@ if_then_else returns[IfThenElse tree]
             assert($elsif_li.tree != null);
             l = new ListInst();
             IfThenElse elseBranche = new IfThenElse($elsif_cond.tree, $elsif_li.tree, new ListInst());
+            setLocation(elseBranche, $elsif);
             l.add(elseBranche);
             brancheCourante.setElseBranch(l);
             brancheCourante = elseBranche;
