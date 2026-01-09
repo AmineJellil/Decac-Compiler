@@ -7,6 +7,6 @@ public final class LabelGestion{
 
     public Label create(String nom){
         n++;
-        return new Label(n+"_"+nom);
+        return new Label("lable"+n+"_"+nom);
     }
 }
