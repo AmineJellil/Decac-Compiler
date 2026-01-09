@@ -20,7 +20,7 @@ import fr.ensimag.ima.pseudocode.GPRegister;
  * @date 01/01/2026
  */
 public abstract class AbstractExpr extends AbstractInst {
-
+    protected abstract void codeGenExpr(DecacCompiler compiler, GPRegister reg);
     /**
      * @return true if the expression does not correspond to any concrete token
      * in the source code (and should be decompiled to the empty string).
@@ -144,5 +144,5 @@ public abstract class AbstractExpr extends AbstractInst {
         }
     }
 
-    public abstract void codeGenExpr(DecacCompiler compiler, GPRegister targetReg);
+   
 }
