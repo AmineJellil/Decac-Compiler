@@ -1,7 +1,5 @@
 package fr.ensimag.deca.context;
 
-import fr.ensimag.deca.context.ClassType;
-import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.tools.SymbolTable.Symbol;
 import fr.ensimag.deca.tree.Location;
 
@@ -14,6 +12,16 @@ import fr.ensimag.deca.tree.Location;
 
 public abstract class Type {
 
+
+    public boolean assignCompatible(Type type2){
+        if (this.sameType(type2)){
+            return true;
+        }
+        else if(this.isInt() && type2.isFloat()){
+            return true;
+        }
+        return false;
+    }
 
     /**
      * True if this and otherType represent the same type (in the case of

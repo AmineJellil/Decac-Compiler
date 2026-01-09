@@ -1,15 +1,16 @@
 package fr.ensimag.deca.tree;
 
-import fr.ensimag.deca.context.Type;
+import java.io.PrintStream;
+
+import org.apache.commons.lang.Validate;
+
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
+import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.tools.DecacInternalError;
 import fr.ensimag.deca.tools.IndentPrintStream;
-import fr.ensimag.ima.pseudocode.Label;
-import java.io.PrintStream;
-import org.apache.commons.lang.Validate;
 
 /**
  * Expression, i.e. anything that has a value.
@@ -87,19 +88,22 @@ public abstract class AbstractExpr extends AbstractInst {
         if (!(typeExpr.assignCompatible(expectedType))){
             throw new ContextualError("Type non compatible pour l'affectation", getLocation());
         }
-        else if(type.isInt() && expectedType.isFloat()){
+        else if(typeExpr.isInt() && expectedType.isFloat()){
             AbstractExpr converted = new ConvFloat(this);
+            converted.verifyExpr(compiler, localEnv, currentClass);
             return converted;         
         }
         return this;
     }
+
     
     
     @Override
     protected void verifyInst(DecacCompiler compiler, EnvironmentExp localEnv,
             ClassDefinition currentClass, Type returnType)
             throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+        //throw new UnsupportedOperationException("not yet implemented");
+        this.verifyExpr(compiler, localEnv, currentClass);
     }
 
     /**
@@ -114,7 +118,12 @@ public abstract class AbstractExpr extends AbstractInst {
      */
     void verifyCondition(DecacCompiler compiler, EnvironmentExp localEnv,
             ClassDefinition currentClass) throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+        //throw new UnsupportedOperationException("not yet implemented");
+        Type t = verifyExpr(compiler, localEnv, currentClass);
+        if (!t.isBoolean()){
+            throw new ContextualError("La condition doit être de type boolean pas: " +t+ " (règle 3.29)", getLocation());
+        }
+        setType(compiler.environmentType.BOOLEAN);
     }
 
     /**
