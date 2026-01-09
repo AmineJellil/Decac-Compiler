@@ -1,0 +1,14 @@
+// Description:
+//    Programme contenant une affectation
+//    a un entier a partir d'un booleen.
+//
+// Resultats:
+//
+// Historique:
+//    cree le 09/01/2026
+
+{
+    int x;
+    boolean y = true, z = true;
+    x = y || z;
+}

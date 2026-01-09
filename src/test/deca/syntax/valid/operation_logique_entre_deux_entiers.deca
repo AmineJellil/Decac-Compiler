@@ -1,0 +1,13 @@
+// Description:
+//    Programme contenant une operation
+//    logique entre deux entiers.
+//
+// Resultats:
+//
+// Historique:
+//    cree le 09/01/2026
+
+{
+    int x = 1, y = 2;
+    boolean z = x && y;
+}

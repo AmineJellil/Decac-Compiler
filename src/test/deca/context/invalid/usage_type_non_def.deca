@@ -1,0 +1,14 @@
+// Description:
+//    Programme contenant une declaration
+//    de variable de type indefini.
+//
+// Resultats:
+//     Erreur: Ligne 2 : Type non reconnu
+//
+// Historique:
+//    cree le 09/01/2026
+//    ajoute au test context le 09/01/2026
+
+{
+   x x = 1;
+}
