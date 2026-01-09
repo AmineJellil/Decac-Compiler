@@ -13,7 +13,10 @@ import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.tools.DecacInternalError;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import fr.ensimag.ima.pseudocode.GPRegister;
-
+import fr.ensimag.ima.pseudocode.Register;
+import fr.ensimag.ima.pseudocode.instructions.WINT;
+import fr.ensimag.ima.pseudocode.instructions.WFLOAT;
+import fr.ensimag.ima.pseudocode.instructions.LOAD;
 /**
  * Expression, i.e. anything that has a value.
  *
@@ -130,12 +133,32 @@ public abstract class AbstractExpr extends AbstractInst {
      * @param compiler
      */
     protected void codeGenPrint(DecacCompiler compiler) {
-        throw new UnsupportedOperationException("not yet implemented");
+        GPRegister r = compiler.getRegistreGestion().getRegistre();
+        try {
+            this.codeGenExpr(compiler, r);
+            compiler.addInstruction(new LOAD(r, Register.getR(1)));
+            if (this.getType().isInt() || this.getType().isBoolean()) {
+                compiler.addInstruction(new WINT());
+            } else if (this.getType().isFloat()) {
+                compiler.addInstruction(new WFLOAT());
+            } else {
+                throw new UnsupportedOperationException(
+                    "Print n'exist pas pour type: " + this.getType()
+                );
+            }
+        } finally {
+            compiler.getRegistreGestion().freeRegistre(r);
+        }
     }
 
     @Override
     protected void codeGenInst(DecacCompiler compiler) {
-        throw new UnsupportedOperationException("not yet implemented");
+        GPRegister r = compiler.getRegistreGestion().getRegistre();
+        try {
+            this.codeGenExpr(compiler, r);
+        } finally {
+            compiler.getRegistreGestion().freeRegistre(r);
+        }
     }
 
     @Override
