@@ -21,7 +21,13 @@ public class UnaryMinus extends AbstractUnaryExpr {
     @Override
     public Type verifyExpr(DecacCompiler compiler, EnvironmentExp localEnv,
             ClassDefinition currentClass) throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+        //throw new UnsupportedOperationException("not yet implemented");
+        Type opType = getOperand().verifyExpr(compiler, localEnv, currentClass);
+        if (!opType.isInt() && !opType.isFloat()){
+            throw new ContextualError("Opération unaire invalide: l'opérande doit être de type int ou float (règle 3.37)", getLocation());
+        }
+        this.setType(opType);
+        return opType;
     }
 
 

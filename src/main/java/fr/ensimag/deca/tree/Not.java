@@ -26,7 +26,13 @@ public class Not extends AbstractUnaryExpr {
     @Override
     public Type verifyExpr(DecacCompiler compiler, EnvironmentExp localEnv,
             ClassDefinition currentClass) throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+        //throw new UnsupportedOperationException("not yet implemented");
+        Type opType = getOperand().verifyExpr(compiler, localEnv, currentClass);
+        if (!opType.isBoolean()){
+            throw new ContextualError("Opération booléenne invalide: l'opérande doit être de type boolean (règle 3.37)", getLocation());
+        }
+        this.setType(compiler.environmentType.BOOLEAN);
+        return compiler.environmentType.BOOLEAN;
     }
 
 
@@ -38,7 +44,7 @@ public class Not extends AbstractUnaryExpr {
         @Override
     public void codeGenExpr(DecacCompiler compiler, GPRegister targetReg) {
         Label lTrue = new Label("Vrai");
-        Label lFaux = new Label("Faux");
+        Label lFin = new Label("Faux");
 
         getOperand().codeGenExpr(compiler, targetReg);
         compiler.addInstruction(new CMP(0, targetReg));

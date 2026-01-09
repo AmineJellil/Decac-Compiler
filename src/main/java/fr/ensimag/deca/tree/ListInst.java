@@ -1,12 +1,11 @@
 package fr.ensimag.deca.tree;
 
-import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
+import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.tools.IndentPrintStream;
-import fr.ensimag.ima.pseudocode.Label;
 
 /**
  * 
@@ -30,12 +29,7 @@ public class ListInst extends TreeList<AbstractInst> {
         // throw new UnsupportedOperationException("not yet implemented");
         // A FAIRE : ListInst verifier que ca marche
         for (AbstractInst inst : this.getList()) {
-            try {
-                inst.verifyInst(compiler, localEnv, currentClass, returnType);
-            } catch (ContextualError ex) {
-                // A FAIRE : refaire les messages d'erreurs
-                // LOG.fatal("verify Inst");
-            }
+            inst.verifyInst(compiler, localEnv, currentClass, returnType);
         }
     }
 

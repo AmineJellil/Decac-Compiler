@@ -1,14 +1,15 @@
 package fr.ensimag.deca.tree;
 
+import java.io.PrintStream;
+
+import org.apache.commons.lang.Validate;
+import org.apache.log4j.Logger;
+
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
-import fr.ensimag.deca.context.TypeDefinition;
 import fr.ensimag.deca.tools.IndentPrintStream;
-import java.io.PrintStream;
-import org.apache.commons.lang.Validate;
-import org.apache.log4j.Logger;
 
 /**
  * @author gl55
@@ -33,19 +34,22 @@ public class Main extends AbstractMain {
         EnvironmentExp localEnv = new EnvironmentExp(null);
         ClassDefinition localClass = null;
         // this.declVariables.verifyListDeclVariable(compiler);
-        try {
-            this.insts.verifyListInst(compiler, localEnv, localClass, compiler.environmentType.VOID);
-        } catch (ContextualError ex) {
-            LOG.fatal("verify Main: context error", ex);
-        }
         // A FAIRE: Appeler méthodes "verify*" de ListDeclVarSet et ListInst.
-        declVariables.verifyListDeclVarSet(compiler, localEnv, null);
-        insts.verifyListInst(compiler, localEnv, null, compiler.environmentType.VOID);
         try {
             this.declVariables.verifyListDeclVariable(compiler, localEnv, localClass);
         } catch (ContextualError ex) {
             LOG.fatal("verify Main: context error", ex);
+            throw ex;
         }
+
+        try {
+            this.insts.verifyListInst(compiler, localEnv, localClass, compiler.environmentType.VOID);
+        } catch (ContextualError ex) {
+            LOG.fatal("verify Main: context error", ex);
+            throw ex;
+        }
+        
+
         // Vous avez le droit de changer le profil fourni pour ces méthodes
         // (mais ce n'est à priori pas nécessaire).
         LOG.debug("verify Main: end");

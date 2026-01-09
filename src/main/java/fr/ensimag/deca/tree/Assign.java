@@ -30,7 +30,13 @@ public class Assign extends AbstractBinaryExpr {
     @Override
     public Type verifyExpr(DecacCompiler compiler, EnvironmentExp localEnv,
             ClassDefinition currentClass) throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+        //throw new UnsupportedOperationException("not yet implemented");
+        Type t = getLeftOperand().verifyExpr(compiler, localEnv, currentClass);
+        AbstractExpr rightOp = getRightOperand().verifyRValue(compiler, localEnv, currentClass, t);
+        this.setRightOperand(rightOp);
+        setType(t);
+        return t;
+
     }
 
 
