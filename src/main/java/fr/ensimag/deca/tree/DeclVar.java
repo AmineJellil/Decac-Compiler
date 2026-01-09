@@ -1,15 +1,21 @@
 package fr.ensimag.deca.tree;
 
-import fr.ensimag.deca.context.Type;
-import fr.ensimag.deca.context.VariableDefinition;
+import java.io.PrintStream;
+
+import org.apache.commons.lang.Validate;
+
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.context.EnvironmentExp.DoubleDefException;
+import fr.ensimag.deca.context.VariableDefinition;
 import fr.ensimag.deca.tools.IndentPrintStream;
-import java.io.PrintStream;
-import org.apache.commons.lang.Validate;
+import fr.ensimag.ima.pseudocode.DAddr;
+import fr.ensimag.ima.pseudocode.GPRegister;
+import fr.ensimag.ima.pseudocode.Register;
+import fr.ensimag.ima.pseudocode.RegisterOffset;
+import fr.ensimag.ima.pseudocode.instructions.STORE;
 
 /**
  * @author gl55
@@ -17,7 +23,6 @@ import org.apache.commons.lang.Validate;
  */
 public class DeclVar extends AbstractDeclVar {
 
-    
     final private AbstractIdentifier type;
     final private AbstractIdentifier varName;
     final private AbstractInitialization initialization;
@@ -30,43 +35,40 @@ public class DeclVar extends AbstractDeclVar {
         this.varName = varName;
         this.initialization = initialization;
     }
-    
 
     @Override
     protected void verifyDeclVar(DecacCompiler compiler,
-        EnvironmentExp localEnv, ClassDefinition currentClass)
-        throws ContextualError {
+            EnvironmentExp localEnv, ClassDefinition currentClass)
+            throws ContextualError {
 
         type.verifyType(compiler);
 
-        if (type.getType().isVoid()){
-        throw new ContextualError("Une variable ne peut pas être de type void (règle 3.17)", getLocation());
+        if (type.getType().isVoid()) {
+            throw new ContextualError("Une variable ne peut pas être de type void (règle 3.17)", getLocation());
         }
         String name = varName.getName().getName();
         VariableDefinition varDef = new VariableDefinition(type.getType(), varName.getLocation());
-        try{ 
+        try {
             localEnv.declare(varName.getName(), varDef);
             this.varName.setDefinition(varDef);
-        }
-        catch (DoubleDefException d) {
+        } catch (DoubleDefException d) {
             throw new ContextualError("Erreur contectuelle : variable " + name + " déjà déclarée.", getLocation());
         }
         initialization.verifyInitialization(compiler, type.getType(), localEnv, currentClass);
     }
-    
+
     @Override
     public void decompile(IndentPrintStream s) {
         throw new UnsupportedOperationException("not yet implemented");
     }
 
     @Override
-    protected
-    void iterChildren(TreeFunction f) {
+    protected void iterChildren(TreeFunction f) {
         type.iter(f);
         varName.iter(f);
         initialization.iter(f);
     }
-    
+
     @Override
     protected void prettyPrintChildren(PrintStream s, String prefix) {
         type.prettyPrint(s, prefix, false);
@@ -77,11 +79,11 @@ public class DeclVar extends AbstractDeclVar {
     @Override
     protected void codeGenDeclVar(DecacCompiler compiler, int gb) {
         DAddr addr = new RegisterOffset(gb, Register.GB);
-        varName.getDefinition().setOperand(addr);
+        varName.getExpDefinition().setOperand(addr);
 
-        GPRegister r = Register.R2; //tmp
+        GPRegister r = Register.getR(2); //tmp
 
-        initialization.codeGenInitValue(compiler, r);
+        initialization.codeGenInitialization(compiler, r);
         compiler.addInstruction(new STORE(r, addr));
     }
 }
