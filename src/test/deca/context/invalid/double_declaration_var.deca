@@ -1,14 +1,15 @@
 // Description:
-//    Programme contenant une declaration
-//    de variable de type indefini.
+//    Programme contenant une double
+//    declaration de variable.
 //
 // Resultats:
-//     Erreur: Ligne 2 : Type non reconnu
+//     Erreur: Ligne 3 : variable x déjà déclarée.
 //
 // Historique:
 //    cree le 09/01/2026
 //    ajoute au test context le 09/01/2026
 
 {
-   x x = 1;
+    int x;
+    int x = 1;
 }
