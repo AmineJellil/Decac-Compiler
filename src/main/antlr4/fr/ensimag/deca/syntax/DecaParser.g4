@@ -157,6 +157,9 @@ inst returns[AbstractInst tree]
             setLocation($tree, $WHILE);
         }
     | RETURN expr SEMI {
+            if (true) {
+            throw new UnsupportedOperationException("Return statements are not yet implemented");
+            }
             assert($expr.tree != null);
             $tree = $expr.tree;
             setLocation($tree, $RETURN);
