@@ -12,11 +12,6 @@ import fr.ensimag.deca.tree.Location;
 
 public abstract class Type {
 
-
-    /**
-     * True if this and otherType represent the same type (in the case of
-     * classes, this means they represent the same class).
-     */
     public boolean assignCompatible(Type type2){
         if (this.sameType(type2)){
             return true;
@@ -26,6 +21,11 @@ public abstract class Type {
         }
         return false;
     }
+
+    /**
+     * True if this and otherType represent the same type (in the case of
+     * classes, this means they represent the same class).
+     */
 
     public abstract boolean sameType(Type otherType);
 

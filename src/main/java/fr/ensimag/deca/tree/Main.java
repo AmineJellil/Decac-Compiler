@@ -38,16 +38,18 @@ public class Main extends AbstractMain {
         try {
             this.declVariables.verifyListDeclVariable(compiler, localEnv, localClass);
         } catch (ContextualError ex) {
-            LOG.debug("verify Main: context error", ex);
+            LOG.fatal("verify Main: context error", ex);
             throw ex;
         }
 
         try {
             this.insts.verifyListInst(compiler, localEnv, localClass, compiler.environmentType.VOID);
         } catch (ContextualError ex) {
-            LOG.debug("verify Main: context error", ex);
+            LOG.fatal("verify Main: context error", ex);
             throw ex;
         }
+        
+
         
 
         // Vous avez le droit de changer le profil fourni pour ces méthodes
