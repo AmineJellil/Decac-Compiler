@@ -28,6 +28,7 @@ public abstract class Type {
      * classes, this means they represent the same class).
      */
 
+
     public abstract boolean sameType(Type otherType);
 
     private final Symbol name;
