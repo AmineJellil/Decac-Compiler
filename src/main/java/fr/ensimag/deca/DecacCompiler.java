@@ -12,14 +12,19 @@ import fr.ensimag.ima.pseudocode.AbstractLine;
 import fr.ensimag.ima.pseudocode.IMAProgram;
 import fr.ensimag.ima.pseudocode.Instruction;
 import fr.ensimag.ima.pseudocode.Label;
+
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.PrintStream;
+
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
 import org.apache.log4j.Logger;
+
+import fr.ensimag.deca.codegen.LabelGestion;
+import fr.ensimag.deca.codegen.PileGestion;
 import fr.ensimag.ima.pseudocode.Line;
 /**
  * Decac compiler instance.
@@ -44,12 +49,23 @@ public class DecacCompiler {
      */
     private static final String nl = System.getProperty("line.separator", "\n");
 
+    private LabelGestion Lg;
+    private PileGestion Pg;
     public DecacCompiler(CompilerOptions compilerOptions, File source) {
         super();
         this.compilerOptions = compilerOptions;
         this.source = source;
+        Lg = new LabelGestion();
+        Pg = new PileGestion();
     }
 
+    public LabelGestion getLabelGestion(){
+        return Lg;
+    }
+
+    public PileGestion PileGestion(){
+        return Pg;
+    }
     /**
      * Source file associated with this compiler instance.
      */
