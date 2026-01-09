@@ -5,15 +5,9 @@ import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.context.Type;
+import fr.ensimag.ima.pseudocode.DAddr;
 import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.instructions.STORE;
-import fr.ensimag.ima.pseudocode.DAddr;
-import fr.ensimag.ima.pseudocode.Register;
-
-import fr.ensimag.ima.pseudocode.RegisterOffset;
-
-
-import fr.ensimag.ima.pseudocode.instructions.LOAD;
 /**
  * Assignment, i.e. lvalue = expr.
  *
@@ -48,7 +42,7 @@ public class Assign extends AbstractBinaryExpr {
 
     protected void codeGenExpr(DecacCompiler compiler, GPRegister reg) {
         getRightOperand().codeGenExpr(compiler, reg);
-        DAddr addr = getLeftOperand().getExpDefinition().getOperand();
+        DAddr addr = getLeftOperand().codeGenAddr(compiler);
         compiler.addInstruction(new STORE(reg, addr));
     }
 

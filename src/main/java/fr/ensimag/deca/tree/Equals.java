@@ -24,7 +24,7 @@ public class Equals extends AbstractOpExactCmp {
         return "==";
     }    
     
-        @Override
+    @Override
     public void codeGenExpr(DecacCompiler compiler, GPRegister targetReg) {
         Label lTrue = new Label("Vrai");
         Label lFaux = new Label("Faux");

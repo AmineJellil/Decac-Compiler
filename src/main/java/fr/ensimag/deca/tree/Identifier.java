@@ -1,5 +1,9 @@
 package fr.ensimag.deca.tree;
 
+import java.io.PrintStream;
+
+import org.apache.commons.lang.Validate;
+
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
@@ -14,10 +18,9 @@ import fr.ensimag.deca.context.VariableDefinition;
 import fr.ensimag.deca.tools.DecacInternalError;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import fr.ensimag.deca.tools.SymbolTable.Symbol;
+import fr.ensimag.ima.pseudocode.DAddr;
 import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.instructions.LOAD;
-import java.io.PrintStream;
-import org.apache.commons.lang.Validate;
 /**
  * Deca Identifier
  *
@@ -235,6 +238,11 @@ public class Identifier extends AbstractIdentifier {
     
     protected void codeGenExpr(DecacCompiler compiler, GPRegister reg) {
         compiler.addInstruction(new LOAD(getExpDefinition().getOperand(), reg));
+    }
+
+    @Override
+    public DAddr codeGenAddr(DecacCompiler compiler) {
+        return getExpDefinition().getOperand();
     }
 
 }
