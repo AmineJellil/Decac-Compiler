@@ -26,9 +26,9 @@ public class Or extends AbstractOpBool {
 
     @Override
     public void codeGenExpr(DecacCompiler compiler, GPRegister targetReg) {
-        Label lTrue = new Label("Vrai");
-        Label lFaux = new Label("Faux");
-
+        Label lTrue = compiler.getLabelGestion().create("Vrai");
+        Label lFin = compiler.getLabelGestion().create("Fin");
+        
         getLeftOperand().codeGenExpr(compiler, targetReg);
         compiler.addInstruction(new CMP(0, targetReg));
         compiler.addInstruction(new BNE(lTrue));
@@ -39,12 +39,12 @@ public class Or extends AbstractOpBool {
         compiler.addInstruction(new BNE(lTrue));
 
         compiler.addInstruction(new LOAD(0, targetReg));
-        compiler.addInstruction(new BRA(lFaux));
+        compiler.addInstruction(new BRA(lFin));
 
         compiler.addLabel(lTrue);
         compiler.addInstruction(new LOAD(1, targetReg));
 
-        compiler.addLabel(lFaux);
+        compiler.addLabel(lFin);
 
 
     }

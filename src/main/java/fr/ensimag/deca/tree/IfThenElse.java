@@ -13,7 +13,7 @@ import fr.ensimag.ima.pseudocode.Register;
 import fr.ensimag.ima.pseudocode.instructions.BEQ;
 import fr.ensimag.ima.pseudocode.instructions.BRA;
 import fr.ensimag.ima.pseudocode.instructions.CMP;
-
+import fr.ensimag.ima.pseudocode.GPRegister;
 
 /**
  * Full if/else if/else statement.
@@ -51,11 +51,12 @@ public class IfThenElse extends AbstractInst {
 
     @Override
     protected void codeGenInst(DecacCompiler compiler) {
-        Label label_Else = new Label("if_else");
-        Label label_End  = new Label("if_end");
+        Label label_Else = compiler.getLabelGestion().create("if_else");
+        Label label_End  = compiler.getLabelGestion().create("if_end");
 
-        this.condition.codeGenExpr(compiler, Register.R1);
-        compiler.addInstruction(new CMP(0, Register.R1));
+        GPRegister r = compiler.getRegistreGestion().getRegistre();
+        this.condition.codeGenExpr(compiler, r);
+        compiler.addInstruction(new CMP(0, r));
         compiler.addInstruction(new BEQ(label_Else));
         thenBranch.codeGenListInst(compiler);
         compiler.addInstruction(new BRA(label_End));
@@ -63,7 +64,7 @@ public class IfThenElse extends AbstractInst {
         elseBranch.codeGenListInst(compiler);
 
         compiler.addLabel(label_End);
-        
+        compiler.getRegistreGestion().freeRegistre(r);
     }
 
     @Override

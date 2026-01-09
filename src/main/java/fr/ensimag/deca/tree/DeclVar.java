@@ -81,9 +81,11 @@ public class DeclVar extends AbstractDeclVar {
         DAddr addr = new RegisterOffset(gb, Register.GB);
         varName.getExpDefinition().setOperand(addr);
 
-        GPRegister r = Register.getR(2); //tmp
+        GPRegister r = compiler.getRegistreGestion().getRegistre();
 
         initialization.codeGenInitialization(compiler, r);
         compiler.addInstruction(new STORE(r, addr));
+
+        compiler.getRegistreGestion().freeRegistre(r);
     }
 }

@@ -19,7 +19,7 @@ public final class PileGestion{
         return max;
     }
 
-    public void ini(){
+    public void init(){
         max =0;
         cur =0;
     }

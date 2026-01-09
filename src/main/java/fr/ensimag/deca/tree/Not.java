@@ -45,11 +45,11 @@ public class Not extends AbstractUnaryExpr {
         compiler.addInstruction(new BEQ(lTrue));
 
         compiler.addInstruction(new LOAD(0, targetReg));
-        compiler.addInstruction(new BRA(lFaux));
+        compiler.addInstruction(new BRA(lFin));
 
         compiler.addLabel(lTrue);
         compiler.addInstruction(new LOAD(1, targetReg));
 
-        compiler.addLabel(lFaux);
+        compiler.addLabel(lFin);
     }
 }

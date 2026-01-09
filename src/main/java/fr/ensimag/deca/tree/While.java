@@ -41,13 +41,14 @@ public class While extends AbstractInst {
 
     @Override
     protected void codeGenInst(DecacCompiler compiler) {
-        Label labelCond = new Label("while_cond");
-    Label labelEnd  = new Label("while_end");
+        Label labelCond = compiler.getLabelGestion().create("while_cond");
+        Label labelEnd  = compiler.getLabelGestion().create("while_end");
 
     compiler.addLabel(labelCond);
-    condition.codeGenExpr(compiler, Register.R1);
+    GPRegister r = compiler.getRegistreGestion().getRegistre();
+    condition.codeGenExpr(compiler, r);
 
-    compiler.addInstruction(new CMP(0, Register.R1));
+    compiler.addInstruction(new CMP(0, r));
     compiler.addInstruction(new BEQ(labelEnd)); //sortir si la condition n'est pas vérifiée
 
     body.codeGenListInst(compiler);

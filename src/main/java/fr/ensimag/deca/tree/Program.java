@@ -49,11 +49,12 @@ public class Program extends AbstractProgram {
         // A FAIRE: compléter ce squelette très rudimentaire de code
         //AJoute debut de prpgram principal TSTO #d1 ; taille maximale de la pile BOV pile_pleine ADDSP #d2 ; variables globales
         int d2 = main.getNbVariables();
-        int d1 = d2; //tmp
 
         compiler.addComment("Main program");
         main.codeGenMain(compiler);
         compiler.addInstruction(new HALT());
+
+        int d1 = compiler.getPileGestion().getMax() + d2;
 
         compiler.addFirst(new ADDSP(d2), "variables globales");
         compiler.addFirst(new BOV(new Label("pile_pleine")));

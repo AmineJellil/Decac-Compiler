@@ -25,8 +25,8 @@ public class And extends AbstractOpBool {
 
     @Override
     public void codeGenExpr(DecacCompiler compiler, GPRegister targetReg) {
-        Label lTrue = new Label("Vrai");
-        Label lFaux = new Label("Faux");
+        Label lFaux = compiler.getLabelGestion().create("Faux");
+        Label lFin = compiler.getLabelGestion().create("Fin");
 
         getLeftOperand().codeGenExpr(compiler, targetReg);
         compiler.addInstruction(new CMP(0, targetReg));
@@ -38,12 +38,12 @@ public class And extends AbstractOpBool {
         compiler.addInstruction(new BEQ(lFaux));
 
         compiler.addInstruction(new LOAD(1, targetReg));
-        compiler.addInstruction(new BRA(lTrue));
+        compiler.addInstruction(new BRA(lFin));
 
         compiler.addLabel(lFaux);
         compiler.addInstruction(new LOAD(0, targetReg));
 
-        compiler.addLabel(lTrue);
+        compiler.addLabel(lFin);
     }
 
 

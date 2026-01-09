@@ -28,21 +28,22 @@ public class GreaterOrEqual extends AbstractOpIneq {
 
     @Override
     public void codeGenExpr(DecacCompiler compiler, GPRegister targetReg) {
-        Label lTrue = new Label("Vrai");
-        Label lFaux = new Label("Faux");
+        Label lTrue = compiler.getLabelGestion().create("Vrai");
+        Label lFin = compiler.getLabelGestion().create("Fin");
 
         getLeftOperand().codeGenExpr(compiler, targetReg);
-        GPRegister r = targetReg ;// tmp il faut changer
+        GPRegister r = compiler.getRegistreGestion().getRegistre();
         getRightOperand().codeGenExpr(compiler, r);
         compiler.addInstruction(new CMP(r, targetReg));
         compiler.addInstruction(new BGE(lTrue));
 
         compiler.addInstruction(new LOAD(0, targetReg));
-        compiler.addInstruction(new BRA(lFaux));
+        compiler.addInstruction(new BRA(lFin));
 
         compiler.addLabel(lTrue);
         compiler.addInstruction(new LOAD(1, targetReg));
 
-        compiler.addLabel(lFaux);
+        compiler.addLabel(lFin);
+        compiler.getRegistreGestion().freeRegistre(r);
     }
 }

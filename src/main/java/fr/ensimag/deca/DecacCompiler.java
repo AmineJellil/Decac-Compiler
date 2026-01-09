@@ -25,6 +25,7 @@ import org.apache.log4j.Logger;
 
 import fr.ensimag.deca.codegen.LabelGestion;
 import fr.ensimag.deca.codegen.PileGestion;
+import fr.ensimag.deca.codegen.RegistreGestion;
 import fr.ensimag.ima.pseudocode.Line;
 /**
  * Decac compiler instance.
@@ -51,20 +52,31 @@ public class DecacCompiler {
 
     private LabelGestion Lg;
     private PileGestion Pg;
+    private RegistreGestion Rg;
     public DecacCompiler(CompilerOptions compilerOptions, File source) {
         super();
         this.compilerOptions = compilerOptions;
         this.source = source;
         Lg = new LabelGestion();
         Pg = new PileGestion();
+
+        int limit = 16;
+        if (compilerOptions.getRegisters() >0) {
+            limit = compilerOptions.getRegisters();
+        }
+        this.Rg = new RegistreGestion(limit, Pg,this);
     }
 
     public LabelGestion getLabelGestion(){
         return Lg;
     }
 
-    public PileGestion PileGestion(){
+    public PileGestion getPileGestion(){
         return Pg;
+    }
+
+    public RegistreGestion getRegistreGestion(){
+        return Rg;
     }
     /**
      * Source file associated with this compiler instance.

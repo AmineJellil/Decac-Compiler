@@ -22,11 +22,12 @@ public class Multiply extends AbstractOpArith {
     @Override
     public void codeGenExpr(DecacCompiler compiler, GPRegister targetReg) {
         getLeftOperand().codeGenExpr(compiler, targetReg);
-        GPRegister r = targetReg ;// tmp il faut changer
+        GPRegister r = compiler.getRegistreGestion().getRegistre();
 
         getRightOperand().codeGenExpr(compiler, r);
 
         compiler.addInstruction(new MUL(r, targetReg));
+        compiler.getRegistreGestion().freeRegistre(r);
     }
 
 }
