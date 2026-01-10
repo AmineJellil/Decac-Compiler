@@ -41,10 +41,10 @@ public class Not extends AbstractUnaryExpr {
         return "!";
     }
 
-        @Override
+    @Override
     public void codeGenExpr(DecacCompiler compiler, GPRegister targetReg) {
-        Label lTrue = new Label("Vrai");
-        Label lFin = new Label("Faux");
+        Label lTrue = compiler.getLabelGestion().create("Vrai");
+        Label lFin = compiler.getLabelGestion().create("Fin");
 
         getOperand().codeGenExpr(compiler, targetReg);
         compiler.addInstruction(new CMP(0, targetReg));

@@ -28,4 +28,8 @@ public abstract class AbstractInitialization extends Tree {
             throws ContextualError;
 
     protected abstract void codeGenInitialization(DecacCompiler compiler, GPRegister Reg);
+
+    protected boolean isInitialization(){
+        return true;
+    }
 }

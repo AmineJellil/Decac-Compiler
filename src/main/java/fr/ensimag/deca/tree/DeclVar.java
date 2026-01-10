@@ -59,7 +59,12 @@ public class DeclVar extends AbstractDeclVar {
 
     @Override
     public void decompile(IndentPrintStream s) {
-        throw new UnsupportedOperationException("not yet implemented");
+        //throw new UnsupportedOperationException("not yet implemented");
+        type.decompile(s);
+        s.print(" ");
+        varName.decompile(s);
+        initialization.decompile(s);
+        s.print(";");
     }
 
     @Override
@@ -81,11 +86,13 @@ public class DeclVar extends AbstractDeclVar {
         DAddr addr = new RegisterOffset(gb, Register.GB);
         varName.getExpDefinition().setOperand(addr);
 
-        GPRegister r = compiler.getRegistreGestion().getRegistre();
+        if(initialization.isInitialization()){
+            GPRegister r = compiler.getRegistreGestion().getRegistre();
 
-        initialization.codeGenInitialization(compiler, r);
-        compiler.addInstruction(new STORE(r, addr));
+            initialization.codeGenInitialization(compiler, r);
+            compiler.addInstruction(new STORE(r, addr));
 
-        compiler.getRegistreGestion().freeRegistre(r);
+            compiler.getRegistreGestion().freeRegistre(r);
+        }
     }
 }
