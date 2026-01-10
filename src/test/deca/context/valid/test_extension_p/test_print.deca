@@ -1,8 +1,10 @@
 // Description:
-//    Programme minimaliste utilisant des conditions.
+//    Programme minimaliste utilisant des print pour tester l'option -p.
 //
 // Resultats:
-//
+//{
+//      printlnx("Hello world");
+//}
 // Historique:
 //    cree le 11/01/2026
 
