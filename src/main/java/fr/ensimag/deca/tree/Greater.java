@@ -7,6 +7,7 @@ import fr.ensimag.ima.pseudocode.instructions.BGT;
 import fr.ensimag.ima.pseudocode.instructions.BRA;
 import fr.ensimag.ima.pseudocode.instructions.CMP;
 import fr.ensimag.ima.pseudocode.instructions.LOAD;
+import fr.ensimag.ima.pseudocode.Register;
 
 /**
  *
@@ -33,8 +34,20 @@ public class Greater extends AbstractOpIneq {
         getLeftOperand().codeGenExpr(compiler, targetReg);
         GPRegister r = compiler.getRegistreGestion().getRegistre();
         getRightOperand().codeGenExpr(compiler, r);
-        compiler.addInstruction(new CMP(r, targetReg));
-        compiler.addInstruction(new BGT(lTrue));
+
+        if (r.getNumber() == targetReg.getNumber()) {
+            compiler.addInstruction(new LOAD(targetReg, Register.getR(0)));
+            
+            compiler.getRegistreGestion().freeRegistre(r); 
+
+            compiler.addInstruction(new CMP(Register.getR(0), targetReg));
+            
+        } else {
+            compiler.addInstruction(new CMP(r, targetReg));
+            
+            compiler.getRegistreGestion().freeRegistre(r);
+        }
+        compiler.addInstruction(new BGT(lTrue)); 
 
         compiler.addInstruction(new LOAD(0, targetReg));
         compiler.addInstruction(new BRA(lFin));
@@ -43,6 +56,6 @@ public class Greater extends AbstractOpIneq {
         compiler.addInstruction(new LOAD(1, targetReg));
 
         compiler.addLabel(lFin);
-        compiler.getRegistreGestion().freeRegistre(r);
+
     }
 }

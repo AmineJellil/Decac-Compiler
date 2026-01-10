@@ -7,6 +7,8 @@ import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.context.Type;
 import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.instructions.REM;
+import fr.ensimag.ima.pseudocode.instructions.LOAD;
+import fr.ensimag.ima.pseudocode.Register;
 
 /**
  *
@@ -45,8 +47,15 @@ public class Modulo extends AbstractOpArith {
 
         getRightOperand().codeGenExpr(compiler, r);
 
-        compiler.addInstruction(new REM(r, targetReg));
-        compiler.getRegistreGestion().freeRegistre(r);
+        if (r.getNumber() == targetReg.getNumber()) {
+            compiler.addInstruction(new LOAD(targetReg, Register.getR(0)));
+            compiler.getRegistreGestion().freeRegistre(r);
+            compiler.addInstruction(new REM(Register.getR(0), targetReg));
+            
+        } else {
+            compiler.addInstruction(new REM(r, targetReg));
+            compiler.getRegistreGestion().freeRegistre(r);
+        }
     }
 
 }
