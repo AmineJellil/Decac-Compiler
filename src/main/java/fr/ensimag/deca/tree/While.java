@@ -53,6 +53,7 @@ public class While extends AbstractInst {
     compiler.addInstruction(new CMP(0, r));
     compiler.addInstruction(new BEQ(labelEnd)); //sortir si la condition n'est pas vérifiée
 
+    compiler.getRegistreGestion().freeRegistre(r);
     body.codeGenListInst(compiler);
     compiler.addInstruction(new BRA(labelCond)); //toujours revenir au début avant la fin de la boucle
     

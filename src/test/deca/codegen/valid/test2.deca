@@ -2,17 +2,18 @@
 //    tests de while
 //
 // Resultats:
-//    ok
-//    ok
-//    i=1
-//    j=2
+//    ok i=10.5
+//    ok i=5.25
+//    ok i=2.2625
+//    1.3125
+//    1.9
 
 {
-   int i = 10;
-   int j = 2;
+   float i = 10.5;
+   float j = 1.9;
    while (i >= j) {
       println("ok i=",i); 
-      i = i-1;
+      i = i/2;
    }
    println("i=",i);
    println("j=",j);

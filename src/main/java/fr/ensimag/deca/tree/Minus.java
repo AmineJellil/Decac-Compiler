@@ -3,6 +3,8 @@ package fr.ensimag.deca.tree;
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.instructions.SUB;
+import fr.ensimag.ima.pseudocode.instructions.LOAD;
+import fr.ensimag.ima.pseudocode.Register;
 
 /**
  * @author gl55
@@ -26,7 +28,15 @@ public class Minus extends AbstractOpArith {
 
         getRightOperand().codeGenExpr(compiler, r);
 
-        compiler.addInstruction(new SUB(r, targetReg));
-        compiler.getRegistreGestion().freeRegistre(r);
+        if (r.getNumber() == targetReg.getNumber()) {
+            compiler.addInstruction(new LOAD(targetReg, Register.getR(0)));
+            compiler.getRegistreGestion().freeRegistre(r);
+            compiler.addInstruction(new SUB(Register.getR(0), targetReg));
+            
+        } else {
+            compiler.addInstruction(new SUB(r, targetReg));
+            compiler.getRegistreGestion().freeRegistre(r);
+        }
     }
+
 }

@@ -154,11 +154,8 @@ public abstract class AbstractExpr extends AbstractInst {
     @Override
     protected void codeGenInst(DecacCompiler compiler) {
         GPRegister r = compiler.getRegistreGestion().getRegistre();
-        try {
-            this.codeGenExpr(compiler, r);
-        } finally {
-            compiler.getRegistreGestion().freeRegistre(r);
-        }
+        this.codeGenExpr(compiler, r);
+        compiler.getRegistreGestion().freeRegistre(r);
     }
 
     @Override

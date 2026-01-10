@@ -66,7 +66,7 @@ public abstract class AbstractPrint extends AbstractInst {
         s.print(getSuffix());
         s.print("(");
 
-        arguments.decompile();
+        arguments.decompile(s);
 
         s.print(");");
     }

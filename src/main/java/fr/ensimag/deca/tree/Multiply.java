@@ -3,6 +3,8 @@ package fr.ensimag.deca.tree;
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.instructions.MUL;
+import fr.ensimag.ima.pseudocode.instructions.LOAD;
+import fr.ensimag.ima.pseudocode.Register;
 
 /**
  * @author gl55
@@ -26,8 +28,15 @@ public class Multiply extends AbstractOpArith {
 
         getRightOperand().codeGenExpr(compiler, r);
 
-        compiler.addInstruction(new MUL(r, targetReg));
-        compiler.getRegistreGestion().freeRegistre(r);
+        if (r.getNumber() == targetReg.getNumber()) {
+            compiler.addInstruction(new LOAD(targetReg, Register.getR(0)));
+            compiler.getRegistreGestion().freeRegistre(r);
+            compiler.addInstruction(new MUL(Register.getR(0), targetReg));
+            
+        } else {
+            compiler.addInstruction(new MUL(r, targetReg));
+            compiler.getRegistreGestion().freeRegistre(r);
+        }
     }
 
 }
