@@ -64,6 +64,9 @@ public abstract class AbstractPrint extends AbstractInst {
         //throw new UnsupportedOperationException("not yet implemented");
         s.print("print");
         s.print(getSuffix());
+        if (getPrintHex()){
+            s.print("x");
+        }
         s.print("(");
 
         arguments.decompile(s);

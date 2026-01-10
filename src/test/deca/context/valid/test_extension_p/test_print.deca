@@ -1,0 +1,11 @@
+// Description:
+//    Programme minimaliste utilisant des conditions.
+//
+// Resultats:
+//
+// Historique:
+//    cree le 11/01/2026
+
+{
+printlnx("Hello world");
+}
