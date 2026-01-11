@@ -1,0 +1,17 @@
+// Description:
+//    Programme minimaliste utilisant println(float) pour tester l'option -p.
+//
+// Resultats:
+
+//{
+//        float x = 0x1.87ae14p0;
+//        println(x);
+//}
+
+// Historique:
+//    cree le 11/01/2026
+
+{
+float x = 1.53;
+println(x);
+}
