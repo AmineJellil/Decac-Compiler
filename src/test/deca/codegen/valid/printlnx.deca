@@ -1,0 +1,21 @@
+// Description:
+//    Programme minimaliste utilisant printlnx.
+non complet
+//
+// Resultats:
+//    A
+//
+// Historique:
+//    cree le 11/01/2026
+
+{
+    float x = 1.54;
+    if ( x ==  0x1.8a3d7p0) {
+        println("OK");
+    } else {
+        println("KO");
+    }
+    printlnx( 0x1.8a3d7p0);
+    printlnx(1.54);
+    println( 0x1.8a3d7p0);
+}
