@@ -1,0 +1,13 @@
+// Description:
+//    Programme minimaliste testant convFloat.
+//
+// Resultats:
+//  
+// Historique:
+//    cree le 11/01/2026
+
+{
+    float x;
+    x = 3;
+    println(x);
+}
