@@ -4,10 +4,13 @@
 //    et 100.
 //
 // Resultats:
-//
+//    selon l'entree mais dans ce cas
+//    le resultat est un flottant
+//    si il y a un debordemment il faut
+//    le signaler.
 //
 // Historique:
-//    cree le 09/01/2026
+//    cree le 11/01/2026
 
 {
     int i, j;
