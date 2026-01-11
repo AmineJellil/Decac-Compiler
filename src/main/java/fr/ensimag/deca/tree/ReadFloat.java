@@ -15,6 +15,8 @@ import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.Register;
 import fr.ensimag.ima.pseudocode.instructions.LOAD;
 import fr.ensimag.ima.pseudocode.instructions.RFLOAT;
+import fr.ensimag.ima.pseudocode.instructions.BOV;
+import fr.ensimag.ima.pseudocode.Label;
 
 /**
  *
@@ -50,6 +52,7 @@ public class ReadFloat extends AbstractReadExpr {
     @Override
     public void codeGenExpr(DecacCompiler compiler, GPRegister targetReg) {
         compiler.addInstruction(new RFLOAT());
+        compiler.addInstruction(new BOV(new Label("io_error")));
         compiler.addInstruction(new LOAD(Register.getR(1), targetReg));
     }
 

@@ -15,7 +15,8 @@ import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.Register;
 import fr.ensimag.ima.pseudocode.instructions.LOAD;
 import fr.ensimag.ima.pseudocode.instructions.RINT;
-
+import fr.ensimag.ima.pseudocode.instructions.BOV;
+import fr.ensimag.ima.pseudocode.Label;
 /**
  *
  * @author gl55
@@ -50,6 +51,9 @@ public class ReadInt extends AbstractReadExpr {
     @Override
     public void codeGenExpr(DecacCompiler compiler, GPRegister targetReg) {
         compiler.addInstruction(new RINT());
+        if (!compiler.getCompilerOptions().getNoCheck()) {
+        compiler.addInstruction(new BOV(new Label("io_error")));
+        }
         compiler.addInstruction(new LOAD(Register.getR(1), targetReg));
     }
 }

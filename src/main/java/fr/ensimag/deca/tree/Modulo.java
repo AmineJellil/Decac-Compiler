@@ -8,7 +8,11 @@ import fr.ensimag.deca.context.Type;
 import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.instructions.REM;
 import fr.ensimag.ima.pseudocode.instructions.LOAD;
+import fr.ensimag.ima.pseudocode.instructions.CMP;
+import fr.ensimag.ima.pseudocode.instructions.BEQ;
 import fr.ensimag.ima.pseudocode.Register;
+import fr.ensimag.ima.pseudocode.Label;
+import fr.ensimag.ima.pseudocode.instructions.BOV;
 
 /**
  *
@@ -47,6 +51,12 @@ public class Modulo extends AbstractOpArith {
 
         getRightOperand().codeGenExpr(compiler, r);
 
+        if (!compiler.getCompilerOptions().getNoCheck()) {
+            if (getType().isInt()) {
+                compiler.addInstruction(new CMP(0, r));
+                compiler.addInstruction(new BEQ(new Label("division_zero")));
+            }
+        }
         if (r.getNumber() == targetReg.getNumber()) {
             compiler.addInstruction(new LOAD(targetReg, Register.getR(0)));
             compiler.getRegistreGestion().freeRegistre(r);
@@ -55,6 +65,11 @@ public class Modulo extends AbstractOpArith {
         } else {
             compiler.addInstruction(new REM(r, targetReg));
             compiler.getRegistreGestion().freeRegistre(r);
+        }
+        if (!compiler.getCompilerOptions().getNoCheck()) {
+            if (getType().isFloat()) {
+                compiler.addInstruction(new BOV(new Label("overflow_error")));
+            }
         }
     }
 
