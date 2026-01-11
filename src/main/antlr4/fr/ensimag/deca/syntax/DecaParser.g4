@@ -453,6 +453,26 @@ literal returns[AbstractExpr tree]
         }
     | fd=FLOAT {
         try {
+            String text = $fd.getText().toLowerCase();
+            float f = Float.parseFloat(text);
+
+            if (f == 0.0f) {
+                boolean trouveNonZero = false;
+                for (int i = 0; i < text.length(); i++) {
+                    char c = text.charAt(i);
+                    if (c == 'e') {
+                        // si on arrive a E par exemple
+                        break;
+                    } else if (c >= '1' && c <= '9') {
+                        trouveNonZero = true;
+                        break;
+                    }
+                }
+                if (trouveNonZero) {
+                    // Le littéral n'est pas nul mais le float est à 0.0f
+                    throw new InvalidFloatLiteral(this, $ctx);
+                }
+            }
             $tree = new FloatLiteral(Float.parseFloat($fd.getText()));
             setLocation($tree, $fd);
         } catch (IllegalArgumentException ex) {
