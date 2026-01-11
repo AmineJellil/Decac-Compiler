@@ -444,12 +444,20 @@ type returns[AbstractIdentifier tree]
 
 literal returns[AbstractExpr tree]
     : INT {
-        $tree = new IntLiteral(Integer.parseInt($INT.getText()));
-        setLocation($tree, $INT);
+        try {
+            $tree = new IntLiteral(Integer.parseInt($INT.getText()));
+            setLocation($tree, $INT);
+        } catch (IllegalArgumentException ex) {
+            throw new InvalidIntLiteral(this, $ctx);
+        }
         }
     | fd=FLOAT {
-        $tree = new FloatLiteral(Float.parseFloat($fd.getText()));
-        setLocation($tree, $fd);
+        try {
+            $tree = new FloatLiteral(Float.parseFloat($fd.getText()));
+            setLocation($tree, $fd);
+        } catch (IllegalArgumentException ex) {
+            throw new InvalidFloatLiteral(this, $ctx);
+        }
         }
     | STRING {
         $tree = new StringLiteral($STRING.getText());
