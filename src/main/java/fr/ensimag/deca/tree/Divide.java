@@ -3,7 +3,9 @@ package fr.ensimag.deca.tree;
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.instructions.DIV;
-
+import fr.ensimag.ima.pseudocode.instructions.QUO;
+import fr.ensimag.ima.pseudocode.instructions.LOAD;
+import fr.ensimag.ima.pseudocode.Register;
 /**
  *
  * @author gl55
@@ -27,7 +29,24 @@ public class Divide extends AbstractOpArith {
 
         getRightOperand().codeGenExpr(compiler, r);
 
-        compiler.addInstruction(new DIV(r, targetReg));
-        compiler.getRegistreGestion().freeRegistre(r);
+        if (r.getNumber() == targetReg.getNumber()) {
+            compiler.addInstruction(new LOAD(targetReg, Register.getR(0)));
+            
+            compiler.getRegistreGestion().freeRegistre(r);
+
+            if (getType().isInt()) {
+                compiler.addInstruction(new QUO(Register.getR(0), targetReg));
+            } else {
+                compiler.addInstruction(new DIV(Register.getR(0), targetReg));
+            }
+            
+        } else {
+            if (getType().isInt()) {
+                compiler.addInstruction(new QUO(r, targetReg));
+            } else {
+                compiler.addInstruction(new DIV(r, targetReg));
+            }
+            compiler.getRegistreGestion().freeRegistre(r);
+        }
     }
 }
