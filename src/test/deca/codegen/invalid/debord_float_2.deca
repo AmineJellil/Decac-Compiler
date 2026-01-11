@@ -1,0 +1,14 @@
+// Description:
+//    Test de debordement sur les floats
+//
+// Resultats:
+//    erreur
+//
+// Historique:
+//    cree le 11/01/2026
+
+{
+    float x = 1.0e38;
+    int y = 3000000;
+    println(x * y);
+}

@@ -1,9 +1,12 @@
 // Description:
 //    Programme minimaliste utilisant printlnx.
-non complet
 //
 // Resultats:
-//    A
+//    OK
+//    0x1.8a3d7p+0
+//    0x1.8a3d7p+0
+//    1.54000e+00
+//    1.54000e+00
 //
 // Historique:
 //    cree le 11/01/2026
@@ -18,4 +21,5 @@ non complet
     printlnx( 0x1.8a3d7p0);
     printlnx(1.54);
     println( 0x1.8a3d7p0);
+    println(1.54);
 }
