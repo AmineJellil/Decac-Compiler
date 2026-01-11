@@ -49,6 +49,11 @@ public class StringLiteral extends AbstractStringLiteral {
         compiler.addInstruction(new WSTR(new ImmediateString(value)));
     }
 
+        @Override
+    protected void codeGenPrintx(DecacCompiler compiler) {
+        compiler.addInstruction(new WSTR(new ImmediateString(value)));
+    }
+
     @Override
     public void decompile(IndentPrintStream s) {
         //throw new UnsupportedOperationException("not yet implemented");

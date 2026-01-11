@@ -159,7 +159,9 @@ public abstract class AbstractExpr extends AbstractInst {
             compiler.addInstruction(new LOAD(r, Register.getR(1)));
             if (this.getType().isFloat()) {
                 compiler.addInstruction(new WFLOATX());
-            }else {
+            }else if (this.getType().isInt()) {
+                compiler.addInstruction(new WINT());
+            }else  {
                 throw new UnsupportedOperationException(
                     "Printx n'exist pas pour type: " + this.getType()
                 );
