@@ -1,0 +1,19 @@
+// Description:
+//    Programme testant l'egalite entre
+//    un entier et un flottant.
+//
+// Resultats:
+//    OK
+//
+// Historique:
+//    cree le 11/01/2026
+
+{
+    int x = 1;
+    float y = 1.0;
+    if ( x != y ) {
+        println("KO");
+    } else {
+        println("OK");
+    }
+}

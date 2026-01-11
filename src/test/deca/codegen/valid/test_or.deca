@@ -1,0 +1,27 @@
+// Description:
+//    Programme testant les combinaisons
+//    possibles pour l'operateur de
+//    disjonction.
+//
+// Resultats:
+//    OK
+//
+// Historique:
+//    cree le 11/01/2026
+
+{
+    boolean x = true;
+    boolean y = false;
+    boolean z, w, u, v;
+    if ( (z = (y || y)) != false ) {
+        println("KO");
+    } else if ( (w = (y || x)) != true ) {
+        println("KO");
+    } else if ( (u = (x || y)) != true ) {
+        println("KO");
+    } else if ( (v = (x || x)) != true ) {
+        println("KO");
+    } else {
+        println("OK");
+    }
+}
