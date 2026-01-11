@@ -1,10 +1,9 @@
 // Description:
-//    Programme minimaliste utilisant println print avec boolean.
+//    Programme minimaliste utilisant println print avec if imbriquees.
 //
 // Resultats:
 //   OK
-//   true
-//   false
+//   OK
 // Historique:
 //    cree le 11/01/2026
 
@@ -12,10 +11,14 @@
     boolean x = true;
     if ( x ) {
         println("OK");
+        x = false;
+        if(x){
+            print("erreur");
+        }else{
+            print("OK");
+        }
     } else {
         println("KO");
     }
-    println(x);
-    print(x = false);
 
 }

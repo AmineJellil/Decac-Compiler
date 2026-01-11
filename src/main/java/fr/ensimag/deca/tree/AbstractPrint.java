@@ -42,7 +42,7 @@ public abstract class AbstractPrint extends AbstractInst {
         // A FAIRE : AbstractPrint verifier que ca marche
         for (AbstractExpr expr : arguments.getList()) {
             Type argType = expr.verifyExpr(compiler, localEnv, currentClass); 
-            if (!argType.isInt() && !argType.isFloat() && !argType.isString() && !argType.isBoolean()){
+            if (!argType.isInt() && !argType.isFloat() && !argType.isString()){
                 throw new ContextualError("Type " + argType + " non supporté par print", expr.getLocation());
             } 
         }
