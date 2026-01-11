@@ -1,0 +1,17 @@
+// Description:
+//    tests de programme lexicalement correct
+//    mais contient une declaration de variable
+//    de type flottant de valeur tres petite.
+//
+// Resultats:
+//    Ligne 2 : Erreur de syntaxe.
+//    Float literal too big or too small.
+//    test_lex ne doit pas donner d'erreur.
+//
+// Historique:
+//    cree le 11/01/2026
+
+{
+    float x = 1.0E-100;
+    println(x);
+}

@@ -1,0 +1,17 @@
+// Description:
+//    tests de programme lexicalement correct
+//    mais contient une declaration de variable
+//    dans un block while.
+//
+// Resultats:
+//    Ligne 3 : Erreur de syntaxe.
+//    test_lex ne doit pas donner d'erreur.
+//
+// Historique:
+//    cree le 11/01/2026
+
+{
+    while (true) {
+        int x = 1;
+    }
+}

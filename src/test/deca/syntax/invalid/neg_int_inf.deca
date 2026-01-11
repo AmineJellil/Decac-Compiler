@@ -1,0 +1,19 @@
+// Description:
+//    tests de programme lexicalement correct
+//    mais contient une declaration de variable
+//    de type entier de valeur inferieur a
+//    -(2^31 - 1) = -2147483648.
+//
+// Resultats:
+//    Ligne 2 : Erreur de syntaxe.
+//    Integer literal cannot be represented as
+//    a positive signed 32-bit integer.
+//    test_lex ne doit pas donner d'erreur.
+//
+// Historique:
+//    cree le 11/01/2026
+
+{
+    int x = -2147483648;
+    println(x);
+}
