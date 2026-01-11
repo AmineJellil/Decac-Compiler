@@ -1,0 +1,14 @@
+// Description:
+//    Programme contenant un print
+//    d'un booleen.
+//
+// Resultats:
+//     Erreur: Ligne 2 : Type boolean
+//     non supporté par print.
+//
+// Historique:
+//    cree le 11/01/2026
+
+{
+   print(true);
+}
