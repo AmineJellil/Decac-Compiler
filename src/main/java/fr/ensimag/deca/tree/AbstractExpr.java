@@ -18,6 +18,11 @@ import fr.ensimag.ima.pseudocode.instructions.WINT;
 import fr.ensimag.ima.pseudocode.instructions.WFLOAT;
 import fr.ensimag.ima.pseudocode.instructions.WFLOATX;
 import fr.ensimag.ima.pseudocode.instructions.LOAD;
+import fr.ensimag.ima.pseudocode.Label;
+import fr.ensimag.ima.pseudocode.instructions.BEQ;
+import fr.ensimag.ima.pseudocode.instructions.BRA;
+import fr.ensimag.ima.pseudocode.instructions.CMP;
+import fr.ensimag.ima.pseudocode.instructions.WSTR;
 /**
  * Expression, i.e. anything that has a value.
  *
@@ -138,11 +143,25 @@ public abstract class AbstractExpr extends AbstractInst {
         try {
             this.codeGenExpr(compiler, r);
             compiler.addInstruction(new LOAD(r, Register.getR(1)));
-            if (this.getType().isInt() || this.getType().isBoolean()) {
+            if (this.getType().isInt()) {
                 compiler.addInstruction(new WINT());
             } else if (this.getType().isFloat()) {
                 compiler.addInstruction(new WFLOAT());
-            } else {
+            } else if(this.getType().isBoolean()){
+                Label lFaux = compiler.getLabelGestion().create("Faux");
+                Label lFin = compiler.getLabelGestion().create("Fin");
+
+                compiler.addInstruction(new CMP(0, Register.getR(1)));
+                compiler.addInstruction(new BEQ(lFaux));
+
+                compiler.addInstruction(new WSTR("true"));
+                compiler.addInstruction(new BRA(lFin));
+
+                compiler.addLabel(lFaux);
+                compiler.addInstruction(new WSTR("false"));
+
+                compiler.addLabel(lFin);
+            }else {
                 throw new UnsupportedOperationException(
                     "Print n'exist pas pour type: " + this.getType()
                 );
