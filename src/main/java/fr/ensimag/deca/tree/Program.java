@@ -69,6 +69,11 @@ public class Program extends AbstractProgram {
         compiler.addInstruction(new WSTR("Erreur : pile pleine"));
         compiler.addInstruction(new WNL());
         compiler.addInstruction(new ERROR());
+        Label divZero = new Label("division_zero");
+        compiler.addLabel(divZero);
+        compiler.addInstruction(new WSTR("Erreur : division zero"));
+        compiler.addInstruction(new WNL());
+        compiler.addInstruction(new ERROR());
     }
 
 

@@ -6,6 +6,9 @@ import fr.ensimag.ima.pseudocode.instructions.DIV;
 import fr.ensimag.ima.pseudocode.instructions.QUO;
 import fr.ensimag.ima.pseudocode.instructions.LOAD;
 import fr.ensimag.ima.pseudocode.Register;
+import fr.ensimag.ima.pseudocode.instructions.CMP;
+import fr.ensimag.ima.pseudocode.instructions.BEQ;
+import fr.ensimag.ima.pseudocode.Label;
 /**
  *
  * @author gl55
@@ -29,6 +32,10 @@ public class Divide extends AbstractOpArith {
 
         getRightOperand().codeGenExpr(compiler, r);
 
+        if (getType().isInt()) {
+            compiler.addInstruction(new CMP(0, r));
+            compiler.addInstruction(new BEQ(new Label("division_zero")));
+        }
         if (r.getNumber() == targetReg.getNumber()) {
             compiler.addInstruction(new LOAD(targetReg, Register.getR(0)));
             

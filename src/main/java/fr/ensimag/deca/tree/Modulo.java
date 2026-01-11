@@ -8,7 +8,10 @@ import fr.ensimag.deca.context.Type;
 import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.instructions.REM;
 import fr.ensimag.ima.pseudocode.instructions.LOAD;
+import fr.ensimag.ima.pseudocode.instructions.CMP;
+import fr.ensimag.ima.pseudocode.instructions.BEQ;
 import fr.ensimag.ima.pseudocode.Register;
+import fr.ensimag.ima.pseudocode.Label;
 
 /**
  *
@@ -46,6 +49,11 @@ public class Modulo extends AbstractOpArith {
         GPRegister r = compiler.getRegistreGestion().getRegistre();
 
         getRightOperand().codeGenExpr(compiler, r);
+
+        if (getType().isInt()) {
+            compiler.addInstruction(new CMP(0, r));
+            compiler.addInstruction(new BEQ(new Label("division_zero")));
+        }
 
         if (r.getNumber() == targetReg.getNumber()) {
             compiler.addInstruction(new LOAD(targetReg, Register.getR(0)));
