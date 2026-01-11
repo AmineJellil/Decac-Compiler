@@ -1,0 +1,163 @@
+; Debut du programme principal
+	TSTO #5	; taille maximale de la pile
+	BOV pile_pleine
+	ADDSP #5	; variables globales
+; Main program
+; Variables declarations:
+; Beginning of main instructions:
+	WSTR "Entrez n (> 0) : "
+	RINT
+	LOAD R1, R15
+	STORE R15, 1(GB)
+	LOAD 1(GB), R15
+	LOAD #0, R14
+	CMP R14, R15
+	BLE lable3_Vrai
+	LOAD #0, R15
+	BRA lable4_Fin
+lable3_Vrai:
+	LOAD #1, R15
+lable4_Fin:
+	CMP #0, R15
+	BEQ lable1_if_else
+	WSTR "n doit etre strictement positif"
+	WNL
+	BRA lable2_if_end
+lable1_if_else:
+	LOAD #0, R14
+	STORE R14, 5(GB)
+	LOAD #1, R14
+	STORE R14, 2(GB)
+lable5_while_cond:
+	LOAD 2(GB), R14
+	LOAD 1(GB), R13
+	CMP R13, R14
+	BLE lable7_Vrai
+	LOAD #0, R14
+	BRA lable8_Fin
+lable7_Vrai:
+	LOAD #1, R14
+lable8_Fin:
+	CMP #0, R14
+	BEQ lable6_while_end
+	LOAD #1, R14
+	STORE R14, 3(GB)
+	LOAD #1, R14
+	STORE R14, 4(GB)
+lable9_while_cond:
+	LOAD 3(GB), R14
+	LOAD 2(GB), R13
+	CMP R13, R14
+	BLE lable13_Vrai
+	LOAD #0, R14
+	BRA lable14_Fin
+lable13_Vrai:
+	LOAD #1, R14
+lable14_Fin:
+	CMP #0, R14
+	BEQ lable11_Faux
+	LOAD 4(GB), R14
+	CMP #0, R14
+	BEQ lable11_Faux
+	LOAD #1, R14
+	BRA lable12_Fin
+lable11_Faux:
+	LOAD #0, R14
+lable12_Fin:
+	CMP #0, R14
+	BEQ lable10_while_end
+	LOAD 1(GB), R14
+	LOAD 3(GB), R13
+	REM R13, R14
+	LOAD #0, R13
+	CMP R13, R14
+	BEQ lable21_Vrai
+	LOAD #0, R14
+	BRA lable22_Fin
+lable21_Vrai:
+	LOAD #1, R14
+lable22_Fin:
+	CMP #0, R14
+	BEQ lable19_Faux
+	LOAD 2(GB), R14
+	LOAD 3(GB), R13
+	REM R13, R14
+	LOAD #0, R13
+	CMP R13, R14
+	BEQ lable23_Vrai
+	LOAD #0, R14
+	BRA lable24_Fin
+lable23_Vrai:
+	LOAD #1, R14
+lable24_Fin:
+	CMP #0, R14
+	BEQ lable19_Faux
+	LOAD #1, R14
+	BRA lable20_Fin
+lable19_Faux:
+	LOAD #0, R14
+lable20_Fin:
+	CMP #0, R14
+	BEQ lable17_Faux
+	LOAD 3(GB), R14
+	LOAD #1, R13
+	CMP R13, R14
+	BNE lable25_Vrai
+	LOAD #0, R14
+	BRA lable26_Fin
+lable25_Vrai:
+	LOAD #1, R14
+lable26_Fin:
+	CMP #0, R14
+	BEQ lable17_Faux
+	LOAD #1, R14
+	BRA lable18_Fin
+lable17_Faux:
+	LOAD #0, R14
+lable18_Fin:
+	CMP #0, R14
+	BEQ lable15_if_else
+	LOAD #0, R13
+	STORE R13, 4(GB)
+	BRA lable16_if_end
+lable15_if_else:
+lable16_if_end:
+	LOAD 3(GB), R14
+	LOAD #1, R13
+	ADD R13, R14
+	STORE R14, 3(GB)
+	BRA lable9_while_cond
+lable10_while_end:
+	LOAD 4(GB), R14
+	CMP #0, R14
+	BEQ lable27_if_else
+	LOAD 5(GB), R13
+	LOAD #1, R12
+	ADD R12, R13
+	STORE R13, 5(GB)
+	BRA lable28_if_end
+lable27_if_else:
+lable28_if_end:
+	LOAD 2(GB), R14
+	LOAD #1, R13
+	ADD R13, R14
+	STORE R14, 2(GB)
+	BRA lable5_while_cond
+lable6_while_end:
+	WSTR "phi("
+	LOAD 1(GB), R14
+	LOAD R14, R1
+	WINT
+	WSTR ") = "
+	LOAD 5(GB), R14
+	LOAD R14, R1
+	WINT
+	WNL
+lable2_if_end:
+	HALT
+; end main program
+; Messages d'erreurs
+pile_pleine:
+	WSTR "Erreur : pile pleine"
+	WNL
+	ERROR

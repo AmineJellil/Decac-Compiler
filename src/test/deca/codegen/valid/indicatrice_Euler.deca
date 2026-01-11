@@ -1,0 +1,40 @@
+// C'est le nombre de nombres<=n premiers avec n 
+
+{
+    int n;
+    int k;
+    int d;
+    boolean premier;
+    int phi;
+
+    print("Entrez n (> 0) : ");
+    n = readInt();
+
+    if (n <= 0) {
+        println("n doit etre strictement positif");
+    } else {
+        phi = 0;
+        k = 1;
+
+        while (k <= n) {
+            d = 1;
+            premier = true;
+
+            while (d <= k && premier) {
+                if (n % d == 0 && k % d == 0 && d != 1) {
+                    premier = false;
+                }
+                d = d + 1;
+            }
+
+            if (premier) {
+                phi = phi + 1;
+            }
+
+            k = k + 1;
+        }
+
+        print("phi(",n,") = ");
+        println(phi);
+    }
+}
