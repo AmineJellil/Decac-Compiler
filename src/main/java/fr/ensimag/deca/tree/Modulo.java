@@ -51,11 +51,12 @@ public class Modulo extends AbstractOpArith {
 
         getRightOperand().codeGenExpr(compiler, r);
 
-        if (getType().isInt()) {
-            compiler.addInstruction(new CMP(0, r));
-            compiler.addInstruction(new BEQ(new Label("division_zero")));
+        if (!compiler.getCompilerOptions().getNoCheck()) {
+            if (getType().isInt()) {
+                compiler.addInstruction(new CMP(0, r));
+                compiler.addInstruction(new BEQ(new Label("division_zero")));
+            }
         }
-
         if (r.getNumber() == targetReg.getNumber()) {
             compiler.addInstruction(new LOAD(targetReg, Register.getR(0)));
             compiler.getRegistreGestion().freeRegistre(r);
@@ -65,8 +66,10 @@ public class Modulo extends AbstractOpArith {
             compiler.addInstruction(new REM(r, targetReg));
             compiler.getRegistreGestion().freeRegistre(r);
         }
-        if (getType().isFloat()) {
-            compiler.addInstruction(new BOV(new Label("overflow_error")));
+        if (!compiler.getCompilerOptions().getNoCheck()) {
+            if (getType().isFloat()) {
+                compiler.addInstruction(new BOV(new Label("overflow_error")));
+            }
         }
     }
 

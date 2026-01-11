@@ -38,8 +38,10 @@ public class Minus extends AbstractOpArith {
             compiler.addInstruction(new SUB(r, targetReg));
             compiler.getRegistreGestion().freeRegistre(r);
         }
-        if (getType().isFloat()) {
-            compiler.addInstruction(new BOV(new Label("overflow_error")));
+        if (!compiler.getCompilerOptions().getNoCheck()) {
+            if (getType().isFloat()) {
+                compiler.addInstruction(new BOV(new Label("overflow_error")));
+            }
         }
     }
 

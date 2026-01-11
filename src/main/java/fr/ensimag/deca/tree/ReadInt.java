@@ -51,7 +51,9 @@ public class ReadInt extends AbstractReadExpr {
     @Override
     public void codeGenExpr(DecacCompiler compiler, GPRegister targetReg) {
         compiler.addInstruction(new RINT());
+        if (!compiler.getCompilerOptions().getNoCheck()) {
         compiler.addInstruction(new BOV(new Label("io_error")));
+        }
         compiler.addInstruction(new LOAD(Register.getR(1), targetReg));
     }
 }
