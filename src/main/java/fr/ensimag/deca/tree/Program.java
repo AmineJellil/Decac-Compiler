@@ -74,6 +74,11 @@ public class Program extends AbstractProgram {
         compiler.addInstruction(new WSTR("Erreur : division zero"));
         compiler.addInstruction(new WNL());
         compiler.addInstruction(new ERROR());
+        Label overflow = new Label("overflow_error");
+        compiler.addLabel(overflow);
+        compiler.addInstruction(new WSTR("Erreur : débordement arithmétique sur les flottants"));
+        compiler.addInstruction(new WNL());
+        compiler.addInstruction(new ERROR());
     }
 
 

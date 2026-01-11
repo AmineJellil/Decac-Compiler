@@ -5,6 +5,8 @@ import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.instructions.MUL;
 import fr.ensimag.ima.pseudocode.instructions.LOAD;
 import fr.ensimag.ima.pseudocode.Register;
+import fr.ensimag.ima.pseudocode.Label;
+import fr.ensimag.ima.pseudocode.instructions.BOV;
 
 /**
  * @author gl55
@@ -36,6 +38,9 @@ public class Multiply extends AbstractOpArith {
         } else {
             compiler.addInstruction(new MUL(r, targetReg));
             compiler.getRegistreGestion().freeRegistre(r);
+        }
+        if (getType().isFloat()) {
+            compiler.addInstruction(new BOV(new Label("overflow_error")));
         }
     }
 

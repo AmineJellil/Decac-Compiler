@@ -12,6 +12,7 @@ import fr.ensimag.ima.pseudocode.instructions.CMP;
 import fr.ensimag.ima.pseudocode.instructions.BEQ;
 import fr.ensimag.ima.pseudocode.Register;
 import fr.ensimag.ima.pseudocode.Label;
+import fr.ensimag.ima.pseudocode.instructions.BOV;
 
 /**
  *
@@ -63,6 +64,9 @@ public class Modulo extends AbstractOpArith {
         } else {
             compiler.addInstruction(new REM(r, targetReg));
             compiler.getRegistreGestion().freeRegistre(r);
+        }
+        if (getType().isFloat()) {
+            compiler.addInstruction(new BOV(new Label("overflow_error")));
         }
     }
 
