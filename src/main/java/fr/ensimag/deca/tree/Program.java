@@ -79,6 +79,11 @@ public class Program extends AbstractProgram {
         compiler.addInstruction(new WSTR("Erreur : débordement arithmétique sur les flottants"));
         compiler.addInstruction(new WNL());
         compiler.addInstruction(new ERROR());
+        Label io_error = new Label("io_error");
+        compiler.addLabel(io_error);
+        compiler.addInstruction(new WSTR("Erreur : lecture (valeur entrée pas dans le type attendu)"));
+        compiler.addInstruction(new WNL());
+        compiler.addInstruction(new ERROR());
     }
 
 

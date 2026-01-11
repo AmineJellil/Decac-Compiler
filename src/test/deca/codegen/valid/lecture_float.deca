@@ -1,0 +1,16 @@
+// Description:
+//    Programme minimaliste test lecture de float
+//
+// Resultats:
+//    
+//
+// Historique:
+//    cree le 11/01/2026
+
+{
+    float x;
+    print("Bienvenue, entrer un flottant: ");
+    x = readFloat();
+    print("en hexa :");
+    printlnx(x);
+}
