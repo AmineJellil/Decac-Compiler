@@ -1,0 +1,14 @@
+// Description:
+//    tests d'expressions entiere, float, operations entre entier et float
+//
+// Resultats:
+//    2 - 1.75 - 3.75 - 7.5 - 5.5 - 4,28571 - 0.06
+
+{
+   int i = 2;
+   float j = 1.75;
+   float z = i +j;
+   float x = z *i;
+   int y = 125;
+   println(i," - ",j," - ",z," - ",x," - ", x-i," - ",x/y);
+}

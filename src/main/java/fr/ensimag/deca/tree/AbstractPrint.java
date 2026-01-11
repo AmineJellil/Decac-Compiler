@@ -51,7 +51,11 @@ public abstract class AbstractPrint extends AbstractInst {
     @Override
     protected void codeGenInst(DecacCompiler compiler) {
         for (AbstractExpr a : getArguments().getList()) {
-            a.codeGenPrint(compiler);
+            if(getPrintHex()){
+                a.codeGenPrintx(compiler);
+            }else{
+                a.codeGenPrint(compiler);
+            }
         }
     }
 

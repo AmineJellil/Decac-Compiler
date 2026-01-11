@@ -13,58 +13,33 @@ public final class RegistreGestion{
     PileGestion Pg;
     DecacCompiler compiler;
 
-    private ArrayList<GPRegister> vide;
-    private ArrayList<GPRegister> utilise;
-    private ArrayList<GPRegister> pile;
+    private int courant;
     public RegistreGestion(int limit,PileGestion Pg,DecacCompiler compiler) {
         this.limit = limit;
         this.Pg = Pg;
         this.compiler = compiler;
 
-        vide = new ArrayList<>();
-        pile = new ArrayList<>();
-        utilise = new ArrayList<>();
-        for(int i = 2; i<limit;i++){
-            
-            vide.add(Register.getR(i));
-        }
+        this.courant = 2;
     }
 
     public GPRegister getRegistre(){
-        if (!vide.isEmpty()) {
-            GPRegister r = vide.remove(vide.size() - 1);
-            utilise.add(r);
+        if (courant < limit) {
+            GPRegister r = Register.getR(courant);
+            courant++;
             return r;
         }
-
-        if (utilise.isEmpty()) {
-            GPRegister r = Register.getR(2);
-            utilise.add(r);
-            return r;
-        }
-        GPRegister tmp = utilise.get(utilise.size() - 1);
-        compiler.addInstruction(new PUSH(tmp));
-        Pg.pushpile();
-        pile.add(tmp);
-        return tmp;
+        GPRegister r = Register.getR(limit - 1);
+        compiler.addInstruction(new PUSH(r));
+        Pg.pushpile();                        
+        courant++;
+        return r;
     }
 
     public void freeRegistre(GPRegister r){
-        if(!pile.isEmpty() && r.equals(pile.get(pile.size()-1))){
-            pile.remove(pile.size()-1);
-            compiler.addInstruction(new POP(r));
+        courant--;
+        if (courant >= limit) {
+            compiler.addInstruction(new POP(Register.getR(limit - 1)));
             Pg.poppile();
-        }else if(!utilise.isEmpty() && r.equals(utilise.get(utilise.size()-1))){
-            utilise.remove(utilise.size() - 1);
-            int num = r.getNumber();
-            if (num >= 2 && num < limit) {
-                vide.add(r);
-            }
-        }else{
-            int num = r.getNumber();
-            if (num >= 2 && num < limit && !vide.contains(r)) {
-                vide.add(r);
-            }
         }
     }
 
