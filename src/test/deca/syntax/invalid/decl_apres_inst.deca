@@ -1,0 +1,16 @@
+// Description:
+//    tests de programme lexicalement correct
+//    mais contient une declaration de variable
+//    apres une instruction.
+//
+// Resultats:
+//    Ligne 3 : Erreur de syntaxe.
+//    test_lex ne doit pas donner d'erreur.
+//
+// Historique:
+//    cree le 11/01/2026
+
+{
+    println("Hello world");
+    int x = 1;
+}

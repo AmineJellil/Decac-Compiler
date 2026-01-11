@@ -1,0 +1,19 @@
+// Description:
+//    tests de programme lexicalement correct
+//    mais contient une declaration un block
+//    while avec condition d'egalite avec un seul
+//    egal.
+//
+// Resultats:
+//    Ca reste une expression dans c'est valide
+//    il faut verifier dans le contexte.
+//
+// Historique:
+//    cree le 11/01/2026
+
+{
+    int x = 0;
+    while (x = 0) {
+        x = 1;
+    }
+}

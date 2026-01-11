@@ -1,0 +1,21 @@
+// Description:
+//    programme contenant une affectation
+//    dans une condition d'un block if
+//    sans parantheses
+//
+// Resultats:
+//    Ligne 4: Erreur syntax
+//    Type non compatible pour l'affectation
+//
+// Historique:
+//    cree le 11/01/2026
+
+{
+    int x = 1;
+    int y = 2;
+    if (x = 5 > y) {
+        println(x, " >", y);
+    } else {
+        println(x, " < ", y);
+    }
+}

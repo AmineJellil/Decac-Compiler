@@ -1,0 +1,20 @@
+// Description:
+//    tests de programme lexicalement correct
+//    mais contient une declaration un block
+//    while avec condition d'egalite avec un seul
+//    egal.
+//
+// Resultats:
+//    La condition doit être de type boolean
+//    pas: int (règle 3.29).
+//
+// Historique:
+//    cree le 11/01/2026
+//    ajoute a test context le 11/01/2026
+
+{
+    int x = 0;
+    while (x = 0) {
+        x = 1;
+    }
+}

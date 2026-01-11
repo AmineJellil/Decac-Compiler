@@ -1,0 +1,16 @@
+// Description:
+//    programme contenant un print d'une
+//    affectation d'un entier
+//
+// Resultats:
+//    2
+//    2
+//
+// Historique:
+//    cree le 11/01/2026
+
+{
+    int x = 0;
+    println(x = 2);
+    println(x);
+}

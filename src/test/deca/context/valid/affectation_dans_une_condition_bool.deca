@@ -1,0 +1,19 @@
+// Description:
+//    programme contenant une affectation
+//    dans une condition d'un block if
+//
+// Resultats:
+//    true
+//
+// Historique:
+//    cree le 11/01/2026
+//    ajoute a context le 11/01/2026
+
+{
+    boolean x = false;
+    if (x = true) {
+        println("true");
+    } else {
+        println("false");
+    }
+}
