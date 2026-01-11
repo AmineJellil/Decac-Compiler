@@ -1,0 +1,20 @@
+// Description:
+//    Programme minimaliste utilisant printx et printlnx.
+//
+// Resultats:
+//    1.0x1.8a3d7p+0 5 test
+//
+//
+//    1.54 5 test
+//
+// Historique:
+//    cree le 11/01/2026
+
+{
+    float x = 1.54;
+    int y = 5;
+    printx(x," ", y," ", "test");
+    printlnx();
+    println();
+    print(x," ", y," ", "test");
+}
