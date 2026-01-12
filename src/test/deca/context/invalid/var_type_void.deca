@@ -1,14 +1,14 @@
 // Description:
 //    Programme contenant une declaration
-//    de variable de type indefini.
+//    de variable de type void.
 //
 // Resultats:
-//     Erreur: Ligne 2 : Type non reconnu
+//     Erreur: Ligne 2 :  Une variable ne
+//     peut pas être de type void (règle 3.17)
 //
 // Historique:
-//    cree le 09/01/2026
-//    ajoute au test context le 09/01/2026
+//    cree le 12/01/2026
 
 {
-   x x = 1;
+   void x;
 }
