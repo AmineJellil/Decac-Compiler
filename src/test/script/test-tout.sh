@@ -24,7 +24,7 @@ do
 echo "$i"
 ./src/main/bin/decac "$i"
 done
-for i in ./src/test/deca/codegen/valid/*.deca
+for i in ./src/test/deca/codegen/valid/*.deca -r 5 -n
 do
 echo "$i"
 ./src/main/bin/decac "$i"
