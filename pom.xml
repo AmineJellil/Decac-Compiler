@@ -259,6 +259,26 @@
                         </goals>
                     </execution>
                     <execution>
+                        <id>test-tout</id>
+                        <configuration>
+                            <executable>./src/test/script/test-tout.sh</executable>
+                        </configuration>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>test-decompile</id>
+                        <configuration>
+                            <executable>./src/test/script/test-decompile.sh</executable>
+                        </configuration>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                    </execution>
+                    <execution>
                         <id>common-tests</id>
                         <configuration>
                             <executable>./src/test/script/common-tests.sh</executable>
