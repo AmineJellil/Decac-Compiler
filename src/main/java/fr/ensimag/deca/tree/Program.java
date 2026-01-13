@@ -37,6 +37,9 @@ public class Program extends AbstractProgram {
     public void verifyProgram(DecacCompiler compiler) throws ContextualError {
         LOG.debug("verify program: start");
         // throw new UnsupportedOperationException("not yet implemented");
+        this.classes.verifyListClass(compiler);
+        this.classes.verifyListClassMembers(compiler);
+        this.classes.verifyListClassBody(compiler);
         
 
         //this.classes.verifyListClass(compiler); a faire pour les classes
