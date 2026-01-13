@@ -24,10 +24,10 @@ do
 echo "$i"
 ./src/main/bin/decac "$i"
 done
-for i in ./src/test/deca/codegen/valid/*.deca -r 5 -n
+for i in ./src/test/deca/codegen/valid/*.deca 
 do
 echo "$i"
-./src/main/bin/decac "$i"
+./src/main/bin/decac "$i" -r 5 -n
 done
 for i in ./src/test/deca/syntax/valid/*.deca
 do
