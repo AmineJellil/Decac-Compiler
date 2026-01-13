@@ -1,0 +1,14 @@
+// Description:
+//    Programme contenant une declaration
+//    de variable de type void.
+//
+// Resultats:
+//     Erreur: Ligne 2 :  Une variable ne
+//     peut pas être de type void (règle 3.17)
+//
+// Historique:
+//    cree le 12/01/2026
+
+{
+   void x;
+}

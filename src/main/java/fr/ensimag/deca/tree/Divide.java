@@ -6,6 +6,10 @@ import fr.ensimag.ima.pseudocode.instructions.DIV;
 import fr.ensimag.ima.pseudocode.instructions.QUO;
 import fr.ensimag.ima.pseudocode.instructions.LOAD;
 import fr.ensimag.ima.pseudocode.Register;
+import fr.ensimag.ima.pseudocode.instructions.CMP;
+import fr.ensimag.ima.pseudocode.instructions.BEQ;
+import fr.ensimag.ima.pseudocode.Label;
+import fr.ensimag.ima.pseudocode.instructions.BOV;
 /**
  *
  * @author gl55
@@ -29,6 +33,12 @@ public class Divide extends AbstractOpArith {
 
         getRightOperand().codeGenExpr(compiler, r);
 
+        if (!compiler.getCompilerOptions().getNoCheck()) {
+            if (getType().isInt()) {
+                compiler.addInstruction(new CMP(0, r));
+                compiler.addInstruction(new BEQ(new Label("division_zero")));
+            }
+        }
         if (r.getNumber() == targetReg.getNumber()) {
             compiler.addInstruction(new LOAD(targetReg, Register.getR(0)));
             
@@ -47,6 +57,11 @@ public class Divide extends AbstractOpArith {
                 compiler.addInstruction(new DIV(r, targetReg));
             }
             compiler.getRegistreGestion().freeRegistre(r);
+        }
+        if (!compiler.getCompilerOptions().getNoCheck()) {
+            if (getType().isFloat()) {
+                compiler.addInstruction(new BOV(new Label("overflow_error")));
+            }
         }
     }
 }

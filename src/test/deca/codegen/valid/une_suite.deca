@@ -1,0 +1,29 @@
+// On calcule le rang où on arrive à la station 1->4->2->1 ... dans la suite de Collatz
+
+{
+    int n;
+    int k;
+
+    print("Entrez un entier strictement positif : ");
+    n = readInt();
+
+    if (n <= 0) {
+        println("vous devez réviser les signes !");
+    } else {
+        k = 0;
+
+        while (n != 1) {
+            if (n % 2 == 0) {
+                n = n / 2;
+            } else {
+                n = 3 * n + 1;
+            }
+            k = k + 1;
+        }
+
+        print("k = ");
+        println(k);
+    }
+}
+
+

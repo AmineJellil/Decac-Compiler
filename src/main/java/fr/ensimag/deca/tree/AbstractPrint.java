@@ -51,7 +51,11 @@ public abstract class AbstractPrint extends AbstractInst {
     @Override
     protected void codeGenInst(DecacCompiler compiler) {
         for (AbstractExpr a : getArguments().getList()) {
-            a.codeGenPrint(compiler);
+            if(getPrintHex()){
+                a.codeGenPrintx(compiler);
+            }else{
+                a.codeGenPrint(compiler);
+            }
         }
     }
 
@@ -64,6 +68,9 @@ public abstract class AbstractPrint extends AbstractInst {
         //throw new UnsupportedOperationException("not yet implemented");
         s.print("print");
         s.print(getSuffix());
+        if (getPrintHex()){
+            s.print("x");
+        }
         s.print("(");
 
         arguments.decompile(s);

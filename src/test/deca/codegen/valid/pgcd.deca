@@ -1,0 +1,26 @@
+// no big deal, just PGCD(a,b)
+
+{
+    int a;
+    int b;
+    int r;
+
+    print("Entrez a : ");
+    a = readInt();
+
+    print("Entrez b : ");
+    b = readInt();
+
+    if (a <= 0 || b <= 0) {
+        println("Les deux entiers doivent être strictement positifs.");
+    } else {
+        while (b != 0) {
+            r = a % b;
+            a = b;
+            b = r;
+        }
+
+        print("PGCD = ");
+        println(a);
+    }
+}

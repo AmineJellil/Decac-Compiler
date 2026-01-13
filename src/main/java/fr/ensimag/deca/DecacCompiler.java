@@ -61,8 +61,10 @@ public class DecacCompiler {
         Pg = new PileGestion();
 
         int limit = 16;
-        if (compilerOptions.getRegisters() >0) {
+        if(compilerOptions!=null){
+            if (compilerOptions.getRegisters() >0) {
             limit = compilerOptions.getRegisters();
+        }
         }
         this.Rg = new RegistreGestion(limit, Pg,this);
     }

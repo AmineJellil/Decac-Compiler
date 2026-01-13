@@ -16,6 +16,7 @@ import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.Register;
 import fr.ensimag.ima.pseudocode.instructions.WINT;
 import fr.ensimag.ima.pseudocode.instructions.WFLOAT;
+import fr.ensimag.ima.pseudocode.instructions.WFLOATX;
 import fr.ensimag.ima.pseudocode.instructions.LOAD;
 /**
  * Expression, i.e. anything that has a value.
@@ -137,13 +138,32 @@ public abstract class AbstractExpr extends AbstractInst {
         try {
             this.codeGenExpr(compiler, r);
             compiler.addInstruction(new LOAD(r, Register.getR(1)));
-            if (this.getType().isInt() || this.getType().isBoolean()) {
+            if (this.getType().isInt()) {
                 compiler.addInstruction(new WINT());
             } else if (this.getType().isFloat()) {
                 compiler.addInstruction(new WFLOAT());
-            } else {
+            }else {
                 throw new UnsupportedOperationException(
                     "Print n'exist pas pour type: " + this.getType()
+                );
+            }
+        } finally {
+            compiler.getRegistreGestion().freeRegistre(r);
+        }
+    }
+
+    protected void codeGenPrintx(DecacCompiler compiler) {
+        GPRegister r = compiler.getRegistreGestion().getRegistre();
+        try {
+            this.codeGenExpr(compiler, r);
+            compiler.addInstruction(new LOAD(r, Register.getR(1)));
+            if (this.getType().isFloat()) {
+                compiler.addInstruction(new WFLOATX());
+            }else if (this.getType().isInt()) {
+                compiler.addInstruction(new WINT());
+            }else  {
+                throw new UnsupportedOperationException(
+                    "Printx n'exist pas pour type: " + this.getType()
                 );
             }
         } finally {

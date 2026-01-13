@@ -1,0 +1,24 @@
+// Description:
+//    Programme minimaliste utilisant des conditions pour tester l'option -p.
+//
+// Resultats:
+
+//{
+//        int x = 0;
+//        while ((x < 7)) {
+//                print(x);
+//                (x = (x + 1));
+//        }
+//}
+
+
+// Historique:
+//    cree le 10/01/2026
+
+{
+int x = 0;
+while (x < 7) {
+print(x);
+x = x + 1;
+}
+}

@@ -1,0 +1,43 @@
+// Description:
+//    Test pour RegistreGestion.
+//    Ce programme teste le débordement de registres
+//    et la libération correcte des registres dans les boucles.
+//
+// Resultats attendus:
+//    Calcul 1: 186
+//    Calcul 2: 30
+//
+// Historique:
+//    cree le 11/01/2026
+
+{
+    int a = 1;
+    int b = 2;
+    int c = 3;
+    int d = 4;
+    int e = 5;
+    int f = 6;
+    int g = 7;
+    int h = 8;
+    int res;
+
+    println("=== Test de RegistreGestion ===");
+    
+    res = (a + b) * (c + d) + (e + f) * (g + h);
+
+    println("Resultat obtenu : ", res);
+
+
+    println("-----------------------------");
+
+    
+    a = 0;
+    res = 0;
+    while (a < 10) {
+        res = res + (b + c) * (d + e) / (f + g); 
+        
+        a = a + 1;
+    }
+    
+    println("Resultat obtenu : ", res);
+}

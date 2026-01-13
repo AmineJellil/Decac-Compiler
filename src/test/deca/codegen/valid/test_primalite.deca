@@ -1,0 +1,32 @@
+// Well, son nom l'indique
+{
+    int p;
+    int n;
+    boolean encore;
+
+    print("Entrez un entier plus grand que 3 : ");
+    p = readInt();
+
+    if (p < 0) {
+        p = -p;
+    }
+
+    if (p <= 3) {
+        println("L'entier doit être > 3.");
+    } else {
+        n = p - 2;
+        encore = true;
+
+        while (n > 1) {
+            if (p % n == 0 && encore) {
+                println("L'entier n'est pas premier, il est divisible par : ", n);
+                encore = false;
+            }
+            n = n - 1;
+        }
+
+        if (encore) {
+            println("Le nombre est premier");
+        }
+    }
+}

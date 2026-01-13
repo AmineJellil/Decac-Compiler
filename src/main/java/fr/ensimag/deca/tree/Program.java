@@ -57,16 +57,35 @@ public class Program extends AbstractProgram {
         int d1 = compiler.getPileGestion().getMax() + d2;
 
         compiler.addFirst(new ADDSP(d2), "variables globales");
-        compiler.addFirst(new BOV(new Label("pile_pleine")));
+        if (!compiler.getCompilerOptions().getNoCheck()){
+            compiler.addFirst(new BOV(new Label("pile_pleine")));
+        }
         compiler.addFirst(new TSTO(d1), "taille maximale de la pile");
         compiler.addFirstComment("Debut du programme principal");
 
         compiler.addComment("end main program");
         
         compiler.addComment("Messages d'erreurs");
-        Label pilePleine = new Label("pile_pleine");
-        compiler.addLabel(pilePleine);
-        compiler.addInstruction(new WSTR("Erreur : pile pleine"));
+        if (!compiler.getCompilerOptions().getNoCheck()) {
+            Label pilePleine = new Label("pile_pleine");
+            compiler.addLabel(pilePleine);
+            compiler.addInstruction(new WSTR("Erreur : pile pleine"));
+            compiler.addInstruction(new WNL());
+            compiler.addInstruction(new ERROR());
+            Label divZero = new Label("division_zero");
+            compiler.addLabel(divZero);
+            compiler.addInstruction(new WSTR("Erreur : division zero"));
+            compiler.addInstruction(new WNL());
+            compiler.addInstruction(new ERROR());
+            Label overflow = new Label("overflow_error");
+            compiler.addLabel(overflow);
+            compiler.addInstruction(new WSTR("Erreur : débordement arithmétique sur les flottants"));
+            compiler.addInstruction(new WNL());
+            compiler.addInstruction(new ERROR());
+        }
+        Label io_error = new Label("io_error");
+        compiler.addLabel(io_error);
+        compiler.addInstruction(new WSTR("Erreur : lecture (valeur entrée pas dans le type attendu)"));
         compiler.addInstruction(new WNL());
         compiler.addInstruction(new ERROR());
     }

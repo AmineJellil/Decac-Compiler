@@ -5,7 +5,8 @@ import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.instructions.SUB;
 import fr.ensimag.ima.pseudocode.instructions.LOAD;
 import fr.ensimag.ima.pseudocode.Register;
-
+import fr.ensimag.ima.pseudocode.Label;
+import fr.ensimag.ima.pseudocode.instructions.BOV;
 /**
  * @author gl55
  * @date 01/01/2026
@@ -36,6 +37,11 @@ public class Minus extends AbstractOpArith {
         } else {
             compiler.addInstruction(new SUB(r, targetReg));
             compiler.getRegistreGestion().freeRegistre(r);
+        }
+        if (!compiler.getCompilerOptions().getNoCheck()) {
+            if (getType().isFloat()) {
+                compiler.addInstruction(new BOV(new Label("overflow_error")));
+            }
         }
     }
 
