@@ -16,7 +16,11 @@ public class ListDeclField extends TreeList<AbstractDeclField> {
 
     @Override
     public void decompile(IndentPrintStream s) {
-        throw new UnsupportedOperationException("Not yet implemented");
+        //throw new UnsupportedOperationException("Not yet implemented");
+         for (AbstractDeclField f : getList()) {
+            f.decompile(s);
+            s.println();
+        }
     }
 
     /**
@@ -25,14 +29,19 @@ public class ListDeclField extends TreeList<AbstractDeclField> {
      * 2
      *
      * @param compiler contains the "env_types" attribute
-     * @param localEnv
-     * attribute in precondition, its "current" dictionary corresponds to the
      * @param currentClass corresponds to "class" attribute (null in the main
      * bloc).
      */
-    void verifyListDeclField(DecacCompiler compiler, EnvironmentExp localEnv,
-            ClassDefinition currentClass) throws ContextualError {
-         throw new UnsupportedOperationException("not yet implemented");
+    void verifyListDeclField(DecacCompiler compiler, ClassDefinition currentClass) throws ContextualError {
+        //throw new UnsupportedOperationException("not yet implemented");
+        for (AbstractDeclField f : getList()) {
+            f.verifyDeclField(compiler, currentClass);
+        }
+
+    }
+
+    void verifyListDeclFieldBody(DecacCompiler compiler, ClassDefinition currentClass) throws ContextualError {
+        throw new UnsupportedOperationException("not yet implemented");
 
     }
 

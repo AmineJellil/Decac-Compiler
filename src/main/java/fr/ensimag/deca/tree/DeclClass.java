@@ -1,6 +1,10 @@
 package fr.ensimag.deca.tree;
-
+import org.apache.commons.lang.Validate;
 import fr.ensimag.deca.context.ClassType;
+import fr.ensimag.deca.context.ClassDefinition;
+import fr.ensimag.deca.context.TypeDefinition;
+import fr.ensimag.deca.context.EnvironmentType;
+import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.tools.IndentPrintStream;
@@ -48,7 +52,7 @@ public class DeclClass extends AbstractDeclClass {
     @Override
     protected void verifyClass(DecacCompiler compiler) throws ContextualError {
         //throw new UnsupportedOperationException("not yet implemented");
-        TypeDefinition superDef = compiler.getEnvironmentType().defOfType(superClass.getName());
+        TypeDefinition superDef = compiler.environmentType.defOfType(superClass.getName());
 
         if (superDef == null) {
             throw new ContextualError("Erreur contextuele : La super classe " + superClass.getName() + " n'existe pas.", superClass.getLocation());
@@ -67,7 +71,7 @@ public class DeclClass extends AbstractDeclClass {
         ClassDefinition n_Def = new ClassDefinition(n_Type, this.getLocation(), superClassDef);
 
         try {
-            compiler.getEnvironmentType().declare(className.getName(), n_Def);
+            compiler.environmentType.declare(className.getName(), n_Def);
             
             className.setDefinition(n_Def);
             className.setType(n_Type);
@@ -98,8 +102,8 @@ public class DeclClass extends AbstractDeclClass {
         //throw new UnsupportedOperationException("not yet implemented");
 
         ClassDefinition classDef = this.className.getClassDefinition();
-        this.fields.verifyListDeclFieldBody(compiler, currentClassDef);
-        this.methods.verifyListDeclMethodBody(compiler, currentClassDef);
+        this.fields.verifyListDeclFieldBody(compiler, classDef);
+        this.methods.verifyListDeclMethodBody(compiler, classDef);
     }
 
 
