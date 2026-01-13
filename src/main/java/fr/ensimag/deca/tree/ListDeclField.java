@@ -37,7 +37,10 @@ public class ListDeclField extends TreeList<AbstractDeclField> {
     }
 
     void codeGenListDeclField(DecacCompiler compiler) {
-         throw new UnsupportedOperationException("not yet implemented");
+         // throw new UnsupportedOperationException("not yet implemented");
+        for (AbstractDeclField df : getList()) {
+            df.codeGenDeclField(compiler);
+        }
     }
 
 }

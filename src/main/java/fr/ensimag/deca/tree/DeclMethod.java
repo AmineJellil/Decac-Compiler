@@ -32,7 +32,7 @@ public class DeclMethod extends AbstractDeclMethod {
     }
 
     @Override
-    protected void verifyDeclField(DecacCompiler compiler,
+    protected void verifyDeclMethod(DecacCompiler compiler,
             EnvironmentExp localEnv, ClassDefinition currentClass)
             throws ContextualError {
          throw new UnsupportedOperationException("not yet implemented");

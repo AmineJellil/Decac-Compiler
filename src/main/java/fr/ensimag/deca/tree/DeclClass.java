@@ -4,6 +4,9 @@ import fr.ensimag.deca.context.ClassType;
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.tools.IndentPrintStream;
+import fr.ensimag.deca.tools.SymbolTable;
+import fr.ensimag.ima.pseudocode.Label;
+
 import java.io.PrintStream;
 
 /**
@@ -13,6 +16,10 @@ import java.io.PrintStream;
  * @date 01/01/2026
  */
 public class DeclClass extends AbstractDeclClass {
+
+    final private AbstractIdentifier currentClass;
+    final private ListDeclField declFields;
+    final private ListDeclMethod declMethods;
 
     @Override
     public void decompile(IndentPrintStream s) {
@@ -46,4 +53,19 @@ public class DeclClass extends AbstractDeclClass {
         throw new UnsupportedOperationException("Not yet supported");
     }
 
+    @Override
+    protected void codeGenDeclClass(DecacCompiler compiler) {
+        // throw new UnsupportedOperationException("Not yet supported");
+        SymbolTable.Symbol className = this.currentClass.getName();
+        int classNameLength = className.toString().length();
+        compiler.addComment("--------------------------------------------------");
+        int centerClassName = (50-classNameLength-7)/2;
+        compiler.addComment(" ".repeat(centerClassName) + className + " ".repeat(centerClassName));
+        compiler.addComment("--------------------------------------------------");
+        compiler.addComment("-".repeat(50-classNameLength-30) + " Initialisation des champs de " + className);
+        Label initClass = new Label("init." + className);
+        compiler.addLabel(initClass);
+        this.declFields.codeGenListDeclField(compiler);
+        this.declMethods.codeGenListDeclMethod(compiler);
+    }
 }
