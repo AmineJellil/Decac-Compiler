@@ -1,0 +1,12 @@
+// Description:
+//    test les strings.
+//
+// Resultats:
+//   OK
+//   OK
+// Historique:
+//    cree le 11/01/2026
+
+{
+    print("1234567\"titi");
+}
