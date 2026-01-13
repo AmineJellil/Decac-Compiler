@@ -6,6 +6,7 @@ import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import fr.ensimag.deca.tools.SymbolTable;
 import fr.ensimag.ima.pseudocode.Label;
+import org.apache.commons.lang.Validate;
 
 import java.io.PrintStream;
 
@@ -18,8 +19,21 @@ import java.io.PrintStream;
 public class DeclClass extends AbstractDeclClass {
 
     final private AbstractIdentifier currentClass;
+    final private AbstractIdentifier parentClass;
     final private ListDeclField declFields;
     final private ListDeclMethod declMethods;
+
+    public DeclClass(AbstractIdentifier currentClass, AbstractIdentifier parentClass, ListDeclField declFields,  ListDeclMethod declMethods
+    ) {
+        Validate.notNull(currentClass);
+        // parentClass peut etre null, si null alors classe mere c'est Object
+        Validate.notNull(declFields);
+        Validate.notNull(declMethods);
+        this.currentClass = currentClass;
+        this.parentClass = parentClass;
+        this.declFields = declFields;
+        this.declMethods = declMethods;
+    }
 
     @Override
     public void decompile(IndentPrintStream s) {
