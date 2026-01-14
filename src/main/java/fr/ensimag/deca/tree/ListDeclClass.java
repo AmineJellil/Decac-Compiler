@@ -71,15 +71,16 @@ public class ListDeclClass extends TreeList<AbstractDeclClass> {
         compiler.addInstruction(new STORE(R0, new RegisterOffset(1, Register.GB)));
         Label equalsLabel = new Label("code.Object.equals");
         compiler.addInstruction(new LOAD(new LabelOperand(equalsLabel), R0));
-        compiler.addInstruction(new STORE(R0, new RegisterOffset(2, Register.GB)));
+        compiler.addInstruction(new STORE(R0, new RegisterOffset( 2, Register.GB)));
+        compiler.createSymbol("Object");
         for (AbstractDeclClass Class : getList()){
-            Class.codeGenDeclClassTable();
+            Class.codeGenDeclClassTable(compiler);
         }
     }
 
     public void codeGenListDeclClassBody(DecacCompiler compiler) {
         for (AbstractDeclClass Class : getList()){
-            Class.codeGenDeclClassBody();
+            Class.codeGenDeclClassBody(compiler);
         }
     }
 }

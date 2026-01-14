@@ -59,13 +59,12 @@ public class Program extends AbstractProgram {
     public void codeGenProgram(DecacCompiler compiler) {
         // A FAIRE: compléter ce squelette très rudimentaire de code
         //AJoute debut de prpgram principal TSTO #d1 ; taille maximale de la pile BOV pile_pleine ADDSP #d2 ; variables globales
-        int d2 = main.getNbVariables();
+        compiler.getPileGestion().incrementGb(main.getNbVariables() + 1);
         // en plus des variables globales ajout des classes
-        d2 += classes.getSize() + 2; // 2 pour classe Object
-
+        
         compiler.addComment("Construction des tables des methodes");
-        //classes.codeGenVTable(compiler);
-        classes.codeGenListDeclClassTable(compiler);
+        classes.codeGenVTable(compiler);
+        int d2 = compiler.getPileGestion().getGb() - 1;
         compiler.addComment("Code du programme principal");
         main.codeGenMain(compiler);
         compiler.addInstruction(new HALT());
@@ -114,7 +113,7 @@ public class Program extends AbstractProgram {
 
         Label deref_null = new Label("deref_null");
         compiler.addLabel(deref_null);
-        compiler.addInstruction(new WSTR("Erreur : dereferecement de null"));
+        compiler.addInstruction(new WSTR("Erreur : dereferencement de null"));
         compiler.addInstruction(new WNL());
         compiler.addInstruction(new ERROR());
 
