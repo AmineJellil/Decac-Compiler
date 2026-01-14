@@ -59,7 +59,7 @@ public class Program extends AbstractProgram {
     public void codeGenProgram(DecacCompiler compiler) {
         // A FAIRE: compléter ce squelette très rudimentaire de code
         //AJoute debut de prpgram principal TSTO #d1 ; taille maximale de la pile BOV pile_pleine ADDSP #d2 ; variables globales
-        compiler.getPileGestion().incrementGb(main.getNbVariables() + 1);
+        compiler.getPileGestion().incrementGb(main.getNbVariables());
         // en plus des variables globales ajout des classes
         
         compiler.addComment("Construction des tables des methodes");

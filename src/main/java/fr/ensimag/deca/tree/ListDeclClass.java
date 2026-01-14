@@ -78,7 +78,7 @@ public class ListDeclClass extends TreeList<AbstractDeclClass> {
         Label equalsLabel = new Label("code.Object.equals");
         compiler.addInstruction(new LOAD(new LabelOperand(equalsLabel), R0));
         compiler.addInstruction(new STORE(R0, new RegisterOffset( 2, Register.GB)));
-        compiler.createSymbol("Object");
+        compiler.getPileGestion().incrementGb(2);
         for (AbstractDeclClass Class : getList()){
             Class.codeGenDeclClassVTable(compiler);
         }
