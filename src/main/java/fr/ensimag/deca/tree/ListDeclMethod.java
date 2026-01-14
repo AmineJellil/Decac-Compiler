@@ -16,7 +16,11 @@ public class ListDeclMethod extends TreeList<AbstractDeclMethod> {
 
     @Override
     public void decompile(IndentPrintStream s) {
-        throw new UnsupportedOperationException("Not yet implemented");
+        //throw new UnsupportedOperationException("Not yet implemented");
+        for (AbstractDeclMethod m : getList()) {
+            m.decompile(s);
+            s.println();
+        }
     }
 
     /**
@@ -25,14 +29,19 @@ public class ListDeclMethod extends TreeList<AbstractDeclMethod> {
      * 2
      *
      * @param compiler contains the "env_types" attribute
-     * @param localEnv
-     * attribute in precondition, its "current" dictionary corresponds to the
      * @param currentClass corresponds to "class" attribute (null in the main
      * bloc).
      */
-    void verifyListDeclMethod(DecacCompiler compiler, EnvironmentExp localEnv,
-            ClassDefinition currentClass) throws ContextualError {
-         throw new UnsupportedOperationException("not yet implemented");
+    void verifyListDeclMethod(DecacCompiler compiler, ClassDefinition currentClass) throws ContextualError {
+        //throw new UnsupportedOperationException("not yet implemented");
+        for (AbstractDeclMethod m : getList()) {
+            m.verifyDeclMethod(compiler, currentClass);
+        }
+
+    }
+
+    void verifyListDeclMethodBody(DecacCompiler compiler, ClassDefinition currentClass) throws ContextualError {
+        throw new UnsupportedOperationException("not yet implemented");
 
     }
 

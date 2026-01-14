@@ -13,7 +13,7 @@ import java.io.PrintStream;
  * @author gl55
  * @date 13/01/2026
  */
-public class DeclParam extends AbstractDeclField {
+public class DeclParam extends AbstractDeclParam {
 
     final private AbstractIdentifier type;
     final private AbstractIdentifier varName;

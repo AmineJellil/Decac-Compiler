@@ -4,9 +4,14 @@ import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
+import fr.ensimag.deca.context.EnvironmentType;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import org.apache.commons.lang.Validate;
-
+import fr.ensimag.deca.context.Type;
+import fr.ensimag.deca.context.Signature;
+import fr.ensimag.deca.tools.SymbolTable.Symbol;
+import fr.ensimag.deca.context.ExpDefinition;
+import fr.ensimag.deca.context.MethodDefinition;
 import java.io.PrintStream;
 
 /**
@@ -16,47 +21,104 @@ import java.io.PrintStream;
 public class DeclMethod extends AbstractDeclMethod {
 
     final private AbstractIdentifier type;
-    final private AbstractIdentifier varName;
-    final private AbstractInitialization initialization;
-    final private Visibility visibility;
+    final private AbstractIdentifier methodName;
+    final private ListDeclParam params;
+    final private AbstractMethodBody body;
 
-    public DeclMethod(AbstractIdentifier type, AbstractIdentifier varName, AbstractInitialization initialization, Visibility visibility) {
+    public DeclMethod(AbstractIdentifier type, AbstractIdentifier methodName,ListDeclParam params, AbstractMethodBody body) {
         Validate.notNull(type);
-        Validate.notNull(varName);
-        Validate.notNull(initialization);
-        Validate.notNull(visibility);
+        Validate.notNull(methodName);
+        Validate.notNull(params);
+        Validate.notNull(body);
         this.type = type;
-        this.varName = varName;
-        this.initialization = initialization;
-        this.visibility = visibility;
+        this.methodName = methodName;
+        this.params = params;
+        this.body = body;
     }
 
     @Override
-    protected void verifyDeclMethod(DecacCompiler compiler,
-            EnvironmentExp localEnv, ClassDefinition currentClass)
+    protected void verifyDeclMethod(DecacCompiler compiler,ClassDefinition currentClass)
             throws ContextualError {
-         throw new UnsupportedOperationException("not yet implemented");
+        //throw new UnsupportedOperationException("not yet implemented");
+        Type returnType = this.type.verifyType(compiler);
+        Signature signature = this.params.verifyListDeclParam(compiler);
+        EnvironmentExp members = currentClass.getMembers();
+        EnvironmentExp superMembers = currentClass.getSuperClass().getMembers();
+        Symbol name = methodName.getName();
+        int methodIndex;
+        ExpDefinition superDef = superMembers.get(name);
+
+        if (superDef != null) {
+            if (superDef.isField()) {
+                throw new ContextualError("L'identificateur " + name + " est deja utilise pour un attribut dans la super classe",
+                        methodName.getLocation());
+            }
+            
+            MethodDefinition superMethodDef = (MethodDefinition) superDef;
+
+            if (!signature.equals(superMethodDef.getSignature())) {
+                throw new ContextualError("La signature de la methode " + name + " ne correspond pas a celle de la super classe",
+                        methodName.getLocation());
+            }
+
+            if (!compiler.environmentType.assign_compatible(superMethodDef.getType(), returnType)) {
+                throw new ContextualError("Le type de retour de la methode " + name + " n'est pas compatible avec celui de la super classe",
+                        methodName.getLocation());
+            }
+
+            methodIndex = superMethodDef.getIndex();
+            
+        } else {
+            methodIndex = currentClass.getNumberOfMethods();
+            currentClass.incNumberOfMethods();
+        }
+
+        MethodDefinition methodDef = new MethodDefinition(returnType, methodName.getLocation(), signature, methodIndex);
+
+        try {
+            members.declare(name, methodDef);
+        } catch (EnvironmentExp.DoubleDefException e) {
+            throw new ContextualError("La methode " + name + " est deja definie dans cette classe",
+                    methodName.getLocation());
+        }
+
+        methodName.setDefinition(methodDef);
+        methodName.setType(returnType);
+    }
+
+    @Override
+    protected void verifyDeclMethodBody(DecacCompiler compiler, ClassDefinition currentClass) throws ContextualError {
+        throw new UnsupportedOperationException("not yet implemented");
     }
 
     @Override
     public void decompile(IndentPrintStream s) {
-        throw new UnsupportedOperationException("not yet implemented");
+        //throw new UnsupportedOperationException("not yet implemented");
+        type.decompile(s);
+        s.print(" ");
+        methodName.decompile(s);
+        s.print("(");
+        params.decompile(s);
+        s.print(") ");
+        body.decompile(s);
     }
 
     @Override
     protected void iterChildren(TreeFunction f) {
-        throw new UnsupportedOperationException("not yet implemented");
-//        type.iter(f);
-//        varName.iter(f);
-//        initialization.iter(f);
+        //throw new UnsupportedOperationException("not yet implemented");
+        type.iter(f);
+        methodName.iter(f);
+        params.iter(f);
+        body.iter(f);
     }
 
     @Override
     protected void prettyPrintChildren(PrintStream s, String prefix) {
-        throw new UnsupportedOperationException("not yet implemented");
-//        type.prettyPrint(s, prefix, false);
-//        varName.prettyPrint(s, prefix, false);
-//        initialization.prettyPrint(s, prefix, true);
+        //throw new UnsupportedOperationException("not yet implemented");
+        type.prettyPrint(s, prefix, false);
+        methodName.prettyPrint(s, prefix, false);
+        params.prettyPrint(s, prefix, false);
+        body.prettyPrint(s, prefix, true);
     }
 
     @Override

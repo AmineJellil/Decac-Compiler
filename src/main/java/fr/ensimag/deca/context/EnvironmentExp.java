@@ -82,4 +82,7 @@ public class EnvironmentExp {
         env.put(name,def);
     }
 
+    public void setParent(EnvironmentExp parentEnvironment) {
+        this.parentEnvironment = parentEnvironment;
+    }
 }

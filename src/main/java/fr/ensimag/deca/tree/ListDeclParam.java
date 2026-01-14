@@ -5,6 +5,7 @@ import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.tools.IndentPrintStream;
+import fr.ensimag.deca.context.Signature;
 
 /**
  * List of class method parameters declarations.
@@ -30,8 +31,7 @@ public class ListDeclParam extends TreeList<AbstractDeclParam> {
      * @param currentClass corresponds to "class" attribute (null in the main
      * bloc).
      */
-    void verifyListDeclParam(DecacCompiler compiler, EnvironmentExp localEnv,
-            ClassDefinition currentClass) throws ContextualError {
+    Signature verifyListDeclParam(DecacCompiler compiler) throws ContextualError {
          throw new UnsupportedOperationException("not yet implemented");
 
     }

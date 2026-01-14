@@ -47,6 +47,61 @@ public class EnvironmentType {
         return envTypes.get(s);
     }
 
+    public void declare(Symbol name, TypeDefinition def) throws EnvironmentExp.DoubleDefException {
+        if (envTypes.containsKey(name)) {
+            throw new EnvironmentExp.DoubleDefException();
+        }
+        envTypes.put(name, def);
+    }
+
+    public boolean assign_compatible(Type t1, Type t2) {
+        if (t1.sameType(t2)) {
+            return true;
+        }
+
+        if (t1.isFloat() && t2.isInt()) {
+            return true;
+        }
+
+        if (!t1.isClass()) {
+            return false;
+        }
+        
+        if (t2.isNull()) {
+            return true;
+        }
+
+        if (t2.isClass()) {
+            return subtype((ClassType) t2, (ClassType) t1);
+        }
+
+        return false;
+    }
+
+    public boolean subtype(ClassType t1, ClassType t2) {
+        if (t1.sameType(t2)) {
+            return true;
+        }
+
+        ClassDefinition currentDef = t1.getDefinition();
+        
+        while (currentDef != null && currentDef.getSuperClass() != null) {
+            Type parentType = currentDef.getSuperClass().getType();
+            
+            if (parentType.sameType(t2)) {
+                return true;
+            }
+            
+            if (parentType.isClass()) {
+                currentDef = ((ClassType) parentType).getDefinition();
+            } else {
+                break;
+            }
+        }
+        
+        return false;
+    }
+
     public final VoidType    VOID;
     public final IntType     INT;
     public final FloatType   FLOAT;
