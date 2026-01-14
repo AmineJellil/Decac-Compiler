@@ -102,6 +102,34 @@ public class EnvironmentType {
         return false;
     }
 
+    public boolean cast_compatible(Type sourceType, Type targetType) {
+        if (sourceType.isVoid() || targetType.isVoid()) {
+            return false;
+        }
+        if (sourceType.sameType(targetType)) {
+            return true;
+        }
+        if ((sourceType.isInt() && targetType.isFloat()) || 
+            (sourceType.isFloat() && targetType.isInt())) {
+            return true;
+        }
+        if (sourceType.isClass() && targetType.isClass()) {
+            if (subtype( (ClassType) sourceType, (ClassType) targetType)) {
+                return true;
+            }
+            if (subtype((ClassType) targetType, (ClassType) sourceType)) {
+                return true;
+            }
+            return false;
+        }
+
+        if (sourceType.isNull() && targetType.isClass()) {
+            return true;
+        }
+
+        return false;
+    }
+
     public final VoidType    VOID;
     public final IntType     INT;
     public final FloatType   FLOAT;
