@@ -69,7 +69,7 @@ public class Program extends AbstractProgram {
         main.codeGenMain(compiler);
         compiler.addInstruction(new HALT());
         compiler.addComment("Code des classes");
-        classes.codeGenListDeclClassBody(compiler);
+        classes.codeGenListDeclClass(compiler);
 
         int d1 = compiler.getPileGestion().getMax() + d2;
 

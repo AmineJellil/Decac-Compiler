@@ -1,11 +1,17 @@
 package fr.ensimag.deca.tree;
+import org.apache.log4j.Logger;
+
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.tools.IndentPrintStream;
-import fr.ensimag.ima.pseudocode.*;
+import fr.ensimag.ima.pseudocode.GPRegister;
+import fr.ensimag.ima.pseudocode.Label;
+import fr.ensimag.ima.pseudocode.LabelOperand;
+import fr.ensimag.ima.pseudocode.NullOperand;
+import fr.ensimag.ima.pseudocode.Register;
+import fr.ensimag.ima.pseudocode.RegisterOffset;
 import fr.ensimag.ima.pseudocode.instructions.LOAD;
 import fr.ensimag.ima.pseudocode.instructions.STORE;
-import org.apache.log4j.Logger;
 /**
  *
  * @author gl55
@@ -74,13 +80,13 @@ public class ListDeclClass extends TreeList<AbstractDeclClass> {
         compiler.addInstruction(new STORE(R0, new RegisterOffset( 2, Register.GB)));
         compiler.createSymbol("Object");
         for (AbstractDeclClass Class : getList()){
-            Class.codeGenDeclClassTable(compiler);
+            Class.codeGenDeclClassVTable(compiler);
         }
     }
 
-    public void codeGenListDeclClassBody(DecacCompiler compiler) {
+    public void codeGenListDeclClass(DecacCompiler compiler) {
         for (AbstractDeclClass Class : getList()){
-            Class.codeGenDeclClassBody(compiler);
+            Class.codeGenDeclClass(compiler);
         }
     }
 }

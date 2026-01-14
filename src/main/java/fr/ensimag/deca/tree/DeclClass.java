@@ -1,16 +1,17 @@
 package fr.ensimag.deca.tree;
+import java.io.PrintStream;
+
 import org.apache.commons.lang.Validate;
-import fr.ensimag.deca.context.ClassType;
-import fr.ensimag.deca.context.ClassDefinition;
-import fr.ensimag.deca.context.TypeDefinition;
-import fr.ensimag.deca.context.EnvironmentType;
-import fr.ensimag.deca.context.EnvironmentExp;
+
 import fr.ensimag.deca.DecacCompiler;
+import fr.ensimag.deca.context.ClassDefinition;
+import fr.ensimag.deca.context.ClassType;
 import fr.ensimag.deca.context.ContextualError;
+import fr.ensimag.deca.context.EnvironmentExp;
+import fr.ensimag.deca.context.TypeDefinition;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import fr.ensimag.deca.tools.SymbolTable;
 import fr.ensimag.ima.pseudocode.Label;
-import java.io.PrintStream;
 
 /**
  * Declaration of a class (<code>class name extends parentClass {members}<code>).
@@ -141,5 +142,10 @@ public class DeclClass extends AbstractDeclClass {
         compiler.addLabel(initClass);
         this.declFields.codeGenListDeclField(compiler);
         this.declMethods.codeGenListDeclMethod(compiler);
+    }
+
+    @Override
+    protected void codeGenDeclClassVTable(DecacCompiler compiler) {
+        
     }
 }
