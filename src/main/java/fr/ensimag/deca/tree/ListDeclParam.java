@@ -47,6 +47,14 @@ public class ListDeclParam extends TreeList<AbstractDeclParam> {
 
     }
 
+    void verifyListDeclParamBody(DecacCompiler compiler,EnvironmentExp localEnv) throws ContextualError {
+        //throw new UnsupportedOperationException("not yet implemented");
+        for (AbstractDeclParam p : getList()) {
+            p.verifyDeclParamBody(compiler, localEnv);
+        }
+
+    }
+
     void codeGenListDeclParam(DecacCompiler compiler) {
          throw new UnsupportedOperationException("not yet implemented");
     }

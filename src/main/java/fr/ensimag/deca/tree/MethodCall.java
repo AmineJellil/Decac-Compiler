@@ -8,7 +8,12 @@ import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.instructions.LOAD;
-
+import org.apache.commons.lang.Validate;
+import fr.ensimag.deca.context.ClassType;
+import fr.ensimag.deca.context.ExpDefinition;
+import fr.ensimag.deca.context.MethodDefinition;
+import fr.ensimag.deca.context.Signature;
+import java.util.Iterator;
 import java.io.PrintStream;
 
 /**
@@ -18,41 +23,88 @@ import java.io.PrintStream;
  * @date 13/01/2026
  */
 public class MethodCall extends AbstractExpr {
-    public int getValue() {
-        return value;
-    }
+    private AbstractExpr instance;
+    private AbstractIdentifier methodName;
+    private ListExpr arguments;
 
-    private int value;
-
-    public MethodCall(int value) {
-        this.value = value;
+    public MethodCall(AbstractExpr instance, AbstractIdentifier methodName, ListExpr arguments) {
+        Validate.notNull(instance);
+        Validate.notNull(methodName);
+        Validate.notNull(arguments);
+        this.instance = instance;
+        this.methodName = methodName;
+        this.arguments = arguments;
     }
 
     @Override
     public Type verifyExpr(DecacCompiler compiler, EnvironmentExp localEnv,
             ClassDefinition currentClass) throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+        //throw new UnsupportedOperationException("not yet implemented");
+        Type instanceType = instance.verifyExpr(compiler, localEnv, currentClass);
+
+        if (!instanceType.isClass()) {
+            throw new ContextualError("L'appel de methode doit se faire sur un objet (type classe)",
+                    instance.getLocation());
+        }
+
+        ClassDefinition classDef = ((ClassType) instanceType).getDefinition();
+        ExpDefinition def = classDef.getMembers().get(methodName.getName());
+        if (def == null) {
+            throw new ContextualError("La methode " + methodName.getName() + " n'est pas definie dans la classe " + instanceType.getName(),
+                    methodName.getLocation());
+        }
+        if (!def.isMethod()) {
+            throw new ContextualError("L'identificateur " + methodName.getName() + " n'est pas une methode",
+                    methodName.getLocation());
+        }
+        MethodDefinition methodDef = (MethodDefinition) def;
+        Signature signature = methodDef.getSignature();
+        if (arguments.size() != signature.size()) {
+            throw new ContextualError("Nombre d'arguments incorrect pour la methode " + methodName.getName() 
+                    + ". Attendu: " + signature.size() + ", Recu: " + arguments.size(),
+                    methodName.getLocation());
+        }
+
+        for (int i = 0; i < arguments.size(); i++) {
+            Type expectedType = signature.paramNumber(i);
+            AbstractExpr currentArg = arguments.getList().get(i);
+
+            AbstractExpr validatedArg = currentArg.verifyRValue(compiler, localEnv, currentClass, expectedType);
+
+            if (validatedArg != currentArg) {
+                arguments.set(i, validatedArg);
+            }
+        }
+        methodName.setDefinition(methodDef);
+        Type resType = methodDef.getType();
+        this.setType(resType);
+        
+        return resType;
     }
 
-
-    @Override
-    String prettyPrintNode() {
-        return "Int (" + getValue() + ")";
-    }
 
     @Override
     public void decompile(IndentPrintStream s) {
-        s.print(Integer.toString(value));
+        instance.decompile(s);
+        s.print(".");
+        methodName.decompile(s);
+        s.print("(");
+        arguments.decompile(s);
+        s.print(")");
     }
 
     @Override
     protected void iterChildren(TreeFunction f) {
-        // leaf node => nothing to do
+        instance.iter(f);
+        methodName.iter(f);
+        arguments.iter(f);
     }
 
     @Override
     protected void prettyPrintChildren(PrintStream s, String prefix) {
-        // leaf node => nothing to do
+        instance.prettyPrint(s, prefix, false);
+        methodName.prettyPrint(s, prefix, false);
+        arguments.prettyPrint(s, prefix, true);
     }
 
     

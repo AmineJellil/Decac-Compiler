@@ -41,7 +41,10 @@ public class ListDeclField extends TreeList<AbstractDeclField> {
     }
 
     void verifyListDeclFieldBody(DecacCompiler compiler, ClassDefinition currentClass) throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+        //throw new UnsupportedOperationException("not yet implemented");
+        for (AbstractDeclField f : getList()) {
+            f.verifyDeclFieldBody(compiler, currentClass);
+        }
 
     }
 

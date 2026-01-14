@@ -7,6 +7,7 @@ import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import org.apache.commons.lang.Validate;
 import fr.ensimag.deca.context.Type;
+import fr.ensimag.deca.context.ParamDefinition;
 
 import java.io.PrintStream;
 
@@ -24,6 +25,22 @@ public class DeclParam extends AbstractDeclParam {
         Validate.notNull(pName);
         this.type = type;
         this.pName = pName;
+    }
+
+    @Override
+    protected void verifyDeclParamBody(DecacCompiler compiler,EnvironmentExp localEnv)
+            throws ContextualError {
+        //throw new UnsupportedOperationException("not yet implemented");
+        Type t = this.type.getType();
+        ParamDefinition paramDef = new ParamDefinition(t, this.getLocation());
+        try {
+            localEnv.declare(pName.getName(), paramDef);
+        } catch (EnvironmentExp.DoubleDefException e) {
+            throw new ContextualError("Le parametre " + pName.getName() + " est deja defini",
+                    this.getLocation());
+        }
+        pName.setDefinition(paramDef);
+        pName.setType(t);
     }
 
     @Override

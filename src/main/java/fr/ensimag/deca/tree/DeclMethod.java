@@ -88,7 +88,12 @@ public class DeclMethod extends AbstractDeclMethod {
 
     @Override
     protected void verifyDeclMethodBody(DecacCompiler compiler, ClassDefinition currentClass) throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+        //throw new UnsupportedOperationException("not yet implemented");
+        Type returnType = this.type.getType();
+        EnvironmentExp methodEnv = new EnvironmentExp(currentClass.getMembers());
+        params.verifyListDeclParamBody(compiler, methodEnv);
+        body.verifyBody(compiler, methodEnv, currentClass, returnType);
+
     }
 
     @Override

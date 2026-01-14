@@ -83,7 +83,9 @@ public class DeclField extends AbstractDeclField {
 
     @Override
     protected void verifyDeclFieldBody(DecacCompiler compiler, ClassDefinition currentClass) throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+        //throw new UnsupportedOperationException("not yet implemented");
+        Type fieldType = type.getType();
+        initialization.verifyInitialization(compiler, fieldType, currentClass.getMembers(), currentClass);
     }
 
     @Override

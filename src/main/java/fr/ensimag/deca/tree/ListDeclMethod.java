@@ -41,7 +41,10 @@ public class ListDeclMethod extends TreeList<AbstractDeclMethod> {
     }
 
     void verifyListDeclMethodBody(DecacCompiler compiler, ClassDefinition currentClass) throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+        //throw new UnsupportedOperationException("not yet implemented");
+        for (AbstractDeclMethod m : getList()) {
+            m.verifyDeclMethodBody(compiler, currentClass);
+        }
 
     }
 

@@ -29,26 +29,34 @@ public class New extends AbstractExpr {
     @Override
     public Type verifyExpr(DecacCompiler compiler, EnvironmentExp localEnv,
             ClassDefinition currentClass) throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+        //throw new UnsupportedOperationException("not yet implemented");
+        Type t = this.Class.verifyType(compiler);
+        if (!t.isClass()) {
+            throw new ContextualError("L'operateur 'new' ne peut etre utilise qu'avec une classe. Type trouve: " + t.getName(),
+                    Class.getLocation());
+        }
+        this.setType(t);
+        return t;
     }
 
-
-    private Definition definition;
 
 
     @Override
     protected void iterChildren(TreeFunction f) {
-        // leaf node => nothing to do
+        Class.iter(f);
     }
 
     @Override
     protected void prettyPrintChildren(PrintStream s, String prefix) {
-        // leaf node => nothing to do
+        Class.prettyPrint(s, prefix, true);
     }
 
     @Override
     public void decompile(IndentPrintStream s) {
-        throw new UnsupportedOperationException("not yet implemented");
+        //throw new UnsupportedOperationException("not yet implemented");
+        s.print("new ");
+        Class.decompile(s);
+        s.print("()");
     }
 
     @Override
