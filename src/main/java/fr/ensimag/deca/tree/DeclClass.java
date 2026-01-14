@@ -10,62 +10,43 @@ import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import fr.ensimag.deca.tools.SymbolTable;
 import fr.ensimag.ima.pseudocode.Label;
-import org.apache.commons.lang.Validate;
-
 import java.io.PrintStream;
 
 /**
- * Declaration of a class (<code>class name extends superClass {members}<code>).
+ * Declaration of a class (<code>class name extends parentClass {members}<code>).
  * 
  * @author gl55
  * @date 01/01/2026
  */
 public class DeclClass extends AbstractDeclClass {
     final private AbstractIdentifier className;
-    final private AbstractIdentifier superClass;
-    final private ListDeclField fields;
-    final private ListDeclMethod methods;
-
-    public DeclClass(AbstractIdentifier className, AbstractIdentifier superClass, ListDeclField fields, ListDeclMethod methods) {
-        Validate.notNull(className);
-        Validate.notNull(superClass);
-        Validate.notNull(fields);
-        Validate.notNull(methods);
-        this.className = className;
-        this.superClass = superClass;
-        this.fields = fields;
-        this.methods = methods;
-    }
-
-    final private AbstractIdentifier currentClass;
     final private AbstractIdentifier parentClass;
     final private ListDeclField declFields;
     final private ListDeclMethod declMethods;
 
-    public DeclClass(AbstractIdentifier currentClass, AbstractIdentifier parentClass, ListDeclField declFields,  ListDeclMethod declMethods
-    ) {
-        Validate.notNull(currentClass);
-        // parentClass peut etre null, si null alors classe mere c'est Object
+    public DeclClass(AbstractIdentifier className, AbstractIdentifier parentClass, ListDeclField declFields, ListDeclMethod declMethods) {
+        Validate.notNull(className);
+        Validate.notNull(parentClass);
         Validate.notNull(declFields);
         Validate.notNull(declMethods);
-        this.currentClass = currentClass;
+        this.className = className;
         this.parentClass = parentClass;
         this.declFields = declFields;
         this.declMethods = declMethods;
     }
-
+    
     @Override
     public void decompile(IndentPrintStream s) {
         //s.print("class { ... A FAIRE ... }");
         s.print("class ");
         className.decompile(s);
         s.print(" extends ");
-        superClass.decompile(s);
+        parentClass.decompile(s);
         s.print(" {");
         s.println();
         s.indent();
-        fields.decompile(s);
-        methods.decompile(s);
+        declFields.decompile(s);
+        declMethods.decompile(s);
         s.unindent();
         s.print("}");
     }
@@ -73,23 +54,23 @@ public class DeclClass extends AbstractDeclClass {
     @Override
     protected void verifyClass(DecacCompiler compiler) throws ContextualError {
         //throw new UnsupportedOperationException("not yet implemented");
-        TypeDefinition superDef = compiler.environmentType.defOfType(superClass.getName());
+        TypeDefinition superDef = compiler.environmentType.defOfType(parentClass.getName());
 
         if (superDef == null) {
-            throw new ContextualError("Erreur contextuele : La super classe " + superClass.getName() + " n'existe pas.", superClass.getLocation());
+            throw new ContextualError("Erreur contextuele : La super classe " + parentClass.getName() + " n'existe pas.", parentClass.getLocation());
         }
 
         if (!superDef.isClass()) {
-            throw new ContextualError("Erreur contextuele : La super classe " + superClass.getName() + " n'est pas une classe.",
-                    superClass.getLocation());
+            throw new ContextualError("Erreur contextuele : La super classe " + parentClass.getName() + " n'est pas une classe.",
+                    parentClass.getLocation());
         }
 
-        ClassDefinition superClassDef = (ClassDefinition) superDef;
-        superClass.setDefinition(superClassDef);
+        ClassDefinition parentClassDef = (ClassDefinition) superDef;
+        parentClass.setDefinition(parentClassDef);
 
-        ClassType n_Type = new ClassType(className.getName(), this.getLocation(), superClassDef);
+        ClassType n_Type = new ClassType(className.getName(), this.getLocation(), parentClassDef);
 
-        ClassDefinition n_Def = new ClassDefinition(n_Type, this.getLocation(), superClassDef);
+        ClassDefinition n_Def = new ClassDefinition(n_Type, this.getLocation(), parentClassDef);
 
         try {
             compiler.environmentType.declare(className.getName(), n_Def);
@@ -108,14 +89,14 @@ public class DeclClass extends AbstractDeclClass {
             throws ContextualError {
         //throw new UnsupportedOperationException("not yet implemented");
         ClassDefinition classDef = this.className.getClassDefinition();
-        ClassDefinition superclassDef = this.superClass.getClassDefinition();
+        ClassDefinition superclassDef = this.parentClass.getClassDefinition();
 
         classDef.getMembers().setParent(superclassDef.getMembers());
         classDef.setNumberOfFields(superclassDef.getNumberOfFields());
         classDef.setNumberOfMethods(superclassDef.getNumberOfMethods());
 
-        this.fields.verifyListDeclField(compiler, classDef);
-        this.methods.verifyListDeclMethod(compiler, classDef);
+        this.declFields.verifyListDeclField(compiler, classDef);
+        this.declMethods.verifyListDeclMethod(compiler, classDef);
     }
     
     @Override
@@ -123,8 +104,8 @@ public class DeclClass extends AbstractDeclClass {
         //throw new UnsupportedOperationException("not yet implemented");
 
         ClassDefinition classDef = this.className.getClassDefinition();
-        this.fields.verifyListDeclFieldBody(compiler, classDef);
-        this.methods.verifyListDeclMethodBody(compiler, classDef);
+        this.declFields.verifyListDeclFieldBody(compiler, classDef);
+        this.declMethods.verifyListDeclMethodBody(compiler, classDef);
     }
 
 
@@ -132,24 +113,24 @@ public class DeclClass extends AbstractDeclClass {
     protected void prettyPrintChildren(PrintStream s, String prefix) {
         //throw new UnsupportedOperationException("Not yet supported");
         className.prettyPrint(s, prefix, false);
-        superClass.prettyPrint(s, prefix, false);
-        fields.prettyPrint(s, prefix, false);
-        methods.prettyPrint(s, prefix, true);
+        parentClass.prettyPrint(s, prefix, false);
+        declFields.prettyPrint(s, prefix, false);
+        declMethods.prettyPrint(s, prefix, true);
     }
 
     @Override
     protected void iterChildren(TreeFunction f) {
         //throw new UnsupportedOperationException("Not yet supported");
         className.iter(f);
-        superClass.iter(f);
-        fields.iter(f);
-        methods.iter(f);
+        parentClass.iter(f);
+        declFields.iter(f);
+        declMethods.iter(f);
     }
 
     @Override
     protected void codeGenDeclClass(DecacCompiler compiler) {
         // throw new UnsupportedOperationException("Not yet supported");
-        SymbolTable.Symbol className = this.currentClass.getName();
+        SymbolTable.Symbol className = this.className.getName();
         int classNameLength = className.toString().length();
         compiler.addComment("--------------------------------------------------");
         int centerClassName = (50-classNameLength-7)/2;
