@@ -1,13 +1,21 @@
 package fr.ensimag.deca.tree;
 
+import java.io.PrintStream;
+
+import org.apache.commons.lang.Validate;
+import org.apache.log4j.Logger;
+
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.tools.IndentPrintStream;
-import fr.ensimag.ima.pseudocode.instructions.*;
 import fr.ensimag.ima.pseudocode.Label;
-import java.io.PrintStream;
-import org.apache.commons.lang.Validate;
-import org.apache.log4j.Logger;
+import fr.ensimag.ima.pseudocode.instructions.ADDSP;
+import fr.ensimag.ima.pseudocode.instructions.BOV;
+import fr.ensimag.ima.pseudocode.instructions.ERROR;
+import fr.ensimag.ima.pseudocode.instructions.HALT;
+import fr.ensimag.ima.pseudocode.instructions.TSTO;
+import fr.ensimag.ima.pseudocode.instructions.WNL;
+import fr.ensimag.ima.pseudocode.instructions.WSTR;
 
 /**
  * Deca complete program (class definition plus main block)
@@ -56,10 +64,13 @@ public class Program extends AbstractProgram {
         d2 += classes.getSize() + 2; // 2 pour classe Object
 
         compiler.addComment("Construction des tables des methodes");
-        classes.codeGenVTable(compiler);
+        //classes.codeGenVTable(compiler);
+        classes.codeGenListDeclClassTable(compiler);
         compiler.addComment("Code du programme principal");
         main.codeGenMain(compiler);
         compiler.addInstruction(new HALT());
+        compiler.addComment("Code des classes");
+        classes.codeGenListDeclClassBody(compiler);
 
         int d1 = compiler.getPileGestion().getMax() + d2;
 
@@ -100,6 +111,13 @@ public class Program extends AbstractProgram {
         compiler.addInstruction(new WSTR("Erreur : lecture (valeur entrée pas dans le type attendu)"));
         compiler.addInstruction(new WNL());
         compiler.addInstruction(new ERROR());
+
+        Label deref_null = new Label("deref_null");
+        compiler.addLabel(deref_null);
+        compiler.addInstruction(new WSTR("Erreur : dereferecement de null"));
+        compiler.addInstruction(new WNL());
+        compiler.addInstruction(new ERROR());
+
     }
 
 
