@@ -62,7 +62,7 @@ public class Cast extends AbstractExpr {
     }
 
     @Override
-    protected void codeGenInst(DecacCompiler compiler) {
+    public void codeGenExpr(DecacCompiler compiler, GPRegister reg) {
         throw new UnsupportedOperationException("not yet implemented");
     }
 }
