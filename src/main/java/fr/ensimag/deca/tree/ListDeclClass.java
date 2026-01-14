@@ -2,6 +2,9 @@ package fr.ensimag.deca.tree;
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.tools.IndentPrintStream;
+import fr.ensimag.ima.pseudocode.*;
+import fr.ensimag.ima.pseudocode.instructions.LOAD;
+import fr.ensimag.ima.pseudocode.instructions.STORE;
 import org.apache.log4j.Logger;
 /**
  *
@@ -38,6 +41,24 @@ public class ListDeclClass extends TreeList<AbstractDeclClass> {
      */
     public void verifyListClassBody(DecacCompiler compiler) throws ContextualError {
         throw new UnsupportedOperationException("not yet implemented");
+    }
+
+    public int getSize() {
+        int size = 0;
+        for (AbstractDeclClass dc: this.getList()) {
+            size += 1;
+        }
+        return size;
+    }
+
+    public void codeGenVTable(DecacCompiler compiler) {
+        compiler.addComment("Construction de la table des methodes de Object");
+        GPRegister R0 = Register.getR(0);
+        compiler.addInstruction(new LOAD(new NullOperand(), R0));
+        compiler.addInstruction(new STORE(R0, new RegisterOffset(1, Register.GB)));
+        Label equalsLabel = new Label("code.Object.equals");
+        compiler.addInstruction(new LOAD(new LabelOperand(equalsLabel), R0));
+        compiler.addInstruction(new STORE(R0, new RegisterOffset(2, Register.GB)));
     }
 }
 
