@@ -1,16 +1,24 @@
 package fr.ensimag.deca.tree;
+import java.io.PrintStream;
+
 import org.apache.commons.lang.Validate;
-import fr.ensimag.deca.context.ClassType;
-import fr.ensimag.deca.context.ClassDefinition;
-import fr.ensimag.deca.context.TypeDefinition;
-import fr.ensimag.deca.context.EnvironmentType;
-import fr.ensimag.deca.context.EnvironmentExp;
+
 import fr.ensimag.deca.DecacCompiler;
+import fr.ensimag.deca.context.ClassDefinition;
+import fr.ensimag.deca.context.ClassType;
 import fr.ensimag.deca.context.ContextualError;
+import fr.ensimag.deca.context.EnvironmentExp;
+import fr.ensimag.deca.context.TypeDefinition;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import fr.ensimag.deca.tools.SymbolTable;
+import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.Label;
-import java.io.PrintStream;
+import fr.ensimag.ima.pseudocode.LabelOperand;
+import fr.ensimag.ima.pseudocode.NullOperand;
+import fr.ensimag.ima.pseudocode.Register;
+import fr.ensimag.ima.pseudocode.RegisterOffset;
+import fr.ensimag.ima.pseudocode.instructions.LOAD;
+import fr.ensimag.ima.pseudocode.instructions.STORE;
 
 /**
  * Declaration of a class (<code>class name extends parentClass {members}<code>).
@@ -141,5 +149,30 @@ public class DeclClass extends AbstractDeclClass {
         compiler.addLabel(initClass);
         this.declFields.codeGenListDeclField(compiler);
         this.declMethods.codeGenListDeclMethod(compiler);
+    }
+
+    @Override
+    protected void codeGenDeclClassVTable(DecacCompiler compiler) {
+        compiler.addComment("Construction de la table des methodes de" + className);
+        int offset = compiler.getPileGestion().getGb();
+        className.getExpDefinition().setOperand(new RegisterOffset( offset, Register.GB));
+        GPRegister R0 = Register.getR(0);
+        compiler.addInstruction(new LOAD(parentClass.getExpDefinition().getOperand(), R0));
+        compiler.addInstruction(new STORE(R0, new RegisterOffset( offset, Register.GB)));
+        compiler.getPileGestion().incrementGb(1);
+        GPRegister R1 = Register.getR(1);
+        compiler.addInstruction(new LOAD(parentClass.getExpDefinition().getOperand(), R1));
+        int N1 = parentClass.getDefinition().getNumberOfMethods();
+        int N2 = className.getDefinition().getNumberOfMethods();
+        for (int i = 1; i<=N1; i++) {
+            compiler.addInstruction(new LOAD(new RegisterOffset( i, R1), R0));
+            compiler.addInstruction(new STORE(R0, new RegisterOffset( offset + i, Register.GB)));
+            compiler.getPileGestion().incrementGb(1);
+        }
+
+        for (AbstractDeclMethod method : declMethods.getList()) {
+            int index = method.getIndex();
+
+        }
     }
 }

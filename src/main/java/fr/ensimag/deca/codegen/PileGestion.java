@@ -3,6 +3,7 @@ package fr.ensimag.deca.codegen;
 public final class PileGestion{
     private int cur = 0;
     private int max = 0;
+    private int gbOffset = 1;
 
     public void pushpile(){
         cur++;
@@ -23,4 +24,13 @@ public final class PileGestion{
         max =0;
         cur =0;
     }
+
+    public int getGb(){
+        return gbOffset;
+    }
+
+    public void incrementGb(int n){
+        gbOffset += n;
+    }
+
 }

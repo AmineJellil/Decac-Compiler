@@ -1,13 +1,21 @@
 package fr.ensimag.deca.tree;
 
+import java.io.PrintStream;
+
+import org.apache.commons.lang.Validate;
+import org.apache.log4j.Logger;
+
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.tools.IndentPrintStream;
-import fr.ensimag.ima.pseudocode.instructions.*;
 import fr.ensimag.ima.pseudocode.Label;
-import java.io.PrintStream;
-import org.apache.commons.lang.Validate;
-import org.apache.log4j.Logger;
+import fr.ensimag.ima.pseudocode.instructions.ADDSP;
+import fr.ensimag.ima.pseudocode.instructions.BOV;
+import fr.ensimag.ima.pseudocode.instructions.ERROR;
+import fr.ensimag.ima.pseudocode.instructions.HALT;
+import fr.ensimag.ima.pseudocode.instructions.TSTO;
+import fr.ensimag.ima.pseudocode.instructions.WNL;
+import fr.ensimag.ima.pseudocode.instructions.WSTR;
 
 /**
  * Deca complete program (class definition plus main block)
@@ -51,15 +59,17 @@ public class Program extends AbstractProgram {
     public void codeGenProgram(DecacCompiler compiler) {
         // A FAIRE: compléter ce squelette très rudimentaire de code
         //AJoute debut de prpgram principal TSTO #d1 ; taille maximale de la pile BOV pile_pleine ADDSP #d2 ; variables globales
-        int d2 = main.getNbVariables();
+        compiler.getPileGestion().incrementGb(main.getNbVariables());
         // en plus des variables globales ajout des classes
-        d2 += classes.getSize() + 2; // 2 pour classe Object
-
+        
         compiler.addComment("Construction des tables des methodes");
         classes.codeGenVTable(compiler);
+        int d2 = compiler.getPileGestion().getGb() - 1;
         compiler.addComment("Code du programme principal");
         main.codeGenMain(compiler);
         compiler.addInstruction(new HALT());
+        compiler.addComment("Code des classes");
+        classes.codeGenListDeclClass(compiler);
 
         int d1 = compiler.getPileGestion().getMax() + d2;
 
@@ -100,6 +110,13 @@ public class Program extends AbstractProgram {
         compiler.addInstruction(new WSTR("Erreur : lecture (valeur entrée pas dans le type attendu)"));
         compiler.addInstruction(new WNL());
         compiler.addInstruction(new ERROR());
+
+        Label deref_null = new Label("deref_null");
+        compiler.addLabel(deref_null);
+        compiler.addInstruction(new WSTR("Erreur : dereferencement de null"));
+        compiler.addInstruction(new WNL());
+        compiler.addInstruction(new ERROR());
+
     }
 
 
