@@ -6,6 +6,8 @@ import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import fr.ensimag.deca.context.Signature;
+import java.util.Iterator;
+import fr.ensimag.deca.context.Type;
 
 /**
  * List of class method parameters declarations.
@@ -17,7 +19,14 @@ public class ListDeclParam extends TreeList<AbstractDeclParam> {
 
     @Override
     public void decompile(IndentPrintStream s) {
-        throw new UnsupportedOperationException("Not yet implemented");
+        //throw new UnsupportedOperationException("Not yet implemented");
+        Iterator<AbstractDeclParam> it = this.iterator();
+        while (it.hasNext()) {
+            it.next().decompile(s);
+            if (it.hasNext()) {
+                s.print(", ");
+            }
+        }
     }
 
     /**
@@ -26,13 +35,15 @@ public class ListDeclParam extends TreeList<AbstractDeclParam> {
      * 2
      *
      * @param compiler contains the "env_types" attribute
-     * @param localEnv
-     * attribute in precondition, its "current" dictionary corresponds to the
-     * @param currentClass corresponds to "class" attribute (null in the main
-     * bloc).
      */
     Signature verifyListDeclParam(DecacCompiler compiler) throws ContextualError {
-         throw new UnsupportedOperationException("not yet implemented");
+        //throw new UnsupportedOperationException("not yet implemented");
+        Signature sig = new Signature();
+        for (AbstractDeclParam p : getList()){
+            Type paramType = p.verifyDeclParam(compiler);
+            sig.add(paramType);
+        }
+        return sig;
 
     }
 

@@ -6,6 +6,7 @@ import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import org.apache.commons.lang.Validate;
+import fr.ensimag.deca.context.Type;
 
 import java.io.PrintStream;
 
@@ -16,47 +17,50 @@ import java.io.PrintStream;
 public class DeclParam extends AbstractDeclParam {
 
     final private AbstractIdentifier type;
-    final private AbstractIdentifier varName;
-    final private AbstractInitialization initialization;
-    final private Visibility visibility;
+    final private AbstractIdentifier pName;
 
-    public DeclParam(AbstractIdentifier type, AbstractIdentifier varName, AbstractInitialization initialization, Visibility visibility) {
+    public DeclParam(AbstractIdentifier type, AbstractIdentifier pName) {
         Validate.notNull(type);
-        Validate.notNull(varName);
-        Validate.notNull(initialization);
-        Validate.notNull(visibility);
+        Validate.notNull(pName);
         this.type = type;
-        this.varName = varName;
-        this.initialization = initialization;
-        this.visibility = visibility;
+        this.pName = pName;
     }
 
     @Override
-    protected void verifyDeclParam(DecacCompiler compiler,
-            EnvironmentExp localEnv, ClassDefinition currentClass)
+    protected Type verifyDeclParam(DecacCompiler compiler)
             throws ContextualError {
-         throw new UnsupportedOperationException("not yet implemented");
+        //throw new UnsupportedOperationException("not yet implemented");
+        Type t = this.type.verifyType(compiler);
+
+        if (t.isVoid()) {
+            throw new ContextualError("Un parametre ne peut pas etre de type void", this.type.getLocation());
+        }
+
+        this.type.setType(t);
+
+        return t;
     }
 
     @Override
     public void decompile(IndentPrintStream s) {
-        throw new UnsupportedOperationException("not yet implemented");
+        //throw new UnsupportedOperationException("not yet implemented");
+        type.decompile(s);
+        s.print(" ");
+        pName.decompile(s);
     }
 
     @Override
     protected void iterChildren(TreeFunction f) {
-        throw new UnsupportedOperationException("not yet implemented");
-//        type.iter(f);
-//        varName.iter(f);
-//        initialization.iter(f);
+        //throw new UnsupportedOperationException("not yet implemented");
+        type.iter(f);
+        pName.iter(f);
     }
 
     @Override
     protected void prettyPrintChildren(PrintStream s, String prefix) {
-        throw new UnsupportedOperationException("not yet implemented");
-//        type.prettyPrint(s, prefix, false);
-//        varName.prettyPrint(s, prefix, false);
-//        initialization.prettyPrint(s, prefix, true);
+        //throw new UnsupportedOperationException("not yet implemented");
+        type.prettyPrint(s, prefix, false);
+        pName.prettyPrint(s, prefix, true);
     }
 
     @Override
