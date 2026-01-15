@@ -1,19 +1,20 @@
 package fr.ensimag.deca.tree;
 
-import java.io.PrintStream;
-
-import org.apache.commons.lang.Validate;
-
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
+import fr.ensimag.deca.context.EnvironmentType;
+import fr.ensimag.deca.tools.IndentPrintStream;
+import fr.ensimag.deca.tools.SymbolTable;
+import fr.ensimag.ima.pseudocode.Label;
+import org.apache.commons.lang.Validate;
+import fr.ensimag.deca.context.Type;
+import fr.ensimag.deca.context.Signature;
+import fr.ensimag.deca.tools.SymbolTable.Symbol;
 import fr.ensimag.deca.context.ExpDefinition;
 import fr.ensimag.deca.context.MethodDefinition;
-import fr.ensimag.deca.context.Signature;
-import fr.ensimag.deca.context.Type;
-import fr.ensimag.deca.tools.IndentPrintStream;
-import fr.ensimag.deca.tools.SymbolTable.Symbol;
+import java.io.PrintStream;
 
 /**
  * @author gl55
@@ -37,10 +38,9 @@ public class DeclMethod extends AbstractDeclMethod {
         this.body = body;
     }
 
-    public AbstractIdentifier getMethodName(){
-        return methodName;
+    public AbstractIdentifier getName() {
+        return this.methodName;
     }
-
     @Override
     protected void verifyDeclMethod(DecacCompiler compiler,ClassDefinition currentClass)
             throws ContextualError {
@@ -93,7 +93,12 @@ public class DeclMethod extends AbstractDeclMethod {
 
     @Override
     protected void verifyDeclMethodBody(DecacCompiler compiler, ClassDefinition currentClass) throws ContextualError {
-        throw new UnsupportedOperationException("not yet implemented");
+        //throw new UnsupportedOperationException("not yet implemented");
+        Type returnType = this.type.getType();
+        EnvironmentExp methodEnv = new EnvironmentExp(currentClass.getMembers());
+        params.verifyListDeclParamBody(compiler, methodEnv);
+        body.verifyBody(compiler, methodEnv, currentClass, returnType);
+
     }
 
     @Override
@@ -128,6 +133,11 @@ public class DeclMethod extends AbstractDeclMethod {
 
     @Override
     protected void codeGenDeclMethod(DecacCompiler compiler) {
-        throw new UnsupportedOperationException("not yet implemented");
+        // throw new UnsupportedOperationException("not yet implemented");
+        SymbolTable.Symbol methodName = this.methodName.getName();
+        // code.Classe.Method
+        Label methodLabel = this.methodName.getMethodDefinition().getLabel();
+        compiler.addLabel(methodLabel);
+
     }
 }

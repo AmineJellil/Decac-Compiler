@@ -169,9 +169,9 @@ public class DeclClass extends AbstractDeclClass {
 
         for (AbstractDeclMethod method : declMethods.getList()) {
             DeclMethod methode = (DeclMethod) method;
-            int index = methode.getMethodName().getMethodDefinition().getIndex();
+            int index = methode.getName().getMethodDefinition().getIndex();
             String nomClasse = className.getName().getName();
-            String nomMethode = methode.getMethodName().getName().getName();
+            String nomMethode = methode.getName().getName().getName();
             String nomLabel = "code." + nomClasse + "." + nomMethode;
             Label label = new Label(nomLabel);
             compiler.addInstruction(new LOAD(new LabelOperand(label), R0));
