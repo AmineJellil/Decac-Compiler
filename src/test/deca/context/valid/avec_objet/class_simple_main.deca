@@ -1,0 +1,21 @@
+// Description:
+//    un class simple avec main.
+//
+// Resultats:
+//
+// Historique:
+//    cree le 14/01/2026
+
+class A {
+    protected int x;
+    float y;
+
+    void B(int val) {
+        y = val;
+    }
+}
+
+{
+    int y = 5;
+    A x;
+}
