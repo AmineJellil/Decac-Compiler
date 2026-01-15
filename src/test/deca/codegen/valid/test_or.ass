@@ -1,0 +1,140 @@
+; Debut du programme principal
+	TSTO #6	; taille maximale de la pile
+	BOV pile_pleine
+	ADDSP #6	; variables globales
+; Main program
+; Variables declarations:
+	LOAD #1, R2
+	STORE R2, 1(GB)
+	LOAD #0, R2
+	STORE R2, 2(GB)
+; Beginning of main instructions:
+	LOAD 2(GB), R2
+	CMP #0, R2
+	BNE lable5_Vrai
+	LOAD 2(GB), R2
+	CMP #0, R2
+	BNE lable5_Vrai
+	LOAD #0, R2
+	BRA lable6_Fin
+lable5_Vrai:
+	LOAD #1, R2
+lable6_Fin:
+	STORE R2, 3(GB)
+	LOAD #0, R3
+	CMP R3, R2
+	BNE lable3_Vrai
+	LOAD #0, R2
+	BRA lable4_Fin
+lable3_Vrai:
+	LOAD #1, R2
+lable4_Fin:
+	CMP #0, R2
+	BEQ lable1_if_else
+	WSTR "KO"
+	WNL
+	BRA lable2_if_end
+lable1_if_else:
+	LOAD 2(GB), R3
+	CMP #0, R3
+	BNE lable11_Vrai
+	LOAD 1(GB), R3
+	CMP #0, R3
+	BNE lable11_Vrai
+	LOAD #0, R3
+	BRA lable12_Fin
+lable11_Vrai:
+	LOAD #1, R3
+lable12_Fin:
+	STORE R3, 4(GB)
+	LOAD #1, R4
+	CMP R4, R3
+	BNE lable9_Vrai
+	LOAD #0, R3
+	BRA lable10_Fin
+lable9_Vrai:
+	LOAD #1, R3
+lable10_Fin:
+	CMP #0, R3
+	BEQ lable7_if_else
+	WSTR "KO"
+	WNL
+	BRA lable8_if_end
+lable7_if_else:
+	LOAD 1(GB), R4
+	CMP #0, R4
+	BNE lable17_Vrai
+	LOAD 2(GB), R4
+	CMP #0, R4
+	BNE lable17_Vrai
+	LOAD #0, R4
+	BRA lable18_Fin
+lable17_Vrai:
+	LOAD #1, R4
+lable18_Fin:
+	STORE R4, 5(GB)
+	LOAD #1, R5
+	CMP R5, R4
+	BNE lable15_Vrai
+	LOAD #0, R4
+	BRA lable16_Fin
+lable15_Vrai:
+	LOAD #1, R4
+lable16_Fin:
+	CMP #0, R4
+	BEQ lable13_if_else
+	WSTR "KO"
+	WNL
+	BRA lable14_if_end
+lable13_if_else:
+	LOAD 1(GB), R5
+	CMP #0, R5
+	BNE lable23_Vrai
+	LOAD 1(GB), R5
+	CMP #0, R5
+	BNE lable23_Vrai
+	LOAD #0, R5
+	BRA lable24_Fin
+lable23_Vrai:
+	LOAD #1, R5
+lable24_Fin:
+	STORE R5, 6(GB)
+	LOAD #1, R6
+	CMP R6, R5
+	BNE lable21_Vrai
+	LOAD #0, R5
+	BRA lable22_Fin
+lable21_Vrai:
+	LOAD #1, R5
+lable22_Fin:
+	CMP #0, R5
+	BEQ lable19_if_else
+	WSTR "KO"
+	WNL
+	BRA lable20_if_end
+lable19_if_else:
+	WSTR "OK"
+	WNL
+lable20_if_end:
+lable14_if_end:
+lable8_if_end:
+lable2_if_end:
+	HALT
+; end main program
+; Messages d'erreurs
+pile_pleine:
+	WSTR "Erreur : pile pleine"
+	WNL
+	ERROR
+division_zero:
+	WSTR "Erreur : division zero"
+	WNL
+	ERROR
+overflow_error:
+	WSTR "Erreur : débordement arithmétique sur les flottants"
+	WNL
+	ERROR
+io_error:
+	WSTR "Erreur : lecture (valeur entrée pas dans le type attendu)"
+	WNL
+	ERROR
