@@ -174,7 +174,7 @@ public class DeclClass extends AbstractDeclClass {
         }
 
         for (AbstractDeclMethod method : declMethods.getList()) {
-            int index = method.getIndex();
+            int index = method.getName().getMethodDefinition().getIndex();
 
         }
     }

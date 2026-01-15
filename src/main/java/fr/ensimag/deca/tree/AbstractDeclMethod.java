@@ -24,7 +24,9 @@ public abstract class AbstractDeclMethod extends Tree {
      *      the synthetized attribute
      * @param currentClass 
      *          corresponds to the "class" attribute (null in the main bloc).
-     */    
+     */
+
+    public abstract AbstractIdentifier getName();
     protected abstract void verifyDeclMethod(DecacCompiler compiler, ClassDefinition currentClass)
             throws ContextualError;
     

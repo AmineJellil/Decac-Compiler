@@ -38,6 +38,9 @@ public class DeclMethod extends AbstractDeclMethod {
         this.body = body;
     }
 
+    public AbstractIdentifier getName() {
+        return this.methodName;
+    }
     @Override
     protected void verifyDeclMethod(DecacCompiler compiler,ClassDefinition currentClass)
             throws ContextualError {
@@ -129,7 +132,7 @@ public class DeclMethod extends AbstractDeclMethod {
     }
 
     @Override
-    protected void codeGenDeclMethod(DecacCompiler compiler, ) {
+    protected void codeGenDeclMethod(DecacCompiler compiler) {
         // throw new UnsupportedOperationException("not yet implemented");
         SymbolTable.Symbol methodName = this.methodName.getName();
         // code.Classe.Method
