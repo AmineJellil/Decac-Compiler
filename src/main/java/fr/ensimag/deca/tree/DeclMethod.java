@@ -6,6 +6,8 @@ import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.context.EnvironmentType;
 import fr.ensimag.deca.tools.IndentPrintStream;
+import fr.ensimag.deca.tools.SymbolTable;
+import fr.ensimag.ima.pseudocode.Label;
 import org.apache.commons.lang.Validate;
 import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.context.Signature;
@@ -127,7 +129,12 @@ public class DeclMethod extends AbstractDeclMethod {
     }
 
     @Override
-    protected void codeGenDeclMethod(DecacCompiler compiler) {
-        throw new UnsupportedOperationException("not yet implemented");
+    protected void codeGenDeclMethod(DecacCompiler compiler, ) {
+        // throw new UnsupportedOperationException("not yet implemented");
+        SymbolTable.Symbol methodName = this.methodName.getName();
+        // code.Classe.Method
+        Label methodLabel = this.methodName.getMethodDefinition().getLabel();
+        compiler.addLabel(methodLabel);
+
     }
 }

@@ -5,6 +5,7 @@ import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.tools.IndentPrintStream;
+import fr.ensimag.ima.pseudocode.instructions.RTS;
 
 /**
  * List of class field declarations.
@@ -53,6 +54,7 @@ public class ListDeclField extends TreeList<AbstractDeclField> {
         for (AbstractDeclField df : getList()) {
             df.codeGenDeclField(compiler);
         }
+        compiler.addInstruction(new RTS());
     }
 
 }

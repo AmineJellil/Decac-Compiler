@@ -5,6 +5,7 @@ import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.tools.IndentPrintStream;
+import fr.ensimag.ima.pseudocode.instructions.RTS;
 
 /**
  * List of class method declarations.
@@ -49,7 +50,10 @@ public class ListDeclMethod extends TreeList<AbstractDeclMethod> {
     }
 
     void codeGenListDeclMethod(DecacCompiler compiler) {
-         throw new UnsupportedOperationException("not yet implemented");
+         // throw new UnsupportedOperationException("not yet implemented");
+        for (AbstractDeclMethod dm : getList()) {
+            dm.codeGenDeclMethod(compiler);
+        }
     }
 
 }

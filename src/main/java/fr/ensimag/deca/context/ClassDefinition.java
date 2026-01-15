@@ -88,5 +88,13 @@ public class ClassDefinition extends TypeDefinition {
         this.superClass = superClass;
     }
 
+    private Label initClassLabel;
 
+    public Label getInitClass() {
+        return initClassLabel;
+    }
+
+    public void setInitLabel(Label initClassLabel) {
+        this.initClassLabel = initClassLabel;
+    }
 }

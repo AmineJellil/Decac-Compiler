@@ -144,26 +144,29 @@ public class DeclClass extends AbstractDeclClass {
         int centerClassName = (50-classNameLength-7)/2;
         compiler.addComment(" ".repeat(centerClassName) + className + " ".repeat(centerClassName));
         compiler.addComment("--------------------------------------------------");
+        // init.Classe
         compiler.addComment("-".repeat(50-classNameLength-30) + " Initialisation des champs de " + className);
-        Label initClass = new Label("init." + className);
-        compiler.addLabel(initClass);
+        Label initClassLabel = new Label("init." + className);
+        this.className.getClassDefinition().setInitLabel(initClassLabel);
+        compiler.addLabel(initClassLabel);
         this.declFields.codeGenListDeclField(compiler);
+        // code.Classe.Method
         this.declMethods.codeGenListDeclMethod(compiler);
     }
 
     @Override
     protected void codeGenDeclClassVTable(DecacCompiler compiler) {
-        compiler.addComment("Construction de la table des methodes de" + className);
+        compiler.addComment("Construction de la table des methodes de " + className);
         int offset = compiler.getPileGestion().getGb();
         className.getExpDefinition().setOperand(new RegisterOffset( offset, Register.GB));
         GPRegister R0 = Register.getR(0);
-        compiler.addInstruction(new LOAD(parentClass.getExpDefinition().getOperand(), R0));
+        compiler.addInstruction(new LOAD(parentClass.getClassDefinition().getOperand(), R0));
         compiler.addInstruction(new STORE(R0, new RegisterOffset( offset, Register.GB)));
         compiler.getPileGestion().incrementGb(1);
         GPRegister R1 = Register.getR(1);
-        compiler.addInstruction(new LOAD(parentClass.getExpDefinition().getOperand(), R1));
-        int N1 = parentClass.getDefinition().getNumberOfMethods();
-        int N2 = className.getDefinition().getNumberOfMethods();
+        compiler.addInstruction(new LOAD(parentClass.getClassDefinition().getOperand(), R1));
+        int N1 = parentClass.getClassDefinition().getNumberOfMethods();
+        int N2 = className.getClassDefinition().getNumberOfMethods();
         for (int i = 1; i<=N1; i++) {
             compiler.addInstruction(new LOAD(new RegisterOffset( i, R1), R0));
             compiler.addInstruction(new STORE(R0, new RegisterOffset( offset + i, Register.GB)));
