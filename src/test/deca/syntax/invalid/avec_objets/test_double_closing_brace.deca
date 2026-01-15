@@ -1,0 +1,12 @@
+// Description:
+//    Programme qui teste une classe avec un double brace
+//
+// Resultats:
+//no viable alternative at input '}'
+//
+// Historique:
+//    cree le 15/01/2026
+
+class Test{
+    int a;
+}}

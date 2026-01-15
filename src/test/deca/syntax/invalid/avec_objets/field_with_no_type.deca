@@ -1,0 +1,12 @@
+// Description:
+//    Programme qui teste une classe avec un champs sans type
+//
+// Resultats:
+//missing IDENT at ';'
+//
+// Historique:
+//    cree le 15/01/2026
+
+class Test{
+    protected a;
+}

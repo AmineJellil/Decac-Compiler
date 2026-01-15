@@ -1,0 +1,12 @@
+// Description:
+//    Programme qui teste une classe vide avec un champs de visibilite non reconnu
+//
+// Resultats:
+//extraneous input 'protected' expecting IDENT
+//
+// Historique:
+//    cree le 15/01/2026
+
+class Test{
+    protected protected int a,b,c;
+}
