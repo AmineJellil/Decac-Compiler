@@ -14,7 +14,6 @@ import fr.ensimag.deca.tools.SymbolTable;
 import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.Label;
 import fr.ensimag.ima.pseudocode.LabelOperand;
-import fr.ensimag.ima.pseudocode.NullOperand;
 import fr.ensimag.ima.pseudocode.Register;
 import fr.ensimag.ima.pseudocode.RegisterOffset;
 import fr.ensimag.ima.pseudocode.instructions.LOAD;
@@ -155,24 +154,30 @@ public class DeclClass extends AbstractDeclClass {
     protected void codeGenDeclClassVTable(DecacCompiler compiler) {
         compiler.addComment("Construction de la table des methodes de" + className);
         int offset = compiler.getPileGestion().getGb();
-        className.getExpDefinition().setOperand(new RegisterOffset( offset, Register.GB));
+        className.getClassDefinition().setOperand(new RegisterOffset( offset, Register.GB));
         GPRegister R0 = Register.getR(0);
-        compiler.addInstruction(new LOAD(parentClass.getExpDefinition().getOperand(), R0));
+        compiler.addInstruction(new LOAD(parentClass.getClassDefinition().getOperand(), R0));
         compiler.addInstruction(new STORE(R0, new RegisterOffset( offset, Register.GB)));
-        compiler.getPileGestion().incrementGb(1);
         GPRegister R1 = Register.getR(1);
-        compiler.addInstruction(new LOAD(parentClass.getExpDefinition().getOperand(), R1));
-        int N1 = parentClass.getDefinition().getNumberOfMethods();
-        int N2 = className.getDefinition().getNumberOfMethods();
+        compiler.addInstruction(new LOAD(parentClass.getClassDefinition().getOperand(), R1));
+        int N1 = parentClass.getClassDefinition().getNumberOfMethods();
+        int N2 = className.getClassDefinition().getNumberOfMethods();
         for (int i = 1; i<=N1; i++) {
             compiler.addInstruction(new LOAD(new RegisterOffset( i, R1), R0));
             compiler.addInstruction(new STORE(R0, new RegisterOffset( offset + i, Register.GB)));
-            compiler.getPileGestion().incrementGb(1);
         }
 
         for (AbstractDeclMethod method : declMethods.getList()) {
-            int index = method.getIndex();
+            DeclMethod methode = (DeclMethod) method;
+            int index = methode.getMethodName().getMethodDefinition().getIndex();
+            String nomClasse = className.getName().getName();
+            String nomMethode = methode.getMethodName().getName().getName();
+            String nomLabel = "code." + nomClasse + "." + nomMethode;
+            Label label = new Label(nomLabel);
+            compiler.addInstruction(new LOAD(new LabelOperand(label), R0));
+            compiler.addInstruction(new STORE(R0, new RegisterOffset( offset + index, Register.GB)));
 
         }
+        compiler.getPileGestion().incrementGb(1 + N2);
     }
 }
