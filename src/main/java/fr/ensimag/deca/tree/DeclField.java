@@ -111,10 +111,17 @@ public class DeclField extends AbstractDeclField {
     }
 
     @Override
+    protected String prettyPrintNode() {
+        return " [visibility=" + visibility + "] " + super.prettyPrintNode();
+    }
+
+    @Override
     protected void prettyPrintChildren(PrintStream s, String prefix) {
         //throw new UnsupportedOperationException("not yet implemented");
         type.prettyPrint(s, prefix, false);
+//        s.print("Protected");
         fieldName.prettyPrint(s, prefix, false);
+//        varName.prettyPrint(s, prefix, false);
         initialization.prettyPrint(s, prefix, true);
     }
 

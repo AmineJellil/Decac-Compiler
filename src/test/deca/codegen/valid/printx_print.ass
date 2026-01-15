@@ -1,0 +1,50 @@
+; Debut du programme principal
+	TSTO #2	; taille maximale de la pile
+	BOV pile_pleine
+	ADDSP #2	; variables globales
+; Main program
+; Variables declarations:
+	LOAD #0x1.8a3d7p0, R2
+	STORE R2, 1(GB)
+	LOAD #5, R2
+	STORE R2, 2(GB)
+; Beginning of main instructions:
+	LOAD 1(GB), R2
+	LOAD R2, R1
+	WFLOATX
+	WSTR " "
+	LOAD 2(GB), R2
+	LOAD R2, R1
+	WINT
+	WSTR " "
+	WSTR "test"
+	WNL
+	WNL
+	LOAD 1(GB), R2
+	LOAD R2, R1
+	WFLOAT
+	WSTR " "
+	LOAD 2(GB), R2
+	LOAD R2, R1
+	WINT
+	WSTR " "
+	WSTR "test"
+	HALT
+; end main program
+; Messages d'erreurs
+pile_pleine:
+	WSTR "Erreur : pile pleine"
+	WNL
+	ERROR
+division_zero:
+	WSTR "Erreur : division zero"
+	WNL
+	ERROR
+overflow_error:
+	WSTR "Erreur : débordement arithmétique sur les flottants"
+	WNL
+	ERROR
+io_error:
+	WSTR "Erreur : lecture (valeur entrée pas dans le type attendu)"
+	WNL
+	ERROR

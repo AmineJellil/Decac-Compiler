@@ -1,0 +1,29 @@
+; Debut du programme principal
+	TSTO #0	; taille maximale de la pile
+	BOV pile_pleine
+	ADDSP #0	; variables globales
+; Main program
+; Variables declarations:
+; Beginning of main instructions:
+	WSTR "Hello"
+	WSTR "World"
+	WNL
+	HALT
+; end main program
+; Messages d'erreurs
+pile_pleine:
+	WSTR "Erreur : pile pleine"
+	WNL
+	ERROR
+division_zero:
+	WSTR "Erreur : division zero"
+	WNL
+	ERROR
+overflow_error:
+	WSTR "Erreur : débordement arithmétique sur les flottants"
+	WNL
+	ERROR
+io_error:
+	WSTR "Erreur : lecture (valeur entrée pas dans le type attendu)"
+	WNL
+	ERROR

@@ -514,53 +514,76 @@ list_classes returns[ListDeclClass tree]
         }
     :
       (c1=class_decl {
+        $tree.add($c1.tree);
+        setLocation($tree,$c1.start);
         }
       )*
     ;
 
-class_decl
+class_decl returns[AbstractDeclClass tree]
     : CLASS name=ident superclass=class_extension OBRACE class_body CBRACE {
+        $tree = new DeclClass($name.tree,$superclass.tree,$class_body.declFields, $class_body.declMethods);
+        setLocation($tree, $CLASS);
         }
+
     ;
 
 class_extension returns[AbstractIdentifier tree]
     : EXTENDS ident {
+        $tree = $ident.tree;
         }
     | /* epsilon */ {
+        $tree = new Identifier(getDecacCompiler().createSymbol("Object"));
+        setLocation($tree, getCurrentToken());
         }
     ;
 
-class_body
+class_body returns[ListDeclField declFields,ListDeclMethod declMethods]
+@init {
+    $declFields = new ListDeclField();
+    $declMethods = new ListDeclMethod();
+}
     : (m=decl_method {
         }
-      | decl_field_set
+      |f = decl_field_set[$declFields]{
+      }     
       )*
     ;
 
-decl_field_set
-    : v=visibility t=type list_decl_field
-      SEMI
+decl_field_set[ListDeclField l]
+
+    : v=visibility t=type ldf = list_decl_field[$l,$t.tree,$v.visib] SEMI
     ;
 
-visibility
+
+visibility returns[Visibility visib]
     : /* epsilon */ {
+        $visib = Visibility.PUBLIC;
         }
     | PROTECTED {
+        $visib = Visibility.PROTECTED;
         }
     ;
 
-list_decl_field
-    : dv1=decl_field
-        (COMMA dv2=decl_field
+list_decl_field[ListDeclField l, AbstractIdentifier t, Visibility v]
+    : dv1=decl_field[$t,$v]{
+        $l.add($dv1.tree);
+    }
+        (COMMA dv2=decl_field[$t,$v]{
+            $l.add($dv2.tree);
+        }
       )*
     ;
-
-decl_field
+decl_field[AbstractIdentifier t, Visibility v]  returns [AbstractDeclField tree]
     : i=ident {
+        AbstractInitialization init = new NoInitialization();
         }
       (EQUALS e=expr {
+        init = new Initialization($e.tree);
         }
       )? {
+        $tree = new DeclField($t,$i.tree,init,$v);
+        setLocation($tree,$i.start);
         }
     ;
 

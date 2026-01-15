@@ -42,7 +42,7 @@ public class DeclClass extends AbstractDeclClass {
         this.declFields = declFields;
         this.declMethods = declMethods;
     }
-    
+
     @Override
     public void decompile(IndentPrintStream s) {
         //s.print("class { ... A FAIRE ... }");
@@ -82,10 +82,10 @@ public class DeclClass extends AbstractDeclClass {
 
         try {
             compiler.environmentType.declare(className.getName(), n_Def);
-            
+
             className.setDefinition(n_Def);
             className.setType(n_Type);
-            
+
         } catch (EnvironmentExp.DoubleDefException e) {
             throw new ContextualError("Erreur contextuele : La classe " + className.getName() + " est deja definie.", className.getLocation());
         }
