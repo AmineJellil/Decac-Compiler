@@ -48,9 +48,9 @@ public class Return extends AbstractInst {
 
     @Override
     protected void codeGenInst(DecacCompiler compiler) {
-        // throw new UnsupportedOperationException("not yet implemented");
-        expression.codeGenInst(compiler);
-        compiler.addInstruction(new RTS());
+        //throw new UnsupportedOperationException("not yet implemented");
+        expression.codeGenExpr(compiler, Register.R0);
+        compiler.addInstruction(new BRA(new Label("fin.")));
     }
 
     @Override
