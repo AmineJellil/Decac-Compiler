@@ -1,0 +1,22 @@
+// Description:
+//    un class simple.
+//
+// Resultats:
+//
+// Historique:
+//    cree le 14/01/2026
+
+class A {
+    protected int x;
+    float y;
+
+    void B(int val) {
+        y = val;
+    }
+}
+
+class C extends A {
+    void D(int val){
+        y = val;
+    }
+}
