@@ -42,7 +42,6 @@ public class EnvironmentType {
         Symbol objectSymb = compiler.createSymbol("Object");
         OBJECT = new ClassType(objectSymb, Location.BUILTIN, null);
         ClassDefinition objectDef = new ClassDefinition(OBJECT, Location.BUILTIN, null);
-        envTypes.put(objectSymb, objectDef);
         try {
             Symbol equalsSymb = compiler.createSymbol("equals");
             Signature sig = new Signature();
@@ -58,8 +57,14 @@ public class EnvironmentType {
         }catch(EnvironmentExp.DoubleDefException e){
 
         }
+
         envTypes.put(objectSymb, objectDef);
-        
+        System.out.println(objectDef.getNumberOfMethods());
+        System.out.println(((ClassDefinition)envTypes.get(objectSymb)).getNumberOfMethods());
+        System.out.println(OBJECT.getDefinition().getNumberOfMethods());
+        System.out.println(((ClassDefinition)envTypes.get(OBJECT.getName())).getNumberOfMethods());
+
+
     }
 
     private final Map<Symbol, TypeDefinition> envTypes;

@@ -63,7 +63,9 @@ public class DeclClass extends AbstractDeclClass {
     @Override
     protected void verifyClass(DecacCompiler compiler) throws ContextualError {
         //throw new UnsupportedOperationException("not yet implemented");
-        TypeDefinition superDef = compiler.environmentType.defOfType(parentClass.getName());
+        TypeDefinition superDef = compiler.environmentType.defOfType(compiler.environmentType.OBJECT.getName());
+        System.out.println(compiler.environmentType.OBJECT.getDefinition().getNumberOfMethods());
+
 
         if (superDef == null) {
             throw new ContextualError("Erreur contextuele : La super classe " + parentClass.getName() + " n'existe pas.", parentClass.getLocation());
@@ -164,6 +166,7 @@ public class DeclClass extends AbstractDeclClass {
         GPRegister R0 = Register.getR(0);
         System.out.println(parentClass.getName());
         System.out.println(parentClass.getClassDefinition().getOperand());
+        System.out.println(((ClassDefinition)compiler.environmentType.defOfType(parentClass.getName())).getOperand());
         compiler.addInstruction(new LEA(parentClass.getClassDefinition().getOperand(), R0));
         compiler.addInstruction(new STORE(R0, new RegisterOffset( offset, Register.GB)));
         GPRegister R1 = Register.getR(1);
