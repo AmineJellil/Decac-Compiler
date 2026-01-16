@@ -81,7 +81,7 @@ public class DeclClass extends AbstractDeclClass {
 
         ClassType n_Type = new ClassType(className.getName(), this.getLocation(), parentClassDef);
 
-        ClassDefinition n_Def = new ClassDefinition(n_Type, this.getLocation(), parentClassDef);
+        ClassDefinition n_Def = n_Type.getDefinition();
 
         try {
             compiler.environmentType.declare(className.getName(), n_Def);

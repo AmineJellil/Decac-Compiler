@@ -1,0 +1,46 @@
+// Description:
+//    un class simple avec appel fonction.
+//
+// Resultats:
+//
+// Historique:
+//    cree le 14/01/2026
+
+
+class A {
+    protected int x;
+    float y;
+
+    void B(int val) {
+        y = val;
+    }
+}
+
+class C extends A {
+    protected int z = 7;
+    protected int e = 9;
+
+    void B(int val){ 
+        y = val;
+        println(x);
+    }
+
+    void G(){
+        println(x, e, z, y);
+    }
+
+    float T(){
+        return z + e;
+    }
+}
+
+
+{
+    int y = 5;
+    A x = new A();
+    C p = new C(); 
+    x.B(y);
+
+
+    println(p.T());
+}
