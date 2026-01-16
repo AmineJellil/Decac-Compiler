@@ -182,6 +182,7 @@ public class DeclClass extends AbstractDeclClass {
             String nomMethode = methode.getName().getName().getName();
             String nomLabel = "code." + nomClasse + "." + nomMethode;
             Label label = new Label(nomLabel);
+            methode.getName().getMethodDefinition().setLabel(label);
             compiler.addInstruction(new LOAD(new LabelOperand(label), R0));
             compiler.addInstruction(new STORE(R0, new RegisterOffset( offset + index, Register.GB)));
 
