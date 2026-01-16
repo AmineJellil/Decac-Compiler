@@ -50,9 +50,6 @@ public class MethodBody extends AbstractMethodBody {
         int stackSize = nbLocalvars + 10; //tmp
         compiler.addInstruction(new TSTO(stackSize));
         compiler.addInstruction(new BOV(new Label("pile_pleine")));
-        compiler.addInstruction(new PUSH(Register.LB));
-        //compiler.addInstruction(new LOAD(Register.SP, (GPRegister) Register.LB));
-        compiler.add(new InlinePortion("	LOAD SP, LB"));
 
         if (nbLocalvars > 0) {
             compiler.addInstruction(new ADDSP(nbLocalvars));
@@ -71,8 +68,6 @@ public class MethodBody extends AbstractMethodBody {
         if (nbLocalvars > 0) {
             compiler.addInstruction(new SUBSP(nbLocalvars));
         }
-        //compiler.addInstruction(new POP((GPRegister) Register.LB));
-        compiler.add(new InlinePortion("	POP LB"));
         compiler.addInstruction(new RTS());
     }
 
