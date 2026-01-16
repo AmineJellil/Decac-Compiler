@@ -1,0 +1,13 @@
+// Description:
+//    Programme qui teste une classe avec une method sans nom
+// Resultats:
+//no viable alternative at input 'int('
+//
+// Historique:
+//    cree le 16/01/2026
+
+
+class A {
+    int (int x) {
+    }
+}

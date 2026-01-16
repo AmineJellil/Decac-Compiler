@@ -1,0 +1,12 @@
+// Description:
+//    Programme qui teste une classe avec une method ayant une visibilite
+//
+// Resultats:
+//mismatched input '(' expecting {';', ',', '='}
+//
+// Historique:
+//    cree le 16/01/2026
+
+class Test{
+    protected int factoriel(){}
+}
