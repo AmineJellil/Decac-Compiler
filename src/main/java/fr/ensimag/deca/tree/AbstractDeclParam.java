@@ -21,7 +21,7 @@ public abstract class AbstractDeclParam extends Tree {
     protected abstract Type verifyDeclParam(DecacCompiler compiler)
             throws ContextualError;
     
-    protected abstract void codeGenDeclParam(DecacCompiler compiler);
+    protected abstract void codeGenDeclParam(DecacCompiler compiler, int index);
 
     protected abstract void verifyDeclParamBody(DecacCompiler compiler,EnvironmentExp localEnv) throws ContextualError;
 }

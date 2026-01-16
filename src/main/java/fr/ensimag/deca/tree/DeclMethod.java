@@ -140,6 +140,7 @@ public class DeclMethod extends AbstractDeclMethod {
         // TSTO #d1
         // BOV pile_pleine
         //Label methodLabel = this.methodName.getMethodDefinition().getLabel();
+        params.codeGenListDeclParam(compiler);
         this.methodName.getMethodDefinition().setLabel(methodLabel);
         compiler.addLabel(methodLabel);
         boolean isVoid = this.type.getType().isVoid();

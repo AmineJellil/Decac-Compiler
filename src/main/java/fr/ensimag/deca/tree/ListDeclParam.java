@@ -56,7 +56,12 @@ public class ListDeclParam extends TreeList<AbstractDeclParam> {
     }
 
     void codeGenListDeclParam(DecacCompiler compiler) {
-         throw new UnsupportedOperationException("not yet implemented");
+        //throw new UnsupportedOperationException("not yet implemented");
+        int index = 1;
+        for (AbstractDeclParam p : getList()) {
+            p.codeGenDeclParam(compiler, index);
+            index++;
+        }
     }
 
 }

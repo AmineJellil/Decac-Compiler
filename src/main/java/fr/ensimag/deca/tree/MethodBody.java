@@ -23,6 +23,7 @@ import fr.ensimag.ima.pseudocode.instructions.ERROR;
 import fr.ensimag.ima.pseudocode.instructions.POP;
 import fr.ensimag.ima.pseudocode.instructions.RTS;
 import fr.ensimag.ima.pseudocode.instructions.SUBSP;
+import fr.ensimag.ima.pseudocode.InlinePortion;
 
 public class MethodBody extends AbstractMethodBody {
 
@@ -50,7 +51,8 @@ public class MethodBody extends AbstractMethodBody {
         compiler.addInstruction(new TSTO(stackSize));
         compiler.addInstruction(new BOV(new Label("pile_pleine")));
         compiler.addInstruction(new PUSH(Register.LB));
-        compiler.addInstruction(new LOAD(Register.SP, (GPRegister) Register.LB));
+        //compiler.addInstruction(new LOAD(Register.SP, (GPRegister) Register.LB));
+        compiler.add(new InlinePortion("	LOAD SP, LB"));
 
         if (nbLocalvars > 0) {
             compiler.addInstruction(new ADDSP(nbLocalvars));
@@ -66,8 +68,11 @@ public class MethodBody extends AbstractMethodBody {
         }
         Label endLabel = new Label("fin." + className + "." + methodNameSm);
         compiler.addLabel(endLabel);
-        compiler.addInstruction(new LOAD(Register.LB, (GPRegister) Register.SP));
-        compiler.addInstruction(new POP((GPRegister) Register.LB));
+        if (nbLocalvars > 0) {
+            compiler.addInstruction(new SUBSP(nbLocalvars));
+        }
+        //compiler.addInstruction(new POP((GPRegister) Register.LB));
+        compiler.add(new InlinePortion("	POP LB"));
         compiler.addInstruction(new RTS());
     }
 

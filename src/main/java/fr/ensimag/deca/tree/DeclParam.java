@@ -8,6 +8,9 @@ import fr.ensimag.deca.tools.IndentPrintStream;
 import org.apache.commons.lang.Validate;
 import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.context.ParamDefinition;
+import fr.ensimag.ima.pseudocode.RegisterOffset;
+import fr.ensimag.ima.pseudocode.Register;
+
 
 import java.io.PrintStream;
 
@@ -81,7 +84,9 @@ public class DeclParam extends AbstractDeclParam {
     }
 
     @Override
-    protected void codeGenDeclParam(DecacCompiler compiler) {
-        throw new UnsupportedOperationException("not yet implemented");
+    protected void codeGenDeclParam(DecacCompiler compiler, int index) {
+        RegisterOffset operand = new RegisterOffset(-2 - index, Register.LB);
+        
+        this.pName.getExpDefinition().setOperand(operand);
     }
 }
