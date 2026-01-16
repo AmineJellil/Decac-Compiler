@@ -85,4 +85,17 @@ public class EnvironmentExp {
     public void setParent(EnvironmentExp parentEnvironment) {
         this.parentEnvironment = parentEnvironment;
     }
+
+    @Override
+    public String toString() {
+        String result = "{ ";
+        for (Symbol s : env.keySet()) {
+            result += s.getName() + ", ";
+        }
+        result += "}";
+        if (parentEnvironment != null) {
+            result += " -> Parent: " + parentEnvironment.toString();
+        }
+        return result;
+    }
 }
