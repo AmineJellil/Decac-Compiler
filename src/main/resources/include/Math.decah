@@ -1,91 +1,96 @@
 // Grenoble INP - Ensimag projet GL -*- mode: java -*-
 // Library for class Math of Deca, coded in Deca
 class Math {
-    static float PI       = 3.141592653589793238462643383279502884;
-    static float PI_2     = 1.570796326794896619231321691639751442; // pi/2
-    static float DEUX_SUR_PI = 0.636619772367581343075535053490057448; // 2/pi
-    static float PAS     = 0.0490873852123405193520; // pi/64
-    static float INV_PAS = 1.0 / PAS;
+    float PI       = 3.141592653589793238462643383279502884;
+    float PI_2     = 1.570796326794896619231321691639751442; // pi/2
+    float DEUX_SUR_PI = 0.636619772367581343075535053490057448; // 2/pi
+    float PAS     = 0.0490873852123405193520; // pi/64
+    float INV_PAS = 1.0 / PAS;
     // table de sin/cos de i*pi/64, i=0..16
-    static float[] SIN_TAB = {
-        0.00000000000000000000,
-        0.04906767432741801425,
-        0.09801714032956060199,
-        0.14673047445536175166,
-        0.19509032201612826785,
-        0.24298017990326388995,
-        0.29028467725446236764,
-        0.33688985339222005069,
-        0.38268343236508977173,
-        0.42755509343028209432,
-        0.47139673682599764856,
-        0.51410274419322172659,
-        0.55557023301960222474,
-        0.59569930449243334347,
-        0.63439328416364549822,
-        0.67155895484701840063,
-        0.70710678118654752440
-    };
-    static float[] COS_TAB = {
-        1.00000000000000000000,
-        0.99879545620517239271,
-        0.99518472667219688624,
-        0.98917650996478097345,
-        0.98078528040323044913,
-        0.97003125319454399260,
-        0.95694033573220886494,
-        0.94154406518302077841,
-        0.92387953251128675613,
-        0.90398929312344333159,
-        0.88192126434835493853,
-        0.85772861000027211809,
-        0.83146961230254523567,
-        0.80320753148064490981,
-        0.77301045336273696081,
-        0.74095112535495910588,
-        0.70710678118654752440
-    };
+
+    float sin_tab(int i){
+        if (i==0){return 0.0;}
+        if (i==1){return 0.04906767432741801425;}
+        if (i==2){return 0.09801714032956060199,;}
+        if (i==3){return 0.14673047445536175166;}
+        if (i==4){return 0.19509032201612826785;}
+        if (i==5){return 0.24298017990326388995;}
+        if (i==6){return 0.29028467725446236764;}
+        if (i==7){return 0.33688985339222005069;}
+        if (i==8){return 0.38268343236508977173;}
+        if (i==9){return 0.42755509343028209432;}
+        if (i==10){return 0.47139673682599764856;}
+        if (i==11){return 0.51410274419322172659;}
+        if (i==12){return 0.55557023301960222474;}
+        if (i==13){return 0.59569930449243334347;}
+        if (i==14){return 0.63439328416364549822;}
+        if (i==15){return 0.67155895484701840063;}
+        if (i==16){return 0.70710678118654752440;}
+        return 0.0;
+    }
+
+    float cos_tab(int i){
+        if (i==0){return 1.00000000000000000000;}
+        if (i==1){return 0.99879545620517239271;}
+        if (i==2){return 0.99518472667219688624;}
+        if (i==3){return 0.98917650996478097345;}
+        if (i==4){return 0.98078528040323044913;}
+        if (i==5){return 0.97003125319454399260;}
+        if (i==6){return 0.95694033573220886494;}
+        if (i==7){return 0.94154406518302077841;}
+        if (i==8){return 0.92387953251128675613;}
+        if (i==9){return 0.90398929312344333159;}
+        if (i==10){return 0.88192126434835493853;}
+        if (i==11){return 0.85772861000027211809;}
+        if (i==12){return 0.83146961230254523567;}
+        if (i==13){return 0.80320753148064490981;}
+        if (i==14){return 0.77301045336273696081;}
+        if (i==15){return 0.74095112535495910588;}
+        if (i==16){return 0.70710678118654752440;}
+        return 0.0;
+   }
 
     //Table arctan(i/16) i=0..16, avec 15 chiffres après la virgule
-    static float[] ARCTAN_TAB = {
-        0.000000000000000,
-        0.062418809995957,
-        0.124354994546761,
-        0.185347949995695,
-        0.244978663126864,
-        0.302884868374971,
-        0.358770670270572,
-        0.412410441597387,
-        0.463647609000806,
-        0.512389460310738,
-        0.558599315343562,
-        0.602287346134964,
-        0.643501108793284,
-        0.682316554874748,
-        0.718829999621624,
-        0.753151280962194,
-        0.785398163397448
-    };
+    float arctan_tab(int i){
+        if (i==0){return 0.000000000000000;}
+        if (i==1){return 0.062418809995957;}
+        if (i==2){return 0.124354994546761;}
+        if (i==3){return 0.185347949995695;}
+        if (i==4){return 0.244978663126864;}
+        if (i==5){return 0.302884868374971;}
+        if (i==6){return 0.358770670270572;}
+        if (i==7){return 0.412410441597387;}
+        if (i==8){return 0.463647609000806;}
+        if (i==9){return 0.512389460310738;}
+        if (i==10){return 0.558599315343562;}
+        if (i==11){return 0.602287346134964;}
+        if (i==12){return 0.643501108793284;}
+        if (i==13){return 0.682316554874748;}
+        if (i==14){return 0.718829999621624;}
+        if (i==15){return 0.753151280962194;}
+        if (i==16){return 0.785398163397448;}
+        return 0.0;
+}
 
-    static float abs(float x) {
+    float abs(float x) {
         if (x < 0.0) return -x;
         return x;
     }
 
-    static float floor(float x) {
+     float floor(float x) {
         int t = (int) x;
         if ((float) t > x) return (float) (t - 1);
         return (float) t;
     }
 
     // donne l'entier le plus proche de x
-    static int arrondInt(float x) {
+     int arrondInt(float x) {
         if (x >= 0.0) return (int) floor(x + 0.5);
         else return - (int) floor((-x) + 0.5);
     }
 
     // Babylone pour sqrt(x)
-    static float racine(float x) {
+     float racine(float x) {
         if (x <= 0.0) return 0.0;
         float y = x; // initialisation, pour x<1, et on ne l'utilise pas ailleur
         int k = 0;
@@ -97,7 +102,7 @@ class Math {
     }
 
     // pour |d| <= pi/128
-    static float sinSmall(float d) {
+     float sinSmall(float d) {
         float d2 = d * d;
         // petit polynome de Taylor-Lagrange
         return d * (1.0
@@ -106,7 +111,7 @@ class Math {
                 + d2 * (-1.0 / 5040.0))));
     }
 
-    static float cosSmall(float d) {
+     float cosSmall(float d) {
         float d2 = d * d;
         // Petit poly de Taylor
         return 1.0
@@ -117,7 +122,7 @@ class Math {
 
     // _____________________________ SINUS __________________________
 
-    static float sinApprox(float x) {
+     float sinApprox(float x) {
         // if (!Double.isFinite(x)) return Double.NaN;
         //x = n*(pi/2) + alpha, alpha dans [-pi/4, pi/4]
         int n = arrondInt(x * DEUX_SUR_PI);
@@ -147,8 +152,8 @@ class Math {
         float d = alpha - base; // |d| <= PAS/2=PI/128
 
         //calcul de  sin/cos(alpha) = sin(base+d)
-        float sb = SIN_TAB[i];
-        float cb = COS_TAB[i];
+        float sb = sin_tab(i);
+        float cb = cos_tab(i);
         float sd = sinSmall(d);
         float cd = cosSmall(d);
 
@@ -171,7 +176,7 @@ class Math {
 
     // _____________________________ COSINUS __________________________
 
-    static float cosApprox(float x) {
+     float cosApprox(float x) {
         // x = n*(pi/2) + alpha, alpha dans [-pi/4, pi/4]
         int n = arrondInt(x * DEUX_SUR_PI);
         float alpha = x - (float)n * PI_2;
@@ -198,8 +203,8 @@ class Math {
         float d = alpha - base; // |d| <= PAS/2=PI/64
 
         // calcul de  sin/cos(alpha) = sin(base+d)
-        float sb = SIN_TAB[i];
-        float cb = COS_TAB[i];
+        float sb = sin_tab(i);
+        float cb = cos_tab(i);
 
         float sd = sinSmall(d);
         float cd = cosSmall(d);
@@ -221,13 +226,13 @@ class Math {
     // _____________________________ ARCTAN __________________________
 
     // arctan(u) = u - u^3/3 + u^5/5 - u^7/7+u^9/9-u^11/11
-    static float arctanPetit(float u) {
+     float arctanPetit(float u) {
         float u2 = u * u;
         return u * (1.0 + u2 * (-1.0/3.0 + u2 * (1.0/5.0 + u2 * (-1.0/7.0+u2*(1.0/9.0-u2/11.0)))));
         // return u * (1.0 + u2 * (-1.0/3.0 + u2 * (1.0/5.0)));
     }
     //    Fonctions d'approximations
-    static float arctanApprox(float x) {
+     float arctanApprox(float x) {
         // Signe
         int signe = 1;
         if (x < 0.0) { x = -x; signe = -1; }
@@ -245,7 +250,7 @@ class Math {
         if (i > 16) i = 16;
 
         float a = (float)i / 16.0;
-        float theta = ARCTAN_TAB[i];
+        float theta = arctan_tab(i);
 
         // arctan(x) = theta + arctan((x-a)/(1+ax))
         float u = x - a / (1.0 + a * x);
@@ -260,7 +265,7 @@ class Math {
 
 
     // arcsin(x)=arctan(x/racine(1-x*x)) donc y a rien à faire HAHA!!
-    static float arcsinApprox(float x) {
+     float arcsinApprox(float x) {
         // signe
         int signe = 1;
         if (x < 0.0) { x = -x; signe = -1; }
@@ -342,7 +347,7 @@ class Math {
             return a; // +Infinity
         }
 
-        // 1) zero (et aussi subnormaux) -> 2^-149
+        // zero (et aussi subnormaux) -> 2^-149
         // seuil plus petit normal: 2^-126
         if (a == 0.0) {
             return puiss(2.0, -149);
@@ -353,7 +358,7 @@ class Math {
             return puiss(2.0, -149);
         }
 
-        // 2) normal
+        //  normal
         int E = exposant(a);
         return puiss(2.0, E - 23);
     }

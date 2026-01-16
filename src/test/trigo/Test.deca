@@ -1,0 +1,89 @@
+#include "Math.decah"
+{
+float[] SIN_TESTS = {
+    0.0,
+    -0.0,
+    1.0e-6,
+    -1.0e-6,
+    0.1,
+    -0.1,
+    1.0,
+    -1.0,
+    3.14159265,     // ~pi
+    19660.0         // grand argument (réduction)
+};
+
+float[] COS_TESTS = {
+    0.0,
+    -0.0,
+    1.0e-6,
+    -1.0e-6,
+    0.1,
+    -0.1,
+    1.0,
+    -1.0,
+    3.14159265,     // ~pi
+    19660.0
+};
+
+float[] ARCTAN_TESTS = {
+    0.0,
+    -0.0,
+    1.0e-6,
+    -1.0e-6,
+    0.1,
+    -0.1,
+    1.0,
+    -1.0,
+    10.0,
+    -10.0
+};
+
+
+float[] ARCSIN_TESTS = {
+    -1.0,
+    -0.999999,
+    -0.5,
+    -1.0e-6,
+    -0.0,
+    0.0,
+    1.0e-6,
+    0.5,
+    0.999999,
+    1.0
+};
+
+
+float[] ULP_TESTS = {
+    0.0,
+    -0.0,
+    1.0e-45,        // ~plus petit subnormal
+    1.0e-40,        // subnormal / très petit
+    1.17549435e-38, // ~Float.MIN_NORMAL
+    1.0e-30,
+    1.0,
+    0.5,
+    3.14159265,
+    3.4028235e38    // ~Float.MAX_VALUE
+};
+
+float[] ULP_TESTS = {
+    0.0,
+    -0.0,
+    1.0e-45,        // ~plus petit subnormal
+    1.0e-40,        // subnormal / très petit
+    1.17549435e-38, // ~Float.MIN_NORMAL
+    1.0e-30,
+    1.0,
+    0.5,
+    3.14159265,
+    3.4028235e38    // ~Float.MAX_VALUE
+};
+int i = 0;
+while (i < 10) {
+    float x = SIN_TESTS[i];
+    Math m = new Math();
+    println("x=" + x + " sinApprox=" + m.sinApprox(x));
+    i = i + 1;
+}
+}
