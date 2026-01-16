@@ -1,0 +1,12 @@
+// Description:
+//    Programme qui teste une classe avec une method avec param sans type
+// Resultats:
+//
+//
+// Historique:
+//    cree le 16/01/2026
+
+class A {
+    int f(int x) {
+    }
+}

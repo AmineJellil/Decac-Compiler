@@ -1,0 +1,11 @@
+// Description:
+//    Programme qui teste une classe avec methode vide
+//
+// Resultats:
+//
+// Historique:
+//    cree le 16/01/2026
+
+class Test{
+    int factoriel(){}
+}

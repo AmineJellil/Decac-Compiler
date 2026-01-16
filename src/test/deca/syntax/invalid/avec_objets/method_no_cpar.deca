@@ -1,0 +1,12 @@
+// Description:
+//    Programme qui teste une classe avec une method sans parentheses
+// Resultats:
+//missing ')' at '{'
+//
+// Historique:
+//    cree le 16/01/2026
+
+class A {
+    int f( {
+    }
+}
