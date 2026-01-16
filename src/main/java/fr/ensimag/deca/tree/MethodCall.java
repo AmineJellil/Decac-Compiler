@@ -7,7 +7,20 @@ import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import fr.ensimag.ima.pseudocode.GPRegister;
+import fr.ensimag.ima.pseudocode.ImmediateInteger;
+import fr.ensimag.ima.pseudocode.Label;
+import fr.ensimag.ima.pseudocode.NullOperand;
+import fr.ensimag.ima.pseudocode.Register;
+import fr.ensimag.ima.pseudocode.RegisterOffset;
+import fr.ensimag.ima.pseudocode.instructions.BEQ;
+import fr.ensimag.ima.pseudocode.instructions.BOV;
+import fr.ensimag.ima.pseudocode.instructions.BSR;
+import fr.ensimag.ima.pseudocode.instructions.CMP;
 import fr.ensimag.ima.pseudocode.instructions.LOAD;
+import fr.ensimag.ima.pseudocode.instructions.PUSH;
+import fr.ensimag.ima.pseudocode.instructions.SUBSP;
+import fr.ensimag.ima.pseudocode.instructions.TSTO;
+
 import org.apache.commons.lang.Validate;
 import fr.ensimag.deca.context.ClassType;
 import fr.ensimag.deca.context.ExpDefinition;
@@ -109,7 +122,31 @@ public class MethodCall extends AbstractExpr {
 
     
     public void codeGenExpr(DecacCompiler compiler, GPRegister reg){
-        throw new UnsupportedOperationException("not yet implemented");
+        //throw new UnsupportedOperationException("not yet implemented");
+        int taille = 1 + arguments.size();
+        compiler.addInstruction(new TSTO(new ImmediateInteger(taille)), "taille maximale de la pile");
+        if (!compiler.getCompilerOptions().getNoCheck()){
+            compiler.addInstruction(new BOV(new Label("pile_pleine")));
+        }
+        instance.codeGenExpr(compiler, reg);
+        compiler.addInstruction(new PUSH(reg), "empilement de l'objet");
+        compiler.addInstruction(new CMP(new NullOperand(), reg), "test si l'objet n'est pas null");
+        compiler.addInstruction(new BEQ(new Label("deref_null")), "saut vers erreur déréférencement null");
+        
+        for(AbstractExpr arg: arguments.getList()) {
+            arg.codeGenExpr(compiler, reg);
+            compiler.addInstruction(new PUSH(reg), "empilement d'un argument");
+        }
+        compiler.addInstruction(new LOAD(new RegisterOffset(arguments.size(), Register.SP), reg), "adresse de l'objet");
+        compiler.addInstruction(new LOAD(new RegisterOffset(0, reg), reg), "accès à la VTable");
+        int index = methodName.getMethodDefinition().getIndex();
+        compiler.addInstruction(new LOAD(new RegisterOffset(index, reg), reg), "accès à la méthode");
+        compiler.addInstruction(new BSR(new RegisterOffset(0, reg)));
+        compiler.addInstruction(new SUBSP(new ImmediateInteger(1 + arguments.size())));
+        
+        if (!reg.equals(Register.R0)){
+            compiler.addInstruction(new LOAD(Register.R0, reg));
+        }
     }
 
 }
