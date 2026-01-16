@@ -94,6 +94,6 @@ ESPACE : [ \t] { skip(); } ;
 
 fragment FILENAME : (LETTER | DIGIT | '.' | '-' | '_')+ ;
 INCLUDE : '#include' (' ')*'"' FILENAME '"' { String t = getText();
-      int a = t.indexOf('"') + 1;
-      int b = t.lastIndexOf('"');
+      int a = t.indexOf('"');
+      int b = t.lastIndexOf('"')+1;
       doInclude(t.substring(a, b));};

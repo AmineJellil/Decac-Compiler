@@ -1,0 +1,10 @@
+// Description:
+//    Programme qui teste une classe s'appelant class
+//
+// Resultats:
+//mismatched input 'class' expecting IDENT
+
+// Historique:
+//    cree le 15/01/2026
+
+class class{}
