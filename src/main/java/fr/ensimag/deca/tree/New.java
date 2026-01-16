@@ -61,7 +61,7 @@ public class New extends AbstractExpr {
 
     @Override
     String prettyPrintNode() {
-        throw new UnsupportedOperationException("not yet implemented");
+        return "New";
     }
 
     @Override
