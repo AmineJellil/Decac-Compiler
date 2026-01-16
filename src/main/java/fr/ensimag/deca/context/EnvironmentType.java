@@ -60,6 +60,10 @@ public class EnvironmentType {
         }
         envTypes.put(objectSymb, objectDef);
         
+        Symbol nullSymb = compiler.createSymbol("null");
+        NULL = new NullType(nullSymb);
+        envTypes.put(nullSymb, new TypeDefinition(NULL, Location.BUILTIN));
+
     }
 
     private final Map<Symbol, TypeDefinition> envTypes;
@@ -158,4 +162,5 @@ public class EnvironmentType {
     public final FloatType   FLOAT;
     public final StringType  STRING;
     public final BooleanType BOOLEAN;
+    public final NullType NULL;
 }
