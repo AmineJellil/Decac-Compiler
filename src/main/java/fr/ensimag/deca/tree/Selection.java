@@ -100,11 +100,25 @@ public class Selection extends AbstractLValue {
 
     @Override
     public void codeGenExpr(DecacCompiler compiler, GPRegister reg) {
-        throw new UnsupportedOperationException("not yet implemented");
+        //throw new UnsupportedOperationException("not yet implemented");
+        DAddr addr = codeGenAddr(compiler);
+        compiler.addInstruction(new LOAD(addr, reg));
+        if (addr instanceof RegisterOffset) {
+            Register r = ((RegisterOffset)addr).getRegister();
+            if (r instanceof GPRegister){
+                compiler.getRegistreGestion().freeRegistre((GPRegister)r);
+            }
+        }
     }
 
     @Override
     public DAddr codeGenAddr(DecacCompiler compiler){
-        throw new UnsupportedOperationException("not yet implemented");
+        //throw new UnsupportedOperationException("not yet implemented");
+        GPRegister reg = compiler.getRegistreGestion().getRegistre(); // il faut libérer ce registre dans la fonction appelante
+        instance.codeGenExpr(compiler, reg);
+        compiler.addInstruction(new CMP(new NullOperand(), reg), "test si l'objet n'est pas null");
+        compiler.addInstruction(new BEQ(new Label("deref_null")), "saut vers erreur déréférencement null");
+        int index = fieldName.getFieldDefinition().getIndex();
+        return new RegisterOffset(index, reg);
     }
 }
