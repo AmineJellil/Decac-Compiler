@@ -29,7 +29,9 @@ public class MethodBody extends AbstractMethodBody {
 
     @Override
     protected void codeGenMethodBody(DecacCompiler compiler) {
-        throw new UnsupportedOperationException("not yet implemented");
+        // throw new UnsupportedOperationException("not yet implemented");
+        declVariables.codeGenListDeclVar(compiler);
+        insts.codeGenListInst(compiler);
     }
 
     @Override

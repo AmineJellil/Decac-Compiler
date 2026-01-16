@@ -136,8 +136,12 @@ public class DeclMethod extends AbstractDeclMethod {
         // throw new UnsupportedOperationException("not yet implemented");
         SymbolTable.Symbol methodName = this.methodName.getName();
         // code.Classe.Method
+        // TSTO #d1
+        // BOV pile_pleine
         Label methodLabel = this.methodName.getMethodDefinition().getLabel();
         compiler.addLabel(methodLabel);
+        this.body.codeGenMethodBody(compiler);
+
 
     }
 }
