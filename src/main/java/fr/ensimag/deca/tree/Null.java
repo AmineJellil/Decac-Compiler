@@ -15,7 +15,10 @@ public class Null extends AbstractExpr {
     @Override
     public Type verifyExpr(DecacCompiler compiler, EnvironmentExp localEnv,
                            ClassDefinition currentClass) throws ContextualError {
-        throw new UnsupportedOperationException("Not supported yet.");
+        //throw new UnsupportedOperationException("Not supported yet.");
+        Type type = compiler.environmentType.NULL;
+        this.setType(type);
+        return type;
     }
 
     @Override
@@ -29,6 +32,11 @@ public class Null extends AbstractExpr {
 
     @Override
     protected void prettyPrintChildren(PrintStream s, String prefix) {
+    }
+
+    @Override
+    String prettyPrintNode() {
+        return "null";
     }
 
     @Override

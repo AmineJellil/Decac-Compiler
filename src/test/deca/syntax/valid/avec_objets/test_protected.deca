@@ -1,0 +1,11 @@
+// Description:
+//    Programme qui teste une classe avec un champs protected
+//
+// Resultats:
+//
+// Historique:
+//    cree le 15/01/2026
+
+class Test{
+    protected int a,b,c;
+}

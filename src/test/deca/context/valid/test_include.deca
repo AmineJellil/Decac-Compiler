@@ -1,0 +1,14 @@
+// Description:
+//    include
+//
+// Resultats:
+//  
+// Historique:
+//    cree le 11/01/2026
+
+#include "Math.decah"
+{
+    float x;
+    x = 3;
+    println(x);
+}

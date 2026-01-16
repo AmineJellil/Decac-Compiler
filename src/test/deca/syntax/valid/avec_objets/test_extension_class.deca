@@ -1,0 +1,12 @@
+// Description:
+//    Programme qui teste une classe utilisant extends
+//
+// Resultats:
+//
+// Historique:
+//    cree le 15/01/2026
+
+
+class racine extends tree{
+    int a = 3;
+}
