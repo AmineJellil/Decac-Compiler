@@ -497,7 +497,8 @@ literal returns[AbstractExpr tree]
         setLocation($tree, $THIS);
         }
     | NULL {
-            // @Oussama : TODO : Programme avec objets
+        $tree = new Null();
+        setLocation($tree, $NULL);
         }
     ;
 
