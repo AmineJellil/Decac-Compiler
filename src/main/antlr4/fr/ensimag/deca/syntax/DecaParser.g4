@@ -157,11 +157,8 @@ inst returns[AbstractInst tree]
             setLocation($tree, $WHILE);
         }
     | RETURN expr SEMI {
-            if (true) {
-            throw new UnsupportedOperationException("Return statements are not yet implemented");
-            }
             assert($expr.tree != null);
-            $tree = $expr.tree;
+            $tree = new Return($expr.tree);
             setLocation($tree, $RETURN);
         }
     ;
@@ -386,11 +383,14 @@ select_expr returns[AbstractExpr tree]
     | e1=select_expr DOT i=ident {
             assert($e1.tree != null);
             assert($i.tree != null);
-            // @Oussama : TODO : Programme avec objets
+            $tree = new Selection($e1.tree, $i.tree);
+//            setlocation($tree, $DOT);
         }
         (o=OPARENT args=list_expr CPARENT {
             // we matched "e1.i(args)"
             assert($args.tree != null);
+            $tree = new MethodCall($e1.tree, $ident.tree, $args.tree);
+            setLocation($tree, $o);
         }
         | /* epsilon */ {
             // we matched "e.i"
@@ -493,7 +493,8 @@ literal returns[AbstractExpr tree]
         setLocation($tree, $FALSE);
         }
     | THIS {
-            // @Oussama : TODO : Programme avec objets
+        $tree = new This();
+        setLocation($tree, $THIS);
         }
     | NULL {
             // @Oussama : TODO : Programme avec objets
@@ -544,7 +545,7 @@ class_body returns[ListDeclField declFields,ListDeclMethod declMethods]
     $declFields = new ListDeclField();
     $declMethods = new ListDeclMethod();
 }
-    : (m=decl_method {
+    : (m=decl_method[$declMethods] {
         }
       |f = decl_field_set[$declFields]{
       }     
@@ -588,10 +589,12 @@ decl_field[AbstractIdentifier t, Visibility v]  returns [AbstractDeclField tree]
         }
     ;
 
-decl_method
+decl_method[ListDeclMethod l]
 @init {
 }
     : type ident OPARENT params=list_params CPARENT (block {
+            AbstractMethodBody methodBody = new MethodBody($block.decls, $block.insts);
+            $l.add(new DeclMethod($type.tree, $ident.tree, $params.tree, methodBody));
         }
       | ASM OPARENT code=multi_line_string CPARENT SEMI {
         }
@@ -599,11 +602,17 @@ decl_method
         }
     ;
 
-list_params
-    : (p1=param {
-        } (COMMA p2=param {
+list_params returns[ListDeclParam tree]
+@init   {
+    $tree = new ListDeclParam();
         }
-      )*)?
+    : (p1=param {
+        $tree.add($p1.tree);
+        }
+       (COMMA p2=param {
+       $tree.add($p2.tree);
+        }
+       )* )?
     ;
     
 multi_line_string returns[String text, Location location]
@@ -617,7 +626,8 @@ multi_line_string returns[String text, Location location]
         }
     ;
 
-param
+param returns[AbstractDeclParam tree]
     : type ident {
+        $tree = new DeclParam($type.tree, $ident.tree);
         }
     ;
