@@ -156,7 +156,7 @@ public class DeclClass extends AbstractDeclClass {
         compiler.addLabel(initClassLabel);
         this.declFields.codeGenListDeclField(compiler);
         // code.Classe.Method
-        this.declMethods.codeGenListDeclMethod(compiler);
+        this.declMethods.codeGenListDeclMethod(compiler,className);
     }
 
     @Override

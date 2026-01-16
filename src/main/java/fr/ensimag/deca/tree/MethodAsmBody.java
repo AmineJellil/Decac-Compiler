@@ -8,6 +8,8 @@ import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.context.Type;
+import fr.ensimag.deca.tools.SymbolTable.Symbol;
+import fr.ensimag.ima.pseudocode.InlinePortion;
 
 
 public class MethodAsmBody extends AbstractMethodBody {
@@ -26,8 +28,10 @@ public class MethodAsmBody extends AbstractMethodBody {
     }
 
     @Override
-    protected void codeGenMethodBody(DecacCompiler compiler) {
-        throw new UnsupportedOperationException("not yet implemented");
+    protected  void codeGenMethodBody(DecacCompiler compiler,Symbol className, Symbol methodNameSm, boolean isVoid) {
+        //throw new UnsupportedOperationException("not yet implemented");
+        String asm = asmCode.getValue(); 
+        compiler.add(new InlinePortion(asm));
     }
 
     @Override

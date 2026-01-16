@@ -132,15 +132,18 @@ public class DeclMethod extends AbstractDeclMethod {
     }
 
     @Override
-    protected void codeGenDeclMethod(DecacCompiler compiler) {
+    protected void codeGenDeclMethod(DecacCompiler compiler, Symbol className) {
         // throw new UnsupportedOperationException("not yet implemented");
-        SymbolTable.Symbol methodName = this.methodName.getName();
+        SymbolTable.Symbol methodNameSm = this.methodName.getName();
+        Label methodLabel = new Label("code." + className + "." + methodNameSm);
         // code.Classe.Method
         // TSTO #d1
         // BOV pile_pleine
-        Label methodLabel = this.methodName.getMethodDefinition().getLabel();
+        //Label methodLabel = this.methodName.getMethodDefinition().getLabel();
+        this.methodName.getMethodDefinition().setLabel(methodLabel);
         compiler.addLabel(methodLabel);
-        this.body.codeGenMethodBody(compiler);
+        boolean isVoid = this.type.getType().isVoid();
+        this.body.codeGenMethodBody(compiler, className,methodNameSm,isVoid);
 
 
     }
