@@ -50,7 +50,7 @@ public class Return extends AbstractInst {
     protected void codeGenInst(DecacCompiler compiler) {
         //throw new UnsupportedOperationException("not yet implemented");
         expression.codeGenExpr(compiler, Register.R0);
-        compiler.addInstruction(new BRA(new Label("fin.")));
+        compiler.addInstruction(new BRA(compiler.getCurrentMethodEndLabel()));
     }
 
     @Override

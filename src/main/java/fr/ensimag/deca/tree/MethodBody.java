@@ -46,6 +46,8 @@ public class MethodBody extends AbstractMethodBody {
     @Override
     protected void codeGenMethodBody(DecacCompiler compiler,Symbol className, Symbol methodNameSm, boolean isVoid) {
         // throw new UnsupportedOperationException("not yet implemented");
+        Label endLabel = new Label("fin." + className.getName() + "." + methodNameSm.getName());
+        compiler.setCurrentMethodEndLabel(endLabel);
         int nbLocalvars = declVariables.size();
         int stackSize = nbLocalvars + 10; //tmp
         compiler.addInstruction(new TSTO(stackSize));
@@ -63,7 +65,6 @@ public class MethodBody extends AbstractMethodBody {
             compiler.addInstruction(new WNL());
             compiler.addInstruction(new ERROR());
         }
-        Label endLabel = new Label("fin." + className + "." + methodNameSm);
         compiler.addLabel(endLabel);
         if (nbLocalvars > 0) {
             compiler.addInstruction(new SUBSP(nbLocalvars));

@@ -80,6 +80,12 @@ public class DecacCompiler {
     public RegistreGestion getRegistreGestion(){
         return Rg;
     }
+
+    private Label currentMethodEndLabel;
+
+    public void setCurrentMethodEndLabel(Label l) { currentMethodEndLabel = l; }
+    public Label getCurrentMethodEndLabel() { return currentMethodEndLabel; }
+
     /**
      * Source file associated with this compiler instance.
      */
