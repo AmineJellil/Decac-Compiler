@@ -105,9 +105,12 @@ public class DeclClass extends AbstractDeclClass {
         classDef.getMembers().setParent(superclassDef.getMembers());
         classDef.setNumberOfFields(superclassDef.getNumberOfFields());
         classDef.setNumberOfMethods(superclassDef.getNumberOfMethods());
-
         this.declFields.verifyListDeclField(compiler, classDef);
         this.declMethods.verifyListDeclMethod(compiler, classDef);
+        int N1 = parentClass.getClassDefinition().getNumberOfMethods();
+        System.out.println("Nombre de methods pere : " + N1);
+        int N2 = className.getClassDefinition().getNumberOfMethods();
+        System.out.println("Nombre de methods : " + N2);
     }
     
     @Override
@@ -172,7 +175,9 @@ public class DeclClass extends AbstractDeclClass {
         GPRegister R1 = Register.getR(1);
         compiler.addInstruction(new LOAD(parentClass.getClassDefinition().getOperand(), R1));
         int N1 = parentClass.getClassDefinition().getNumberOfMethods();
+        System.out.println("Nombre de methods pere : " + N1);
         int N2 = className.getClassDefinition().getNumberOfMethods();
+        System.out.println("Nombre de methods : " + N2);
         for (int i = 1; i<=N1; i++) {
             compiler.addInstruction(new LOAD(new RegisterOffset( i, R1), R0));
             compiler.addInstruction(new STORE(R0, new RegisterOffset( offset + i, Register.GB)));
