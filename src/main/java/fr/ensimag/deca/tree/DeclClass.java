@@ -1,6 +1,7 @@
 package fr.ensimag.deca.tree;
 import java.io.PrintStream;
 
+import fr.ensimag.ima.pseudocode.instructions.LEA;
 import org.apache.commons.lang.Validate;
 
 import fr.ensimag.deca.DecacCompiler;
@@ -42,7 +43,7 @@ public class DeclClass extends AbstractDeclClass {
         this.declFields = declFields;
         this.declMethods = declMethods;
     }
-
+    
     @Override
     public void decompile(IndentPrintStream s) {
         //s.print("class { ... A FAIRE ... }");
@@ -82,10 +83,10 @@ public class DeclClass extends AbstractDeclClass {
 
         try {
             compiler.environmentType.declare(className.getName(), n_Def);
-
+            
             className.setDefinition(n_Def);
             className.setType(n_Type);
-
+            
         } catch (EnvironmentExp.DoubleDefException e) {
             throw new ContextualError("Erreur contextuele : La classe " + className.getName() + " est deja definie.", className.getLocation());
         }
@@ -158,11 +159,13 @@ public class DeclClass extends AbstractDeclClass {
     protected void codeGenDeclClassVTable(DecacCompiler compiler) {
         compiler.addComment("Construction de la table des methodes de " + className);
         int offset = compiler.getPileGestion().getGb();
-        className.getExpDefinition().setOperand(new RegisterOffset( offset, Register.GB));
+        System.out.println(offset);
+        className.getClassDefinition().setOperand(new RegisterOffset( offset, Register.GB));
         GPRegister R0 = Register.getR(0);
-        compiler.addInstruction(new LOAD(parentClass.getClassDefinition().getOperand(), R0));
+        System.out.println(parentClass.getName());
+        System.out.println(parentClass.getClassDefinition().getOperand());
+        compiler.addInstruction(new LEA(parentClass.getClassDefinition().getOperand(), R0));
         compiler.addInstruction(new STORE(R0, new RegisterOffset( offset, Register.GB)));
-        compiler.getPileGestion().incrementGb(1);
         GPRegister R1 = Register.getR(1);
         compiler.addInstruction(new LOAD(parentClass.getClassDefinition().getOperand(), R1));
         int N1 = parentClass.getClassDefinition().getNumberOfMethods();
@@ -170,11 +173,17 @@ public class DeclClass extends AbstractDeclClass {
         for (int i = 1; i<=N1; i++) {
             compiler.addInstruction(new LOAD(new RegisterOffset( i, R1), R0));
             compiler.addInstruction(new STORE(R0, new RegisterOffset( offset + i, Register.GB)));
-            compiler.getPileGestion().incrementGb(1);
         }
 
         for (AbstractDeclMethod method : declMethods.getList()) {
-            int index = method.getName().getMethodDefinition().getIndex();
+            DeclMethod methode = (DeclMethod) method;
+            int index = methode.getName().getMethodDefinition().getIndex();
+            String nomClasse = className.getName().getName();
+            String nomMethode = methode.getName().getName().getName();
+            String nomLabel = "code." + nomClasse + "." + nomMethode;
+            Label label = new Label(nomLabel);
+            compiler.addInstruction(new LOAD(new LabelOperand(label), R0));
+            compiler.addInstruction(new STORE(R0, new RegisterOffset( offset + index, Register.GB)));
 
         }
     }
