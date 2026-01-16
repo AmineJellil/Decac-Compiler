@@ -63,8 +63,7 @@ public class DeclClass extends AbstractDeclClass {
     @Override
     protected void verifyClass(DecacCompiler compiler) throws ContextualError {
         //throw new UnsupportedOperationException("not yet implemented");
-        TypeDefinition superDef = compiler.environmentType.defOfType(compiler.environmentType.OBJECT.getName());
-        System.out.println(compiler.environmentType.OBJECT.getDefinition().getNumberOfMethods());
+        TypeDefinition superDef = compiler.environmentType.defOfType(parentClass.getName());
 
 
         if (superDef == null) {
