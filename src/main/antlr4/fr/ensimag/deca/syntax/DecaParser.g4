@@ -579,10 +579,13 @@ list_decl_field[ListDeclField l, AbstractIdentifier t, Visibility v]
     ;
 decl_field[AbstractIdentifier t, Visibility v]  returns [AbstractDeclField tree]
     : i=ident {
+        assert($t != null);
+        assert($ident.tree != null);
         AbstractInitialization init = new NoInitialization();
         }
       (EQUALS e=expr {
         init = new Initialization($e.tree);
+        setLocation(init, $EQUALS);
         }
       )? {
         $tree = new DeclField($t,$i.tree,init,$v);
@@ -595,7 +598,10 @@ decl_method[ListDeclMethod l]
 }
     : type ident OPARENT params=list_params CPARENT (block {
             AbstractMethodBody methodBody = new MethodBody($block.decls, $block.insts);
-            $l.add(new DeclMethod($type.tree, $ident.tree, $params.tree, methodBody));
+            setLocation(methodBody, $block.start);
+            AbstractDeclMethod declMethod = new DeclMethod($type.tree, $ident.tree, $params.tree, methodBody);
+            $l.add(declMethod);
+            setLocation(declMethod, $ident.start);
         }
       | ASM OPARENT code=multi_line_string CPARENT SEMI {
         }
@@ -630,5 +636,6 @@ multi_line_string returns[String text, Location location]
 param returns[AbstractDeclParam tree]
     : type ident {
         $tree = new DeclParam($type.tree, $ident.tree);
+        setLocation($tree, $ident.start);
         }
     ;
