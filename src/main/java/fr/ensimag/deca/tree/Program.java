@@ -45,11 +45,16 @@ public class Program extends AbstractProgram {
     public void verifyProgram(DecacCompiler compiler) throws ContextualError {
         LOG.debug("verify program: start");
         // throw new UnsupportedOperationException("not yet implemented");
+        LOG.debug("verify program: passe 1 start");
         this.classes.verifyListClass(compiler);
+        LOG.debug("verify program: passe 1 end");
+        LOG.debug("verify program: passe 2 start");
         this.classes.verifyListClassMembers(compiler);
+ LOG.debug("verify program: passe 2 end");
+        LOG.debug("verify program: passe 3 start");
         this.classes.verifyListClassBody(compiler);
         
-
+ LOG.debug("verify program: passe 3 end");
         //this.classes.verifyListClass(compiler); a faire pour les classes
         this.main.verifyMain(compiler);
         LOG.debug("verify program: end");

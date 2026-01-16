@@ -38,6 +38,26 @@ public class EnvironmentType {
         Symbol stringSymb = compiler.createSymbol("string");
         STRING = new StringType(stringSymb);
         // not added to envTypes, it's not visible for the user.
+
+        Symbol objectSymb = compiler.createSymbol("Object");
+        ClassType objectType = new ClassType(objectSymb, Location.BUILTIN, null);
+        ClassDefinition objectDef = new ClassDefinition(objectType, Location.BUILTIN, null);
+        try {
+            Symbol equalsSymb = compiler.createSymbol("equals");
+            Signature sig = new Signature();
+            sig.add(objectType);   
+            MethodDefinition equalsDef = new MethodDefinition(
+                new BooleanType(booleanSymb),
+                Location.BUILTIN,
+                sig, 
+                0
+            );
+            objectDef.getMembers().declare(equalsSymb, equalsDef);
+            objectDef.setNumberOfMethods(1);
+        }catch(EnvironmentExp.DoubleDefException e){
+
+        }
+        envTypes.put(objectSymb, objectDef);
         
     }
 
