@@ -75,6 +75,8 @@ public class ListDeclClass extends TreeList<AbstractDeclClass> {
         GPRegister R0 = Register.getR(0);
         compiler.addInstruction(new LOAD(new NullOperand(), R0));
         compiler.addInstruction(new STORE(R0, new RegisterOffset(1, Register.GB)));
+        compiler.environmentType.OBJECT.getDefinition().setOperand(new RegisterOffset(1, Register.GB));
+        System.out.println(compiler.environmentType.OBJECT.getDefinition().getOperand());
         Label equalsLabel = new Label("code.Object.equals");
         compiler.addInstruction(new LOAD(new LabelOperand(equalsLabel), R0));
         compiler.addInstruction(new STORE(R0, new RegisterOffset( 2, Register.GB)));

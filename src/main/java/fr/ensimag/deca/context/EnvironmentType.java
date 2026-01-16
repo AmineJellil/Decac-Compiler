@@ -40,12 +40,13 @@ public class EnvironmentType {
         // not added to envTypes, it's not visible for the user.
 
         Symbol objectSymb = compiler.createSymbol("Object");
-        ClassType objectType = new ClassType(objectSymb, Location.BUILTIN, null);
-        ClassDefinition objectDef = new ClassDefinition(objectType, Location.BUILTIN, null);
+        OBJECT = new ClassType(objectSymb, Location.BUILTIN, null);
+        ClassDefinition objectDef = new ClassDefinition(OBJECT, Location.BUILTIN, null);
+        envTypes.put(objectSymb, objectDef);
         try {
             Symbol equalsSymb = compiler.createSymbol("equals");
             Signature sig = new Signature();
-            sig.add(objectType);   
+            sig.add(OBJECT);
             MethodDefinition equalsDef = new MethodDefinition(
                 new BooleanType(booleanSymb),
                 Location.BUILTIN,
@@ -62,6 +63,8 @@ public class EnvironmentType {
     }
 
     private final Map<Symbol, TypeDefinition> envTypes;
+
+    public final ClassType OBJECT;
 
     public TypeDefinition defOfType(Symbol s) {
         return envTypes.get(s);

@@ -1,6 +1,7 @@
 package fr.ensimag.deca.tree;
 import java.io.PrintStream;
 
+import fr.ensimag.ima.pseudocode.instructions.LEA;
 import org.apache.commons.lang.Validate;
 
 import fr.ensimag.deca.DecacCompiler;
@@ -158,9 +159,12 @@ public class DeclClass extends AbstractDeclClass {
     protected void codeGenDeclClassVTable(DecacCompiler compiler) {
         compiler.addComment("Construction de la table des methodes de " + className);
         int offset = compiler.getPileGestion().getGb();
+        System.out.println(offset);
         className.getClassDefinition().setOperand(new RegisterOffset( offset, Register.GB));
         GPRegister R0 = Register.getR(0);
-        compiler.addInstruction(new LOAD(parentClass.getClassDefinition().getOperand(), R0));
+        System.out.println(parentClass.getName());
+        System.out.println(parentClass.getClassDefinition().getOperand());
+        compiler.addInstruction(new LEA(parentClass.getClassDefinition().getOperand(), R0));
         compiler.addInstruction(new STORE(R0, new RegisterOffset( offset, Register.GB)));
         GPRegister R1 = Register.getR(1);
         compiler.addInstruction(new LOAD(parentClass.getClassDefinition().getOperand(), R1));
