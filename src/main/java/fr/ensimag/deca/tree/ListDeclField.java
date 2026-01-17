@@ -3,10 +3,7 @@ package fr.ensimag.deca.tree;
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
-import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.tools.IndentPrintStream;
-import fr.ensimag.ima.pseudocode.*;
-import fr.ensimag.ima.pseudocode.instructions.*;
 
 /**
  * List of class field declarations.
@@ -50,27 +47,11 @@ public class ListDeclField extends TreeList<AbstractDeclField> {
 
     }
 
-    void codeGenListDeclField(DecacCompiler compiler, AbstractIdentifier parentClass) {
+    void codeGenListDeclField(DecacCompiler compiler) {
          // throw new UnsupportedOperationException("not yet implemented");
-
-        // initialisation par zero
-        for (AbstractDeclField df : getList()) {
-            df.codeGenDeclFieldZero(compiler);
-        }
-
-        if(!parentClass.getName().getName().equals("Object")) {
-            DAddr addrObject = new RegisterOffset(-2, Register.LB);
-            compiler.addInstruction(new LOAD(addrObject, Register.getR(1)));
-            compiler.addInstruction(new PUSH(Register.getR(0)));
-            Label parentInitLabel = parentClass.getClassDefinition().getInitClass();
-            compiler.addInstruction(new BSR(new LabelOperand(parentInitLabel))); // appel a init.Super
-            compiler.addInstruction(new SUBSP(1));
-        }
-
         for (AbstractDeclField df : getList()) {
             df.codeGenDeclField(compiler);
         }
-        compiler.addInstruction(new RTS());
     }
 
 }

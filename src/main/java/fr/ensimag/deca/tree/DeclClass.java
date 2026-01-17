@@ -16,9 +16,13 @@ import fr.ensimag.ima.pseudocode.Label;
 import fr.ensimag.ima.pseudocode.LabelOperand;
 import fr.ensimag.ima.pseudocode.Register;
 import fr.ensimag.ima.pseudocode.RegisterOffset;
+import fr.ensimag.ima.pseudocode.instructions.BSR;
 import fr.ensimag.ima.pseudocode.instructions.LEA;
 import fr.ensimag.ima.pseudocode.instructions.LOAD;
+import fr.ensimag.ima.pseudocode.instructions.PUSH;
+import fr.ensimag.ima.pseudocode.instructions.RTS;
 import fr.ensimag.ima.pseudocode.instructions.STORE;
+import fr.ensimag.ima.pseudocode.instructions.SUBSP;
 
 /**
  * Declaration of a class (<code>class name extends parentClass {members}<code>).
@@ -153,7 +157,17 @@ public class DeclClass extends AbstractDeclClass {
         Label initClassLabel = new Label("init." + className);
         this.className.getClassDefinition().setInitLabel(initClassLabel);
         compiler.addLabel(initClassLabel);
-        this.declFields.codeGenListDeclField(compiler, this.parentClass);
+        if (!this.parentClass.getName().getName().equals("Object")){
+            GPRegister r = compiler.getRegistreGestion().getRegistre();
+            compiler.addInstruction(new LOAD(new RegisterOffset(-2, Register.LB), r));
+            compiler.addInstruction(new PUSH(r));
+            compiler.getRegistreGestion().freeRegistre(r);
+            compiler.addInstruction(new BSR(new Label("init." + parentClass.getName().getName())));
+            compiler.addInstruction(new SUBSP(1));
+
+        }
+        this.declFields.codeGenListDeclField(compiler);
+        compiler.addInstruction(new RTS());
         // code.Classe.Method
         this.declMethods.codeGenListDeclMethod(compiler, className);
     }
