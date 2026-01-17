@@ -88,20 +88,20 @@ class Math {
         int t = 0;
         // On approche x par pas de 1 pour trouver l'entier juste en dessous (ou egal)
         if (x >= 0.0) {
-            while ((float)(t + 1) <= x) {
+            while (t + 1 <= x) {
                 t = t + 1;
             }
             // maintenant t <= x < t+1
-            if (x - (float)t >= 0.5) {
+            if (x - t >= 0.5) {
                 return t + 1;
             }
             return t;
         } else {
-            while ((float)(t - 1) >= x) {
+            while (t - 1 >= x) {
                 t = t - 1;
             }
             // maintenant t-1 < x <= t
-            if ((float)t - x >= 0.5) {
+            if (t - x >= 0.5) {
                 return t - 1;
             }
             return t;
@@ -145,7 +145,7 @@ class Math {
         // if (!Double.isFinite(x)) return Double.NaN;
         //x = n*(pi/2) + alpha, alpha dans [-pi/4, pi/4]
         int n = arrondInt(x * DEUX_SUR_PI);
-        float alpha = x - (float)n * PI_2;
+        float alpha = x - n * PI_2;
 
         //Quadrant numéro ...
         int q = n % 4;
@@ -167,7 +167,7 @@ class Math {
         if (i < 0) {i = 0;}
         if (i > 16){i = 16;}
 
-        float base = (float)i * PAS;
+        float base = i * PAS;
         float d = alpha - base; // |d| <= PAS/2=PI/128
 
         //calcul de  sin/cos(alpha) = sin(base+d)
@@ -198,7 +198,7 @@ class Math {
      float cosApprox(float x) {
         // x = n*(pi/2) + alpha, alpha dans [-pi/4, pi/4]
         int n = arrondInt(x * DEUX_SUR_PI);
-        float alpha = x - (float)n * PI_2;
+        float alpha = x - n * PI_2;
 
         // Quadrant numéro ...
         int q = n % 4;
@@ -218,7 +218,7 @@ class Math {
         if (i < 0) {i = 0;}
         if (i > 16) {i = 16;}
 
-        float base = (float)i * PAS;
+        float base = i * PAS;
         float d = alpha - base; // |d| <= PAS/2=PI/64
 
         // calcul de  sin/cos(alpha) = sin(base+d)
@@ -268,7 +268,7 @@ class Math {
         if (i < 0) {i = 0;}
         if (i > 16) {i = 16;}
 
-        float a = (float)i / 16.0;
+        float a = i / 16.0;
         float theta = arctan_tab(i);
 
         // arctan(x) = theta + arctan((x-a)/(1+ax))
