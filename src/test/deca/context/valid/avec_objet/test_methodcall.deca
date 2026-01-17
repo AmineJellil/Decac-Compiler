@@ -1,0 +1,19 @@
+class C {
+	int x;
+	int y=1;
+	float z;
+	int getY() {
+	    return y;
+	}
+	int getX() {
+		return x;
+	}
+    void incrX() {
+	    x = x+1;
+    }
+}
+
+{
+C c = new C();
+println("c.getY() = ", c.getY());
+}

@@ -3,5 +3,6 @@
     Math m = new Math();
     float x;
     x = 0.0;
-    printx(m.sin(x));
+    println(m.asin(1));
+    println(m.sin(x));
 }

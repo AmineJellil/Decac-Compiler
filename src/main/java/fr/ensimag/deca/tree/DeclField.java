@@ -2,6 +2,7 @@ package fr.ensimag.deca.tree;
 
 import java.io.PrintStream;
 
+import fr.ensimag.ima.pseudocode.*;
 import org.apache.commons.lang.Validate;
 
 import fr.ensimag.deca.DecacCompiler;
@@ -11,10 +12,6 @@ import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.context.FieldDefinition;
 import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.tools.IndentPrintStream;
-import fr.ensimag.ima.pseudocode.DAddr;
-import fr.ensimag.ima.pseudocode.GPRegister;
-import fr.ensimag.ima.pseudocode.Register;
-import fr.ensimag.ima.pseudocode.RegisterOffset;
 import fr.ensimag.ima.pseudocode.instructions.LOAD;
 import fr.ensimag.ima.pseudocode.instructions.STORE;
 
@@ -125,13 +122,10 @@ public class DeclField extends AbstractDeclField {
         if(initialization.isInitialization()) {
             FieldDefinition fieldDefinition = fieldName.getFieldDefinition();
             int index = fieldDefinition.getIndex();
-            DAddr addrObject = new RegisterOffset(-2, Register.LB);
-            DAddr addr = new RegisterOffset(index, Register.getR(1));
-            compiler.addInstruction(new LOAD(addrObject, Register.getR(1)));
-            fieldDefinition.setOperand(addr);
             GPRegister r = compiler.getRegistreGestion().getRegistre();
-
             initialization.codeGenInitialization(compiler, r);
+            compiler.addInstruction(new LOAD(new RegisterOffset(-2, Register.LB), Register.R1));
+            DAddr addr = new RegisterOffset(index, Register.R1);
             compiler.addInstruction(new STORE(r, addr));
 
             compiler.getRegistreGestion().freeRegistre(r);
@@ -150,7 +144,12 @@ public class DeclField extends AbstractDeclField {
         fieldDefinition.setOperand(addr);
 
         GPRegister r = Register.getR(0);
-        compiler.addInstruction(new LOAD(0, r)); // init avec un zero
+        if (fieldName.getType().isFloat()) {
+            compiler.addInstruction(new LOAD(new ImmediateFloat(0.0f), Register.getR(0)));
+        } else {
+            // Pour int, boolean et objets (null)
+            compiler.addInstruction(new LOAD(new ImmediateInteger(0), Register.getR(0)));
+        }
         compiler.addInstruction(new STORE(r, addr));
 
     }

@@ -16,9 +16,13 @@ import fr.ensimag.ima.pseudocode.Label;
 import fr.ensimag.ima.pseudocode.LabelOperand;
 import fr.ensimag.ima.pseudocode.Register;
 import fr.ensimag.ima.pseudocode.RegisterOffset;
+import fr.ensimag.ima.pseudocode.instructions.BSR;
 import fr.ensimag.ima.pseudocode.instructions.LEA;
 import fr.ensimag.ima.pseudocode.instructions.LOAD;
+import fr.ensimag.ima.pseudocode.instructions.PUSH;
+import fr.ensimag.ima.pseudocode.instructions.RTS;
 import fr.ensimag.ima.pseudocode.instructions.STORE;
+import fr.ensimag.ima.pseudocode.instructions.SUBSP;
 
 /**
  * Declaration of a class (<code>class name extends parentClass {members}<code>).
@@ -106,9 +110,9 @@ public class DeclClass extends AbstractDeclClass {
         this.declFields.verifyListDeclField(compiler, classDef);
         this.declMethods.verifyListDeclMethod(compiler, classDef);
         int N1 = parentClass.getClassDefinition().getNumberOfMethods();
-        System.out.println("Nombre de methods pere : " + N1);
+        //System.out.println("Nombre de methods pere : " + N1);
         int N2 = className.getClassDefinition().getNumberOfMethods();
-        System.out.println("Nombre de methods : " + N2);
+        //System.out.println("Nombre de methods : " + N2);
     }
     
     @Override
@@ -153,7 +157,18 @@ public class DeclClass extends AbstractDeclClass {
         Label initClassLabel = new Label("init." + className);
         this.className.getClassDefinition().setInitLabel(initClassLabel);
         compiler.addLabel(initClassLabel);
-        this.declFields.codeGenListDeclField(compiler, this.parentClass);
+        this.declFields.codeGenListDeclFieldZero(compiler);
+        if (!this.parentClass.getName().getName().equals("Object")){
+            GPRegister r = compiler.getRegistreGestion().getRegistre();
+            compiler.addInstruction(new LOAD(new RegisterOffset(-2, Register.LB), r));
+            compiler.addInstruction(new PUSH(r));
+            compiler.getRegistreGestion().freeRegistre(r);
+            compiler.addInstruction(new BSR(new Label("init." + parentClass.getName().getName())));
+            compiler.addInstruction(new SUBSP(1));
+
+        }
+        this.declFields.codeGenListDeclField(compiler);
+        compiler.addInstruction(new RTS());
         // code.Classe.Method
         this.declMethods.codeGenListDeclMethod(compiler, className);
     }
@@ -162,20 +177,20 @@ public class DeclClass extends AbstractDeclClass {
     protected void codeGenDeclClassVTable(DecacCompiler compiler) {
         compiler.addComment("Construction de la table des methodes de " + className.getName());
         int offset = compiler.getPileGestion().getGb();
-        System.out.println(offset);
+        //System.out.println(offset);
         className.getClassDefinition().setOperand(new RegisterOffset( offset, Register.GB));
         GPRegister R0 = Register.getR(0);
-        System.out.println(parentClass.getName());
-        System.out.println(parentClass.getClassDefinition().getOperand());
-        System.out.println(((ClassDefinition)compiler.environmentType.defOfType(parentClass.getName())).getOperand());
+        //System.out.println(parentClass.getName());
+        //System.out.println(parentClass.getClassDefinition().getOperand());
+        //System.out.println(((ClassDefinition)compiler.environmentType.defOfType(parentClass.getName())).getOperand());
         compiler.addInstruction(new LEA(parentClass.getClassDefinition().getOperand(), R0));
         compiler.addInstruction(new STORE(R0, new RegisterOffset( offset, Register.GB)));
         GPRegister R1 = Register.getR(1);
         compiler.addInstruction(new LEA(parentClass.getClassDefinition().getOperand(), R1));
         int N1 = parentClass.getClassDefinition().getNumberOfMethods();
-        System.out.println("Nombre de methods pere : " + N1);
+        //System.out.println("Nombre de methods pere : " + N1);
         int N2 = className.getClassDefinition().getNumberOfMethods();
-        System.out.println("Nombre de methods : " + N2);
+        //System.out.println("Nombre de methods : " + N2);
         for (int i = 1; i<=N1; i++) {
             compiler.addInstruction(new LOAD(new RegisterOffset( i, R1), R0));
             compiler.addInstruction(new STORE(R0, new RegisterOffset( offset + i, Register.GB)));

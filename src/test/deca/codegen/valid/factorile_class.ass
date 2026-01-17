@@ -1,5 +1,9 @@
 ; Debut du programme principal
 	TSTO #14	; taille maximale de la pile
+<<<<<<< HEAD
+=======
+	BOV pile_pleine
+>>>>>>> 448954aae0c3b1ff153c66b0ac8cf35a3de648b6
 	ADDSP #10	; variables globales
 ; Construction des tables des methodes
 ; Construction de la table des methodes de Object
@@ -28,6 +32,10 @@
 ; Code du programme principal
 ; Variables declarations:
 	NEW #2, R2
+<<<<<<< HEAD
+=======
+	BOV tas_plein
+>>>>>>> 448954aae0c3b1ff153c66b0ac8cf35a3de648b6
 	LEA 7(GB), R0
 	STORE R0, 0(R2)
 	PUSH R2
@@ -35,24 +43,43 @@
 	POP R2
 	STORE R2, 3(GB)
 ; Beginning of main instructions:
+<<<<<<< HEAD
 	LOAD 3(GB), R2
 	PUSH R2	; empilement de l'objet
+=======
+	ADDSP #1
+	LOAD 3(GB), R2
+	STORE R2, 0(SP)	; empilement de l'objet
+>>>>>>> 448954aae0c3b1ff153c66b0ac8cf35a3de648b6
 	CMP #null, R2	; test si l'objet n'est pas null
 	BEQ deref_null	; saut vers erreur déréférencement null
 	LOAD 0(SP), R2	; adresse de l'objet
 	LOAD 0(R2), R2	; accès à la VTable
 	LOAD 2(R2), R2	; accès à la méthode
+<<<<<<< HEAD
 	BSR 0(R2)
 	SUBSP #1
 	LOAD R0, R2
 	LOAD 3(GB), R2
 	PUSH R2	; empilement de l'objet
+=======
+	BSR R2
+	SUBSP #1
+	LOAD R0, R2
+	ADDSP #1
+	LOAD 3(GB), R2
+	STORE R2, 0(SP)	; empilement de l'objet
+>>>>>>> 448954aae0c3b1ff153c66b0ac8cf35a3de648b6
 	CMP #null, R2	; test si l'objet n'est pas null
 	BEQ deref_null	; saut vers erreur déréférencement null
 	LOAD 0(SP), R2	; adresse de l'objet
 	LOAD 0(R2), R2	; accès à la VTable
 	LOAD 3(R2), R2	; accès à la méthode
+<<<<<<< HEAD
 	BSR 0(R2)
+=======
+	BSR R2
+>>>>>>> 448954aae0c3b1ff153c66b0ac8cf35a3de648b6
 	SUBSP #1
 	LOAD R0, R2
 	HALT
@@ -75,9 +102,17 @@ code.Prog.entree:
 	ADDSP #1
 	WSTR "Bienvenue, entrer un nombre entre 1 et 100 : "
 	RINT
+<<<<<<< HEAD
 	LOAD R1, R2
 	STORE R2, 3(GB)
 	LOAD 3(GB), R2
+=======
+	BOV io_error
+	LOAD R1, R2
+	STORE R2, 3(LB)
+	LOAD 3(LB), R2
+	LOAD -2(LB), R1
+>>>>>>> 448954aae0c3b1ff153c66b0ac8cf35a3de648b6
 	STORE R2, 1(R1)
 fin.Prog.entree:
 	SUBSP #1
@@ -88,8 +123,13 @@ fin.Prog.entree:
 ; --------------------------------------------------
 ; ---------------- Initialisation des champs de Fact
 init.Fact:
+<<<<<<< HEAD
 	LOAD -2(LB), R1
 	PUSH R0
+=======
+	LOAD -2(LB), R2
+	PUSH R2
+>>>>>>> 448954aae0c3b1ff153c66b0ac8cf35a3de648b6
 	BSR init.Prog
 	SUBSP #1
 	RTS
@@ -101,7 +141,12 @@ code.Fact.calcul:
 	PUSH R4
 	PUSH R5
 	ADDSP #2
+<<<<<<< HEAD
 	LOAD 1(R1), R2
+=======
+	LOAD -2(LB), R3
+	LOAD 1(R3), R2
+>>>>>>> 448954aae0c3b1ff153c66b0ac8cf35a3de648b6
 	LOAD #0, R3
 	CMP R3, R2
 	BGT lable7_Vrai
@@ -112,7 +157,12 @@ lable7_Vrai:
 lable8_Fin:
 	CMP #0, R2
 	BEQ lable5_Faux
+<<<<<<< HEAD
 	LOAD 1(R1), R2
+=======
+	LOAD -2(LB), R3
+	LOAD 1(R3), R2
+>>>>>>> 448954aae0c3b1ff153c66b0ac8cf35a3de648b6
 	LOAD #100, R3
 	CMP R3, R2
 	BLE lable9_Vrai
@@ -138,7 +188,12 @@ lable4_Fin:
 	CMP #0, R2
 	BEQ lable1_if_else
 	WSTR "Votre entier '"
+<<<<<<< HEAD
 	LOAD 1(R1), R3
+=======
+	LOAD -2(LB), R4
+	LOAD 1(R4), R3
+>>>>>>> 448954aae0c3b1ff153c66b0ac8cf35a3de648b6
 	LOAD R3, R1
 	WINT
 	WSTR "' n'est pas accepte. Au revoir!"
@@ -146,12 +201,22 @@ lable4_Fin:
 	BRA lable2_if_end
 lable1_if_else:
 	LOAD #1, R3
+<<<<<<< HEAD
 	STORE R3, 4(GB)
 	LOAD #0, R3
 	STORE R3, 3(GB)
 lable11_while_cond:
 	LOAD 3(GB), R3
 	LOAD 1(R1), R4
+=======
+	STORE R3, 4(LB)
+	LOAD #0, R3
+	STORE R3, 3(LB)
+lable11_while_cond:
+	LOAD 3(LB), R3
+	LOAD -2(LB), R5
+	LOAD 1(R5), R4
+>>>>>>> 448954aae0c3b1ff153c66b0ac8cf35a3de648b6
 	CMP R4, R3
 	BLT lable13_Vrai
 	LOAD #0, R3
@@ -161,6 +226,7 @@ lable13_Vrai:
 lable14_Fin:
 	CMP #0, R3
 	BEQ lable12_while_end
+<<<<<<< HEAD
 	LOAD 4(GB), R3
 	LOAD 3(GB), R4
 	PUSH R4
@@ -181,6 +247,26 @@ lable12_while_end:
 	WINT
 	WSTR "! = "
 	LOAD 4(GB), R3
+=======
+	LOAD 4(LB), R3
+	LOAD 3(LB), R4
+	LOAD #1, R5
+	ADD R5, R4
+	MUL R4, R3
+	STORE R3, 4(LB)
+	LOAD 3(LB), R3
+	LOAD #1, R4
+	ADD R4, R3
+	STORE R3, 3(LB)
+	BRA lable11_while_cond
+lable12_while_end:
+	LOAD -2(LB), R4
+	LOAD 1(R4), R3
+	LOAD R3, R1
+	WINT
+	WSTR "! = "
+	LOAD 4(LB), R3
+>>>>>>> 448954aae0c3b1ff153c66b0ac8cf35a3de648b6
 	LOAD R3, R1
 	WINT
 	WNL
@@ -194,6 +280,25 @@ fin.Fact.calcul:
 	RTS
 ; end main program
 ; Messages d'erreurs
+<<<<<<< HEAD
+=======
+tas_plein:
+	WSTR "Erreur : allocation impossible, tas plein"
+	WNL
+	ERROR
+pile_pleine:
+	WSTR "Erreur : pile pleine"
+	WNL
+	ERROR
+division_zero:
+	WSTR "Erreur : division zero"
+	WNL
+	ERROR
+overflow_error:
+	WSTR "Erreur : débordement arithmétique sur les flottants"
+	WNL
+	ERROR
+>>>>>>> 448954aae0c3b1ff153c66b0ac8cf35a3de648b6
 io_error:
 	WSTR "Erreur : lecture (valeur entrée pas dans le type attendu)"
 	WNL
