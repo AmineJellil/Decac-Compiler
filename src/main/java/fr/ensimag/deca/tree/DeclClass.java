@@ -1,7 +1,6 @@
 package fr.ensimag.deca.tree;
 import java.io.PrintStream;
 
-import fr.ensimag.ima.pseudocode.instructions.LEA;
 import org.apache.commons.lang.Validate;
 
 import fr.ensimag.deca.DecacCompiler;
@@ -15,9 +14,9 @@ import fr.ensimag.deca.tools.SymbolTable;
 import fr.ensimag.ima.pseudocode.GPRegister;
 import fr.ensimag.ima.pseudocode.Label;
 import fr.ensimag.ima.pseudocode.LabelOperand;
-import fr.ensimag.ima.pseudocode.NullOperand;
 import fr.ensimag.ima.pseudocode.Register;
 import fr.ensimag.ima.pseudocode.RegisterOffset;
+import fr.ensimag.ima.pseudocode.instructions.LEA;
 import fr.ensimag.ima.pseudocode.instructions.LOAD;
 import fr.ensimag.ima.pseudocode.instructions.STORE;
 
@@ -161,7 +160,7 @@ public class DeclClass extends AbstractDeclClass {
 
     @Override
     protected void codeGenDeclClassVTable(DecacCompiler compiler) {
-        compiler.addComment("Construction de la table des methodes de " + className);
+        compiler.addComment("Construction de la table des methodes de " + className.getName());
         int offset = compiler.getPileGestion().getGb();
         System.out.println(offset);
         className.getClassDefinition().setOperand(new RegisterOffset( offset, Register.GB));
@@ -172,7 +171,7 @@ public class DeclClass extends AbstractDeclClass {
         compiler.addInstruction(new LEA(parentClass.getClassDefinition().getOperand(), R0));
         compiler.addInstruction(new STORE(R0, new RegisterOffset( offset, Register.GB)));
         GPRegister R1 = Register.getR(1);
-        compiler.addInstruction(new LOAD(parentClass.getClassDefinition().getOperand(), R1));
+        compiler.addInstruction(new LEA(parentClass.getClassDefinition().getOperand(), R1));
         int N1 = parentClass.getClassDefinition().getNumberOfMethods();
         System.out.println("Nombre de methods pere : " + N1);
         int N2 = className.getClassDefinition().getNumberOfMethods();
@@ -194,5 +193,6 @@ public class DeclClass extends AbstractDeclClass {
             compiler.addInstruction(new STORE(R0, new RegisterOffset( offset + index, Register.GB)));
 
         }
+        compiler.getPileGestion().incrementGb(1 + N2);
     }
 }
