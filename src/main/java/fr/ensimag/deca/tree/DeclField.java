@@ -121,24 +121,42 @@ public class DeclField extends AbstractDeclField {
     @Override
     protected void codeGenDeclField(DecacCompiler compiler) {
         // throw new UnsupportedOperationException("not yet implemented");
+
+        if(initialization.isInitialization()) {
+            FieldDefinition fieldDefinition = fieldName.getFieldDefinition();
+            int index = fieldDefinition.getIndex();
+            DAddr addrObject = new RegisterOffset(-2, Register.LB);
+            DAddr addr = new RegisterOffset(index, Register.getR(1));
+            compiler.addInstruction(new LOAD(addrObject, Register.getR(1)));
+            fieldDefinition.setOperand(addr);
+            GPRegister r = compiler.getRegistreGestion().getRegistre();
+
+            initialization.codeGenInitialization(compiler, r);
+            compiler.addInstruction(new STORE(r, addr));
+
+            compiler.getRegistreGestion().freeRegistre(r);
+        }
+
+    }
+
+    @Override
+    protected void codeGenDeclFieldZero(DecacCompiler compiler) {
+        // throw new UnsupportedOperationException("not yet implemented");
         FieldDefinition fieldDefinition = fieldName.getFieldDefinition();
         int index = fieldDefinition.getIndex();
         DAddr addrObject = new RegisterOffset(-2, Register.LB);
         DAddr addr = new RegisterOffset(index, Register.getR(1));
         compiler.addInstruction(new LOAD(addrObject, Register.getR(1)));
+        fieldDefinition.setOperand(addr);
 
-        if (initialization.isInitialization()) {
-            GPRegister r = compiler.getRegistreGestion().getRegistre();
-            initialization.codeGenInitialization(compiler, r);
-            compiler.addInstruction(new STORE(r, addr));
-            compiler.getRegistreGestion().freeRegistre(r);
+        GPRegister r = Register.getR(0);
+        if (fieldName.getType().isFloat()) {
+            compiler.addInstruction(new LOAD(new ImmediateFloat(0.0f), Register.getR(0)));
+        } else {
+            // Pour int, boolean et objets (null)
+            compiler.addInstruction(new LOAD(new ImmediateInteger(0), Register.getR(0)));
         }
-
-        else {
-            GPRegister r = Register.getR(0);
-            compiler.addInstruction(new LOAD(0, r)); // init avec un zero
-            compiler.addInstruction(new STORE(r, addr));
-        }
+        compiler.addInstruction(new STORE(r, addr));
 
     }
 }

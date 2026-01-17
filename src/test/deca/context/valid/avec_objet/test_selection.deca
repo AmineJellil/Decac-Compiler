@@ -1,22 +1,38 @@
 class C {
 	int x;
 	int y=1;
+	float z;
+	int getY() {
+	    return y;
+	}
 	int getX() {
 		return x;
 	}
-void incrX() {
-	x = x+1;
+    void incrX() {
+	    x = x+1;
+    }
 }
+
+class E extends C {
+    float z = 3;
 }
+
 
 {
 C c, d;
-
+E e;
 c = new C();
 d = new C();
-println(c.y, d.y);
+e = new E();
+//println(e.getX());
+println(c.y, d.y, e.y);
 c.y = 2;
-println(c.y, d.y);
+println(c.y, d.y, e.y);
 d.y = 2;
-println(c.y, d.y);
+println(c.y, d.y, e.y);
+e.y = 2;
+println(c.y, d.y, e.y);
+
+println("Test meme nom type diff");
+println(c.z, e.z);
 }
