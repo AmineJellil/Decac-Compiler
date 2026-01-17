@@ -27,5 +27,7 @@ public abstract class AbstractDeclField extends Tree {
     
     protected abstract void codeGenDeclField(DecacCompiler compiler);
 
-    protected abstract void verifyDeclFieldBody(DecacCompiler compiler, ClassDefinition currentClass)throws ContextualError;
+    protected abstract void codeGenDeclFieldZero(DecacCompiler compiler);
+
+    protected abstract void verifyDeclFieldBody(DecacCompiler compiler, ClassDefinition currentClass) throws ContextualError;
 }
