@@ -141,7 +141,8 @@ public class MethodCall extends AbstractExpr {
         int index = methodName.getMethodDefinition().getIndex();
         compiler.addInstruction(new LOAD(new RegisterOffset(index, reg), reg), "accès à la méthode");
         pg.add(2);
-        compiler.addInstruction(new BSR(new RegisterOffset(0, reg)));
+        //compiler.addInstruction(new BSR(new RegisterOffset(0, reg)));
+        compiler.addInstruction(new BSR(reg));
         pg.sub(2);
         compiler.addInstruction(new SUBSP(new ImmediateInteger(taille)));
         for (int i = 0; i < taille; i++) {

@@ -39,7 +39,7 @@
 	LOAD 0(SP), R2	; adresse de l'objet
 	LOAD 0(R2), R2	; accès à la VTable
 	LOAD 2(R2), R2	; accès à la méthode
-	BSR 0(R2)
+	BSR R2
 	SUBSP #1
 	LOAD R0, R2
 	LOAD R2, R1
@@ -58,11 +58,14 @@ init.C:
 	LOAD #0, R0
 	STORE R0, 1(R1)
 	LOAD -2(LB), R1
+	LOAD #0, R0
+	STORE R0, 2(R1)
+	LOAD -2(LB), R1
+	LOAD #0x0.0p0, R0
+	STORE R0, 3(R1)
+	LOAD -2(LB), R1
 	LOAD #1, R2
 	STORE R2, 2(R1)
-	LOAD -2(LB), R1
-	LOAD #0, R0
-	STORE R0, 3(R1)
 	RTS
 code.C.getY:
 	TSTO #1	; taille maximale de la pile
