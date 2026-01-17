@@ -12,14 +12,7 @@ import fr.ensimag.ima.pseudocode.Label;
 import fr.ensimag.ima.pseudocode.NullOperand;
 import fr.ensimag.ima.pseudocode.Register;
 import fr.ensimag.ima.pseudocode.RegisterOffset;
-import fr.ensimag.ima.pseudocode.instructions.BEQ;
-import fr.ensimag.ima.pseudocode.instructions.BOV;
-import fr.ensimag.ima.pseudocode.instructions.BSR;
-import fr.ensimag.ima.pseudocode.instructions.CMP;
-import fr.ensimag.ima.pseudocode.instructions.LOAD;
-import fr.ensimag.ima.pseudocode.instructions.PUSH;
-import fr.ensimag.ima.pseudocode.instructions.SUBSP;
-import fr.ensimag.ima.pseudocode.instructions.TSTO;
+import fr.ensimag.ima.pseudocode.instructions.*;
 
 import org.apache.commons.lang.Validate;
 import fr.ensimag.deca.context.ClassType;
@@ -124,19 +117,24 @@ public class MethodCall extends AbstractExpr {
     public void codeGenExpr(DecacCompiler compiler, GPRegister reg){
         //throw new UnsupportedOperationException("not yet implemented");
         int taille = 1 + arguments.size();
+        compiler.addInstruction(new ADDSP(new ImmediateInteger(taille))); // test
         PileGestion pg = compiler.getPileGestion();
         instance.codeGenExpr(compiler, reg);
-        compiler.addInstruction(new PUSH(reg), "empilement de l'objet");
+        // compiler.addInstruction(new PUSH(reg), "empilement de l'objet");
+        compiler.addInstruction(new STORE(reg, new RegisterOffset(0, Register.SP)), "empilement de l'objet");
         pg.pushpile();
         compiler.addInstruction(new CMP(new NullOperand(), reg), "test si l'objet n'est pas null");
         compiler.addInstruction(new BEQ(new Label("deref_null")), "saut vers erreur déréférencement null");
-        
+        int spIndex = 1;
         for(AbstractExpr arg: arguments.getList()) {
             arg.codeGenExpr(compiler, reg);
-            compiler.addInstruction(new PUSH(reg), "empilement d'un argument");
+            // compiler.addInstruction(new PUSH(reg), "empilement d'un argument");
+            compiler.addInstruction(new STORE(reg, new RegisterOffset(-spIndex, Register.SP)), "empilement d'un argument");
             pg.pushpile();
+            spIndex++;
         }
-        compiler.addInstruction(new LOAD(new RegisterOffset(arguments.size(), Register.SP), reg), "adresse de l'objet");
+        // compiler.addInstruction(new LOAD(new RegisterOffset(arguments.size(), Register.SP), reg), "adresse de l'objet");
+        compiler.addInstruction(new LOAD(new RegisterOffset(0, Register.SP), reg), "adresse de l'objet");
         compiler.addInstruction(new LOAD(new RegisterOffset(0, reg), reg), "accès à la VTable");
         int index = methodName.getMethodDefinition().getIndex();
         compiler.addInstruction(new LOAD(new RegisterOffset(index, reg), reg), "accès à la méthode");

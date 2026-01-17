@@ -1,6 +1,11 @@
 class A {
     protected int x;
     int getX() {
+        println("avant this.x = ", this.x);
+        println("avant x = ", x);
+        this.x = this.x + 1;
+        println("apres this.x = ", this.x);
+        println("apres x = ", x);
         return x;
     }
 
