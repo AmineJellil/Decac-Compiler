@@ -16,5 +16,5 @@ d = new C();
 e = new E();
 
 println("Test meme nom type diff");
-println("c.z = ", c.z, "e.z = ", e.z);
+println("c.z = ", c.x, "e.z = ", e.z);
 }

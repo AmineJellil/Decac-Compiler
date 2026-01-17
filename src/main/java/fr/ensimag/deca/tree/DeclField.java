@@ -122,13 +122,10 @@ public class DeclField extends AbstractDeclField {
         if(initialization.isInitialization()) {
             FieldDefinition fieldDefinition = fieldName.getFieldDefinition();
             int index = fieldDefinition.getIndex();
-            DAddr addrObject = new RegisterOffset(-2, Register.LB);
-            DAddr addr = new RegisterOffset(index, Register.getR(1));
-            compiler.addInstruction(new LOAD(addrObject, Register.getR(1)));
-            fieldDefinition.setOperand(addr);
             GPRegister r = compiler.getRegistreGestion().getRegistre();
-
             initialization.codeGenInitialization(compiler, r);
+            compiler.addInstruction(new LOAD(new RegisterOffset(-2, Register.LB), Register.R1));
+            DAddr addr = new RegisterOffset(index, Register.R1);
             compiler.addInstruction(new STORE(r, addr));
 
             compiler.getRegistreGestion().freeRegistre(r);
