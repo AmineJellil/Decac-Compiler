@@ -28,7 +28,7 @@ import fr.ensimag.deca.context.MethodDefinition;
 import fr.ensimag.deca.context.Signature;
 import java.util.Iterator;
 import java.io.PrintStream;
-
+import fr.ensimag.deca.codegen.PileGestion;
 /**
  * Method Call
  *
@@ -124,26 +124,30 @@ public class MethodCall extends AbstractExpr {
     public void codeGenExpr(DecacCompiler compiler, GPRegister reg){
         //throw new UnsupportedOperationException("not yet implemented");
         int taille = 1 + arguments.size();
-        compiler.addInstruction(new TSTO(new ImmediateInteger(taille)), "taille maximale de la pile");
-        if (!compiler.getCompilerOptions().getNoCheck()){
-            compiler.addInstruction(new BOV(new Label("pile_pleine")));
-        }
+        PileGestion pg = compiler.getPileGestion();
         instance.codeGenExpr(compiler, reg);
         compiler.addInstruction(new PUSH(reg), "empilement de l'objet");
+        pg.pushpile();
         compiler.addInstruction(new CMP(new NullOperand(), reg), "test si l'objet n'est pas null");
         compiler.addInstruction(new BEQ(new Label("deref_null")), "saut vers erreur déréférencement null");
         
         for(AbstractExpr arg: arguments.getList()) {
             arg.codeGenExpr(compiler, reg);
             compiler.addInstruction(new PUSH(reg), "empilement d'un argument");
+            pg.pushpile();
         }
         compiler.addInstruction(new LOAD(new RegisterOffset(arguments.size(), Register.SP), reg), "adresse de l'objet");
         compiler.addInstruction(new LOAD(new RegisterOffset(0, reg), reg), "accès à la VTable");
         int index = methodName.getMethodDefinition().getIndex();
         compiler.addInstruction(new LOAD(new RegisterOffset(index, reg), reg), "accès à la méthode");
+        pg.add(2);
         compiler.addInstruction(new BSR(new RegisterOffset(0, reg)));
-        compiler.addInstruction(new SUBSP(new ImmediateInteger(1 + arguments.size())));
-        
+        pg.sub(2);
+        compiler.addInstruction(new SUBSP(new ImmediateInteger(taille)));
+        for (int i = 0; i < taille; i++) {
+            pg.poppile();
+        }
+            
         if (!reg.equals(Register.R0)){
             compiler.addInstruction(new LOAD(Register.R0, reg));
         }

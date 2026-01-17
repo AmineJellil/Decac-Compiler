@@ -33,4 +33,12 @@ public final class PileGestion{
         gbOffset += n;
     }
 
+    public void add(int n) {
+        cur += n;
+        if (cur > max) max = cur;
+    }
+    public void sub(int n) {
+        cur -= n;
+    }
+
 }
