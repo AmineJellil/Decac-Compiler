@@ -44,11 +44,13 @@ public class ListDeclVar extends TreeList<AbstractDeclVar> {
     }
 
     void codeGenListDeclVar(DecacCompiler compiler) {
+        int offset = 2;
         int gb = 1;
         for (AbstractDeclVar dv : getList()) {
-            dv.codeGenDeclVar(compiler, gb);
+            dv.codeGenDeclVar(compiler, offset + gb);
             gb++;
         }
+        // compiler.getPileGestion().incrementGb(gb);
     }
 
 }
