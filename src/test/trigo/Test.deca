@@ -2,6 +2,7 @@
 {
     Math m = new Math();
     float x;
-    x = 1;
-    println(m.asin(x));
+    x = 0.0;
+    println(m.asin(1));
+    println(m.sin(x));
 }

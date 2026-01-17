@@ -62,7 +62,6 @@ public class MethodBody extends AbstractMethodBody {
 
         if (nbLocalvars > 0) {
             compiler.addInstruction(new ADDSP(nbLocalvars));
-            pg.add(nbLocalvars);
         }
         declVariables.codeGenListDeclVar(compiler);
 
@@ -76,7 +75,6 @@ public class MethodBody extends AbstractMethodBody {
         compiler.addLabel(endLabel);
         if (nbLocalvars > 0) {
             compiler.addInstruction(new SUBSP(nbLocalvars));
-            pg.sub(nbLocalvars);
         }
 
         int nSaved = compiler.getRegistreGestion().getNbSavedUsed();
@@ -91,7 +89,7 @@ public class MethodBody extends AbstractMethodBody {
         }
         pg.add(nSaved);
 
-        int d = pg.getMax();
+        int d = pg.getMax()+nbLocalvars;
         tmp_prog.addFirst(new BOV(new Label("pile_pleine")));
         tmp_prog.addFirst(new TSTO(d), "taille maximale de la pile");
         

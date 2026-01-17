@@ -1,15 +1,16 @@
 // Description:
-//    un class simple.
+//    un class simple utilisant This
 //
 // Resultats:
 //
 // Historique:
 //    cree le 14/01/2026
 
-class A {
-    protected int x;
-    float y;
 
-    void B(int val) {
+class A {
+    int x;
+
+    void set(int x) {
+        this.x = x;
     }
 }

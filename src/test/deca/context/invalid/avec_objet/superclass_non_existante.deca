@@ -1,0 +1,15 @@
+// Description:
+//    Programme qui teste une classe qui herite d'une super classe non existante
+//
+// Resultats:
+//La super classe A n'existe pas.
+//
+// Historique:
+//    cree le 17/01/2026
+
+
+class B extends A {
+    float f(int x, boolean a) {
+        return 1.0;
+    }
+}

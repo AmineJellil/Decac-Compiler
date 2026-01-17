@@ -37,8 +37,9 @@
 	POP R2
 	STORE R2, 3(GB)
 ; Beginning of main instructions:
+	ADDSP #1
 	LOAD 3(GB), R2
-	PUSH R2	; empilement de l'objet
+	STORE R2, 0(SP)	; empilement de l'objet
 	CMP #null, R2	; test si l'objet n'est pas null
 	BEQ deref_null	; saut vers erreur déréférencement null
 	LOAD 0(SP), R2	; adresse de l'objet
@@ -47,8 +48,9 @@
 	BSR R2
 	SUBSP #1
 	LOAD R0, R2
+	ADDSP #1
 	LOAD 3(GB), R2
-	PUSH R2	; empilement de l'objet
+	STORE R2, 0(SP)	; empilement de l'objet
 	CMP #null, R2	; test si l'objet n'est pas null
 	BEQ deref_null	; saut vers erreur déréférencement null
 	LOAD 0(SP), R2	; adresse de l'objet

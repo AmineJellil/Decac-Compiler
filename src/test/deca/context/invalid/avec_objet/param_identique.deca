@@ -1,0 +1,15 @@
+// Description:
+//    Programme qui teste une classe qui definit deux fois la meme methode avec des signatures differentes 
+//
+// Resultats:
+//Le parametre x est deja defini
+//
+// Historique:
+//    cree le 17/01/2026
+
+class A {
+    int f(int x, int x) {
+        return 1;
+    }
+}
+

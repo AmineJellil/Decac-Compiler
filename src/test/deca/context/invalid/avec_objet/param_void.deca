@@ -1,0 +1,15 @@
+// Description:
+//    Programme qui teste une classe qui definit une methode avec un param void
+//
+// Resultats:
+//Un parametre ne peut pas etre de type void
+//
+// Historique:
+//    cree le 17/01/2026
+
+class A {
+    int f(void x, int x) {
+        return 1;
+    }
+}
+
