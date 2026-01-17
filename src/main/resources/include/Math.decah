@@ -294,7 +294,7 @@ class Math {
             resultat = PI_2 - 2.0 * arcsinApprox(racine((1.0 - x) / 2));
         } else {
             resultat = arctanApprox(x / racine(1 - x*x));
-        }   
+        }
 
         if (signe < 0) {resultat = -resultat;}
         return resultat;
@@ -326,7 +326,7 @@ class Math {
         while (puiss(2, e) <= v) e += 1;
         return e - 1;
     } else {
-        while (puiss(2, e) > v) e -= 1;   
+        while (puiss(2, e) > v) e -= 1;
         return e;
     }
 }
@@ -351,7 +351,7 @@ class Math {
         }
     }
 
-   
+
     float ulp(float f) {
 
         // NaN : seul nombre tel que f != f

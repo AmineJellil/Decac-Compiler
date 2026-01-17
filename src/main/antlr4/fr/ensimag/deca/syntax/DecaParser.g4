@@ -406,7 +406,10 @@ primary_expr returns[AbstractExpr tree]
     | m=ident OPARENT args=list_expr CPARENT {
             assert($args.tree != null);
             assert($m.tree != null);
-            // @Oussama : TODO : Programme avec objets - expression avec appel de fonction
+            AbstractExpr th = new This();
+            setLocation(th, $m.start);
+            $tree = new MethodCall(th, $ident.tree, $args.tree);
+            setLocation($tree, $OPARENT);
         }
     | OPARENT expr CPARENT {
             assert($expr.tree != null);

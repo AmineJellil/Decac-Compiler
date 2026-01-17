@@ -1,0 +1,25 @@
+// Description:
+//    
+//
+// Resultats:
+//
+// Historique:
+//    cree le 14/01/2026
+
+class A {
+    protected int x;
+    float y;
+
+    void B(int val) {
+        int e;
+        e = val;
+        x = e + x;
+        y = val;
+    }
+}
+
+{
+    int y = 5;
+    A x;
+    x = new A();
+}
