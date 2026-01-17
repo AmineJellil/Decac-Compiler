@@ -1,0 +1,20 @@
+// Description:
+//    Programme qui teste une classe qui definit deux fois la meme methode avec des signatures differentes 
+//
+// Resultats:
+//La signature de la methode f ne correspond pas a celle de la super classe
+//
+// Historique:
+//    cree le 17/01/2026
+
+class A {
+    int f(int x) {
+        return 1;
+    }
+}
+
+class B extends A {
+    float f(int x, boolean a) {
+        return 1.0;
+    }
+}
