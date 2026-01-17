@@ -1,0 +1,14 @@
+// Description:
+//    Programme qui teste une classe qui definit deux fois le meme champs
+//
+// Resultats:
+//Erreur de Double definition
+//
+// Historique:
+//    cree le 17/01/2026
+
+class A {
+    int f;
+    int f;
+}
+

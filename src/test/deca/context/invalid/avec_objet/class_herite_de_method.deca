@@ -1,0 +1,15 @@
+// Description:
+//    Programme qui teste une classe qui n'herite pas d'une classe
+//
+// Resultats:
+//La super classe int n'est pas une classe.
+//
+// Historique:
+//    cree le 17/01/2026
+
+
+class B extends int {
+    float f(int x, boolean a) {
+        return 1.0;
+    }
+}

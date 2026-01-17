@@ -1,0 +1,16 @@
+// Description:
+//    Programme qui teste une classe qui redefinit un champs ayant meme identifiant qu'un param de la superclass
+//
+// Resultats:
+//La signature de la methode f ne correspond pas a celle de la super classe
+//
+// Historique:
+//    cree le 17/01/2026
+
+class A {
+    int f(int x){return 4;}
+}
+
+class B extends A {
+    float x = 1.0;
+}

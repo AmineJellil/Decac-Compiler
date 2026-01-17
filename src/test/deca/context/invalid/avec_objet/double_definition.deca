@@ -1,0 +1,16 @@
+// Description:
+//    Programme qui teste une classe qui definit un champs en utilisant l'id d'une methode existante
+//
+// Resultats:
+//La methode f est deja definie dans cette classe
+//
+// Historique:
+//    cree le 17/01/2026
+
+class A {
+    int f(int x) {
+        return 1;
+    }
+    int f;
+}
+

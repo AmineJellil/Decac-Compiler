@@ -1,0 +1,19 @@
+// Description:
+//    Programme qui teste un triple heritage
+//
+// Resultats:
+//L'identificateur x est deja utilise pour un attribut dans la super classe
+//
+// Historique:
+//    cree le 17/01/2026
+
+class A {
+    int x;
+}
+
+class B extends A {
+}
+
+class C extends B {
+    int x(){}
+}
