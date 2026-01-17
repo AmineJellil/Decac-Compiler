@@ -19,6 +19,16 @@ do
 echo "$i"
 ./src/main/bin/decac "$i"
 done
+for i in ./src/test/deca/syntax/invalid/avec_objet/*.deca
+do
+echo "$i"
+./src/main/bin/decac "$i"
+done
+for i in ./src/test/deca/context/invalid/avec_objet/*.deca
+do
+echo "$i"
+./src/main/bin/decac "$i"
+done
 for i in ./src/test/deca/context/valid/*.deca
 do
 echo "$i"
@@ -30,6 +40,16 @@ echo "$i"
 ./src/main/bin/decac "$i" -r 5 -n
 done
 for i in ./src/test/deca/syntax/valid/*.deca
+do
+echo "$i"
+test_synt "$i"
+done
+for i in ./src/test/deca/syntax/valid/avec_objet/*.deca
+do
+echo "$i"
+test_synt "$i"
+done
+for i in ./src/test/deca/context/valid/avec_objet/*.deca
 do
 echo "$i"
 test_synt "$i"

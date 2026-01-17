@@ -1,0 +1,30 @@
+; Debut du programme principal
+	TSTO #2	; taille maximale de la pile
+	ADDSP #2	; variables globales
+; Construction des tables des methodes
+; Construction de la table des methodes de Object
+	LOAD #null, R0
+	STORE R0, 1(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 2(GB)
+; Code du programme principal
+; Variables declarations:
+; Beginning of main instructions:
+	WSTR "Hello"
+	WNL
+	WSTR "World"
+	WNL
+	HALT
+; Code des classes
+code.Object.equals:
+	RTS
+; end main program
+; Messages d'erreurs
+io_error:
+	WSTR "Erreur : lecture (valeur entrée pas dans le type attendu)"
+	WNL
+	ERROR
+deref_null:
+	WSTR "Erreur : dereferencement de null"
+	WNL
+	ERROR
