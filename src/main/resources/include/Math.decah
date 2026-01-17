@@ -11,7 +11,7 @@ class Math {
     float sin_tab(int i){
         if (i==0){return 0.0;}
         if (i==1){return 0.04906767432741801425;}
-        if (i==2){return 0.09801714032956060199,;}
+        if (i==2){return 0.09801714032956060199;}
         if (i==3){return 0.14673047445536175166;}
         if (i==4){return 0.19509032201612826785;}
         if (i==5){return 0.24298017990326388995;}
@@ -73,25 +73,44 @@ class Math {
 }
 
     float abs(float x) {
-        if (x < 0.0) return -x;
+        if (x < 0.0) {return -x;}
         return x;
     }
-
-     float floor(float x) {
+/*
+    float floor(float x) {
         int t = (int) x;
-        if ((float) t > x) return (float) (t - 1);
+        if ((float) t > x) {return (float) (t - 1);}
         return (float) t;
     }
-
+*/
     // donne l'entier le plus proche de x
-     int arrondInt(float x) {
-        if (x >= 0.0) return (int) floor(x + 0.5);
-        else return - (int) floor((-x) + 0.5);
+    int arrondInt(float x) {
+        int t = 0;
+        // On approche x par pas de 1 pour trouver l'entier juste en dessous (ou egal)
+        if (x >= 0.0) {
+            while ((float)(t + 1) <= x) {
+                t = t + 1;
+            }
+            // maintenant t <= x < t+1
+            if (x - (float)t >= 0.5) {
+                return t + 1;
+            }
+            return t;
+        } else {
+            while ((float)(t - 1) >= x) {
+                t = t - 1;
+            }
+            // maintenant t-1 < x <= t
+            if ((float)t - x >= 0.5) {
+                return t - 1;
+            }
+            return t;
+        }
     }
 
     // Babylone pour sqrt(x)
      float racine(float x) {
-        if (x <= 0.0) return 0.0;
+        if (x <= 0.0) {return 0.0;}
         float y = x; // initialisation, pour x<1, et on ne l'utilise pas ailleur
         int k = 0;
         while (k < 50) {
@@ -130,7 +149,7 @@ class Math {
 
         //Quadrant numéro ...
         int q = n % 4;
-        if (q < 0) q = q + 4;
+        if (q < 0) {q = q + 4;}
 
         //rendre alpha >= 0
         boolean negAlpha = false;
@@ -145,8 +164,8 @@ class Math {
 
         //trouver le i associé
         int i = arrondInt(alpha * INV_PAS);
-        if (i < 0) i = 0;
-        if (i > 16) i = 16;
+        if (i < 0) {i = 0;}
+        if (i > 16){i = 16;}
 
         float base = (float)i * PAS;
         float d = alpha - base; // |d| <= PAS/2=PI/128
@@ -160,7 +179,7 @@ class Math {
         float sinA = sb * cd + cb * sd;
         float cosA = cb * cd - sb * sd;
         // le signe ...
-        if (negAlpha) sinA = -sinA;
+        if (negAlpha) {sinA = -sinA;}
         //reconstruction
         if (q == 0) {
             return sinA;
@@ -183,7 +202,7 @@ class Math {
 
         // Quadrant numéro ...
         int q = n % 4;
-        if (q < 0) q = q + 4;
+        if (q < 0) {q = q + 4;}
 
         // rendre alpha >= 0
         if (alpha < 0.0) {
@@ -196,8 +215,8 @@ class Math {
 
         // trouver le i associé
         int i = arrondInt(alpha * INV_PAS);
-        if (i < 0) i = 0;
-        if (i > 16) i = 16;
+        if (i < 0) {i = 0;}
+        if (i > 16) {i = 16;}
 
         float base = (float)i * PAS;
         float d = alpha - base; // |d| <= PAS/2=PI/64
@@ -246,8 +265,8 @@ class Math {
 
         // i=E(x*16) ou E(x*16)+1
         int i = arrondirEntier(x * 16.0);
-        if (i < 0) i = 0;
-        if (i > 16) i = 16;
+        if (i < 0) {i = 0;}
+        if (i > 16) {i = 16;}
 
         float a = (float)i / 16.0;
         float theta = arctan_tab(i);
@@ -256,8 +275,8 @@ class Math {
         float u = x - a / (1.0 + a * x);
         float resultat = theta + arctanPetit(u);
 
-        if (inverse) resultat = PI_2 - resultat;
-        if (signe < 0) resultat = -resultat;
+        if (inverse) {resultat = PI_2 - resultat;}
+        if (signe < 0) {resultat = -resultat;}
 
         return resultat;
     }
@@ -277,7 +296,7 @@ class Math {
             resultat = arctanApprox(x / racine(1 - x*x));
         }   
 
-        if (signe < 0) resultat = -resultat;
+        if (signe < 0) {resultat = -resultat;}
         return resultat;
     }
 
@@ -301,7 +320,7 @@ class Math {
 
     int exposant(float v){
     v = abs(v);
-    if (v == 0.0) return -149;
+    if (v == 0.0) {return -149;}
     int e = 0;
     if (v >= 1.0) {
         while (puiss(2, e) <= v) e += 1;
