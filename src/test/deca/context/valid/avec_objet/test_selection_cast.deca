@@ -1,0 +1,23 @@
+class C {
+	int z;
+	int x = 1;
+}
+
+class E extends C {
+    float z = x;
+}
+
+class F {
+    C c = new C();
+}
+
+{
+C c;
+E e;
+F f;
+c = new C();
+e = new E();
+f = new F();
+
+println("f.c.x = :", f.c.x);
+}
