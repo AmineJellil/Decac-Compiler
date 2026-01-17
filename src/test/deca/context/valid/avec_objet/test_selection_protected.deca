@@ -1,0 +1,29 @@
+class C {
+	int x;
+	protected int y=1;
+	protected float z;
+	int getY() {
+	    return y;
+	}
+	int getX() {
+		return x;
+	}
+    void incrX() {
+	    x = x+1;
+    }
+}
+
+class E extends C {
+    float z = y;
+}
+
+
+{
+// C c = new C();
+E e = new E();
+// Ca doit fonctionner
+println("e.z = (protege) c.x = ", e.z);
+//// Ca doit pas fonctionner
+// println("e.y = c.y = ", e.y);
+//// Erreur contextuelle :  Impossible d'acceder a un attribut protected hors d'une classe
+}
