@@ -116,8 +116,10 @@ public class Selection extends AbstractLValue {
         //throw new UnsupportedOperationException("not yet implemented");
         GPRegister reg = compiler.getRegistreGestion().getRegistre(); // il faut libérer ce registre dans la fonction appelante
         instance.codeGenExpr(compiler, reg);
-        compiler.addInstruction(new CMP(new NullOperand(), reg), "test si l'objet n'est pas null");
-        compiler.addInstruction(new BEQ(new Label("deref_null")), "saut vers erreur déréférencement null");
+        if(!compiler.getCompilerOptions().getNoCheck()){
+            compiler.addInstruction(new CMP(new NullOperand(), reg), "test si l'objet n'est pas null");
+            compiler.addInstruction(new BEQ(new Label("deref_null")), "saut vers erreur déréférencement null");
+        }
         int index = fieldName.getFieldDefinition().getIndex();
         return new RegisterOffset(index, reg);
     }

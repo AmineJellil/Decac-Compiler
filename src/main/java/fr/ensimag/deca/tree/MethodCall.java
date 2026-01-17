@@ -123,8 +123,10 @@ public class MethodCall extends AbstractExpr {
         // compiler.addInstruction(new PUSH(reg), "empilement de l'objet");
         compiler.addInstruction(new STORE(reg, new RegisterOffset(0, Register.SP)), "empilement de l'objet");
         pg.pushpile();
-        compiler.addInstruction(new CMP(new NullOperand(), reg), "test si l'objet n'est pas null");
-        compiler.addInstruction(new BEQ(new Label("deref_null")), "saut vers erreur déréférencement null");
+        if(!compiler.getCompilerOptions().getNoCheck()){
+            compiler.addInstruction(new CMP(new NullOperand(), reg), "test si l'objet n'est pas null");
+            compiler.addInstruction(new BEQ(new Label("deref_null")), "saut vers erreur déréférencement null");
+        }
         int spIndex = 1;
         for(AbstractExpr arg: arguments.getList()) {
             arg.codeGenExpr(compiler, reg);

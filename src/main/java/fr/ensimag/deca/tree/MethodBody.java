@@ -67,7 +67,7 @@ public class MethodBody extends AbstractMethodBody {
 
         insts.codeGenListInst(compiler);
 
-        if (!isVoid) {
+        if (!isVoid && !compiler.getCompilerOptions().getNoCheck()) {
             compiler.addInstruction(new WSTR("Erreur : sortie de la methode " + className + "." + methodNameSm + " sans return"));
             compiler.addInstruction(new WNL());
             compiler.addInstruction(new ERROR());
