@@ -55,8 +55,14 @@ code.Object.equals:
 ; ------------------- Initialisation des champs de C
 init.C:
 	LOAD -2(LB), R1
+	LOAD #0, R0
+	STORE R0, 1(R1)
+	LOAD -2(LB), R1
 	LOAD #1, R2
 	STORE R2, 2(R1)
+	LOAD -2(LB), R1
+	LOAD #0, R0
+	STORE R0, 3(R1)
 	RTS
 code.C.getY:
 	TSTO #1	; taille maximale de la pile
