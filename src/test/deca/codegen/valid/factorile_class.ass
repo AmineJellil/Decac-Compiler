@@ -1,0 +1,226 @@
+; Debut du programme principal
+	TSTO #14	; taille maximale de la pile
+	BOV pile_pleine
+	ADDSP #10	; variables globales
+; Construction des tables des methodes
+; Construction de la table des methodes de Object
+	LOAD #null, R0
+	STORE R0, 1(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 2(GB)
+; Construction de la table des methodes de Prog
+	LEA 1(GB), R0
+	STORE R0, 4(GB)
+	LEA 1(GB), R1
+	LOAD 1(R1), R0
+	STORE R0, 5(GB)
+	LOAD code.Prog.entree, R0
+	STORE R0, 6(GB)
+; Construction de la table des methodes de Fact
+	LEA 4(GB), R0
+	STORE R0, 7(GB)
+	LEA 4(GB), R1
+	LOAD 1(R1), R0
+	STORE R0, 8(GB)
+	LOAD 2(R1), R0
+	STORE R0, 9(GB)
+	LOAD code.Fact.calcul, R0
+	STORE R0, 10(GB)
+; Code du programme principal
+; Variables declarations:
+	NEW #2, R2
+	BOV tas_plein
+	LEA 7(GB), R0
+	STORE R0, 0(R2)
+	PUSH R2
+	BSR init.Fact
+	POP R2
+	STORE R2, 3(GB)
+; Beginning of main instructions:
+	LOAD 3(GB), R2
+	PUSH R2	; empilement de l'objet
+	CMP #null, R2	; test si l'objet n'est pas null
+	BEQ deref_null	; saut vers erreur déréférencement null
+	LOAD 0(SP), R2	; adresse de l'objet
+	LOAD 0(R2), R2	; accès à la VTable
+	LOAD 2(R2), R2	; accès à la méthode
+	BSR R2
+	SUBSP #1
+	LOAD R0, R2
+	LOAD 3(GB), R2
+	PUSH R2	; empilement de l'objet
+	CMP #null, R2	; test si l'objet n'est pas null
+	BEQ deref_null	; saut vers erreur déréférencement null
+	LOAD 0(SP), R2	; adresse de l'objet
+	LOAD 0(R2), R2	; accès à la VTable
+	LOAD 3(R2), R2	; accès à la méthode
+	BSR R2
+	SUBSP #1
+	LOAD R0, R2
+	HALT
+; Code des classes
+code.Object.equals:
+	RTS
+; --------------------------------------------------
+;                    Prog                   
+; --------------------------------------------------
+; ---------------- Initialisation des champs de Prog
+init.Prog:
+	LOAD -2(LB), R1
+	LOAD #0, R0
+	STORE R0, 1(R1)
+	RTS
+code.Prog.entree:
+	TSTO #1	; taille maximale de la pile
+	BOV pile_pleine
+	PUSH R2
+	ADDSP #1
+	WSTR "Bienvenue, entrer un nombre entre 1 et 100 : "
+	RINT
+	BOV io_error
+	LOAD R1, R2
+	STORE R2, 3(LB)
+	LOAD 3(LB), R2
+	LOAD -2(LB), R1
+	STORE R2, 1(R1)
+fin.Prog.entree:
+	SUBSP #1
+	POP R2
+	RTS
+; --------------------------------------------------
+;                    Fact                   
+; --------------------------------------------------
+; ---------------- Initialisation des champs de Fact
+init.Fact:
+	LOAD -2(LB), R2
+	PUSH R2
+	BSR init.Prog
+	SUBSP #1
+	RTS
+code.Fact.calcul:
+	TSTO #4	; taille maximale de la pile
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	PUSH R4
+	PUSH R5
+	ADDSP #2
+	LOAD -2(LB), R3
+	LOAD 1(R3), R2
+	LOAD #0, R3
+	CMP R3, R2
+	BGT lable7_Vrai
+	LOAD #0, R2
+	BRA lable8_Fin
+lable7_Vrai:
+	LOAD #1, R2
+lable8_Fin:
+	CMP #0, R2
+	BEQ lable5_Faux
+	LOAD -2(LB), R3
+	LOAD 1(R3), R2
+	LOAD #100, R3
+	CMP R3, R2
+	BLE lable9_Vrai
+	LOAD #0, R2
+	BRA lable10_Fin
+lable9_Vrai:
+	LOAD #1, R2
+lable10_Fin:
+	CMP #0, R2
+	BEQ lable5_Faux
+	LOAD #1, R2
+	BRA lable6_Fin
+lable5_Faux:
+	LOAD #0, R2
+lable6_Fin:
+	CMP #0, R2
+	BEQ lable3_Vrai
+	LOAD #0, R2
+	BRA lable4_Fin
+lable3_Vrai:
+	LOAD #1, R2
+lable4_Fin:
+	CMP #0, R2
+	BEQ lable1_if_else
+	WSTR "Votre entier '"
+	LOAD -2(LB), R4
+	LOAD 1(R4), R3
+	LOAD R3, R1
+	WINT
+	WSTR "' n'est pas accepte. Au revoir!"
+	WNL
+	BRA lable2_if_end
+lable1_if_else:
+	LOAD #1, R3
+	STORE R3, 4(LB)
+	LOAD #0, R3
+	STORE R3, 3(LB)
+lable11_while_cond:
+	LOAD 3(LB), R3
+	LOAD -2(LB), R5
+	LOAD 1(R5), R4
+	CMP R4, R3
+	BLT lable13_Vrai
+	LOAD #0, R3
+	BRA lable14_Fin
+lable13_Vrai:
+	LOAD #1, R3
+lable14_Fin:
+	CMP #0, R3
+	BEQ lable12_while_end
+	LOAD 4(LB), R3
+	LOAD 3(LB), R4
+	LOAD #1, R5
+	ADD R5, R4
+	MUL R4, R3
+	STORE R3, 4(LB)
+	LOAD 3(LB), R3
+	LOAD #1, R4
+	ADD R4, R3
+	STORE R3, 3(LB)
+	BRA lable11_while_cond
+lable12_while_end:
+	LOAD -2(LB), R4
+	LOAD 1(R4), R3
+	LOAD R3, R1
+	WINT
+	WSTR "! = "
+	LOAD 4(LB), R3
+	LOAD R3, R1
+	WINT
+	WNL
+lable2_if_end:
+fin.Fact.calcul:
+	SUBSP #2
+	POP R5
+	POP R4
+	POP R3
+	POP R2
+	RTS
+; end main program
+; Messages d'erreurs
+tas_plein:
+	WSTR "Erreur : allocation impossible, tas plein"
+	WNL
+	ERROR
+pile_pleine:
+	WSTR "Erreur : pile pleine"
+	WNL
+	ERROR
+division_zero:
+	WSTR "Erreur : division zero"
+	WNL
+	ERROR
+overflow_error:
+	WSTR "Erreur : débordement arithmétique sur les flottants"
+	WNL
+	ERROR
+io_error:
+	WSTR "Erreur : lecture (valeur entrée pas dans le type attendu)"
+	WNL
+	ERROR
+deref_null:
+	WSTR "Erreur : dereferencement de null"
+	WNL
+	ERROR

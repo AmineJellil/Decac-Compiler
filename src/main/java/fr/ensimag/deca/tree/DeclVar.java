@@ -83,7 +83,13 @@ public class DeclVar extends AbstractDeclVar {
 
     @Override
     protected void codeGenDeclVar(DecacCompiler compiler, int gb) {
-        DAddr addr = new RegisterOffset(gb, Register.GB);
+        DAddr addr;
+        if (compiler.getCurrentMethodEndLabel() != null) {
+            addr = new RegisterOffset(gb, Register.LB);
+        } else {
+            addr = new RegisterOffset(gb, Register.GB);
+        }
+
         varName.getExpDefinition().setOperand(addr);
 
         if(initialization.isInitialization()){
