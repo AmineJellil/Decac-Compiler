@@ -1,0 +1,23 @@
+// Description:
+//    un class simple avec appel fonction avec asm.
+//
+// Resultats:
+//
+// Historique:
+//    cree le 14/01/2026
+
+class A {
+    protected int x;
+    float y;
+
+    void B() 
+        asm("
+        WSTR \" ce message vient de ASM\"
+        WNL
+        RTS");
+}
+
+{
+    A x = new A();
+    x.B();
+}

@@ -607,6 +607,13 @@ decl_method[ListDeclMethod l]
             setLocation(declMethod, $ident.start);
         }
       | ASM OPARENT code=multi_line_string CPARENT SEMI {
+            StringLiteral asmCodeLit = new StringLiteral($code.text);
+            asmCodeLit.setLocation($code.location);
+            AbstractMethodBody methodBody = new MethodAsmBody(asmCodeLit);
+            methodBody.setLocation($code.location);
+            AbstractDeclMethod declMethod = new DeclMethod($type.tree, $ident.tree, $params.tree, methodBody);
+            $l.add(declMethod);
+            setLocation(declMethod, $ident.start);
         }
       ) {
         }
