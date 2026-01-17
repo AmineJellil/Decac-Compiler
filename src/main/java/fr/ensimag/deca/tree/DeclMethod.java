@@ -1,20 +1,21 @@
 package fr.ensimag.deca.tree;
 
+import java.io.PrintStream;
+
+import org.apache.commons.lang.Validate;
+
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
-import fr.ensimag.deca.context.EnvironmentType;
-import fr.ensimag.deca.tools.IndentPrintStream;
-import fr.ensimag.deca.tools.SymbolTable;
-import fr.ensimag.ima.pseudocode.Label;
-import org.apache.commons.lang.Validate;
-import fr.ensimag.deca.context.Type;
-import fr.ensimag.deca.context.Signature;
-import fr.ensimag.deca.tools.SymbolTable.Symbol;
 import fr.ensimag.deca.context.ExpDefinition;
 import fr.ensimag.deca.context.MethodDefinition;
-import java.io.PrintStream;
+import fr.ensimag.deca.context.Signature;
+import fr.ensimag.deca.context.Type;
+import fr.ensimag.deca.tools.IndentPrintStream;
+import fr.ensimag.deca.tools.SymbolTable;
+import fr.ensimag.deca.tools.SymbolTable.Symbol;
+import fr.ensimag.ima.pseudocode.Label;
 
 /**
  * @author gl55
@@ -74,8 +75,8 @@ public class DeclMethod extends AbstractDeclMethod {
             methodIndex = superMethodDef.getIndex();
             
         } else {
-            methodIndex = currentClass.getNumberOfMethods();
             currentClass.incNumberOfMethods();
+            methodIndex = currentClass.getNumberOfMethods();
         }
 
         MethodDefinition methodDef = new MethodDefinition(returnType, methodName.getLocation(), signature, methodIndex);
