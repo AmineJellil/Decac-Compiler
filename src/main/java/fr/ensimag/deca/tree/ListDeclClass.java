@@ -13,6 +13,7 @@ import fr.ensimag.ima.pseudocode.Register;
 import fr.ensimag.ima.pseudocode.RegisterOffset;
 import fr.ensimag.ima.pseudocode.instructions.LOAD;
 import fr.ensimag.ima.pseudocode.instructions.STORE;
+import fr.ensimag.ima.pseudocode.instructions.RTS;
 /**
  *
  * @author gl55
@@ -90,6 +91,10 @@ public class ListDeclClass extends TreeList<AbstractDeclClass> {
     }
 
     public void codeGenListDeclClass(DecacCompiler compiler) {
+        compiler.addComment("Code de Object.equals (builtin)");
+        compiler.addLabel(new Label("code.Object.equals"));
+        compiler.addInstruction(new LOAD(0, Register.R0));
+        compiler.addInstruction(new RTS());
         for (AbstractDeclClass Class : getList()){
             Class.codeGenDeclClass(compiler);
         }
