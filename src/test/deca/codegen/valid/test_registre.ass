@@ -1,0 +1,117 @@
+; Debut du programme principal
+	TSTO #12	; taille maximale de la pile
+	ADDSP #11	; variables globales
+; Construction des tables des methodes
+; Construction de la table des methodes de Object
+	LOAD #null, R0
+	STORE R0, 1(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 2(GB)
+; Code du programme principal
+; Variables declarations:
+	LOAD #1, R2
+	STORE R2, 3(GB)
+	LOAD #2, R2
+	STORE R2, 4(GB)
+	LOAD #3, R2
+	STORE R2, 5(GB)
+	LOAD #4, R2
+	STORE R2, 6(GB)
+	LOAD #5, R2
+	STORE R2, 7(GB)
+	LOAD #6, R2
+	STORE R2, 8(GB)
+	LOAD #7, R2
+	STORE R2, 9(GB)
+	LOAD #8, R2
+	STORE R2, 10(GB)
+; Beginning of main instructions:
+	WSTR "=== Test de RegistreGestion ==="
+	WNL
+	LOAD 3(GB), R2
+	LOAD 4(GB), R3
+	ADD R3, R2
+	LOAD 5(GB), R3
+	LOAD 6(GB), R4
+	ADD R4, R3
+	MUL R3, R2
+	LOAD 7(GB), R3
+	LOAD 8(GB), R4
+	ADD R4, R3
+	LOAD 9(GB), R4
+	PUSH R4
+	LOAD 10(GB), R4
+	LOAD R4, R0
+	POP R4
+	ADD R0, R4
+	MUL R4, R3
+	ADD R3, R2
+	STORE R2, 11(GB)
+	WSTR "Resultat obtenu : "
+	LOAD 11(GB), R2
+	LOAD R2, R1
+	WINT
+	WNL
+	WSTR "-----------------------------"
+	WNL
+	LOAD #0, R2
+	STORE R2, 3(GB)
+	LOAD #0, R2
+	STORE R2, 11(GB)
+lable1_while_cond:
+	LOAD 3(GB), R2
+	LOAD #10, R3
+	CMP R3, R2
+	BLT lable3_Vrai
+	LOAD #0, R2
+	BRA lable4_Fin
+lable3_Vrai:
+	LOAD #1, R2
+lable4_Fin:
+	CMP #0, R2
+	BEQ lable2_while_end
+	LOAD 11(GB), R2
+	LOAD 4(GB), R3
+	LOAD 5(GB), R4
+	ADD R4, R3
+	LOAD 6(GB), R4
+	PUSH R4
+	LOAD 7(GB), R4
+	LOAD R4, R0
+	POP R4
+	ADD R0, R4
+	MUL R4, R3
+	LOAD 8(GB), R4
+	PUSH R4
+	LOAD 9(GB), R4
+	LOAD R4, R0
+	POP R4
+	ADD R0, R4
+	QUO R4, R3
+	ADD R3, R2
+	STORE R2, 11(GB)
+	LOAD 3(GB), R2
+	LOAD #1, R3
+	ADD R3, R2
+	STORE R2, 3(GB)
+	BRA lable1_while_cond
+lable2_while_end:
+	WSTR "Resultat obtenu : "
+	LOAD 11(GB), R2
+	LOAD R2, R1
+	WINT
+	WNL
+	HALT
+; Code des classes
+code.Object.equals:
+	RTS
+; end main program
+; Messages d'erreurs
+io_error:
+	WSTR "Erreur : lecture (valeur entrée pas dans le type attendu)"
+	WNL
+	ERROR
+deref_null:
+	WSTR "Erreur : dereferencement de null"
+	WNL
+	ERROR
