@@ -141,20 +141,4 @@ public class DeclField extends AbstractDeclField {
         }
 
     }
-
-    @Override
-    protected void codeGenDeclFieldZero(DecacCompiler compiler) {
-        // throw new UnsupportedOperationException("not yet implemented");
-        FieldDefinition fieldDefinition = fieldName.getFieldDefinition();
-        int index = fieldDefinition.getIndex();
-        DAddr addrObject = new RegisterOffset(-2, Register.LB);
-        DAddr addr = new RegisterOffset(index, Register.getR(1));
-        compiler.addInstruction(new LOAD(addrObject, Register.getR(1)));
-        fieldDefinition.setOperand(addr);
-
-        GPRegister r = Register.getR(0);
-        compiler.addInstruction(new LOAD(0, r)); // init avec un zero
-        compiler.addInstruction(new STORE(r, addr));
-
-    }
 }
