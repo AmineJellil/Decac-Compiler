@@ -157,6 +157,7 @@ public class DeclClass extends AbstractDeclClass {
         Label initClassLabel = new Label("init." + className);
         this.className.getClassDefinition().setInitLabel(initClassLabel);
         compiler.addLabel(initClassLabel);
+        this.declFields.codeGenListDeclFieldZero(compiler);
         if (!this.parentClass.getName().getName().equals("Object")){
             GPRegister r = compiler.getRegistreGestion().getRegistre();
             compiler.addInstruction(new LOAD(new RegisterOffset(-2, Register.LB), r));

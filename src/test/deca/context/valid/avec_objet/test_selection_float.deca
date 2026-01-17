@@ -1,0 +1,20 @@
+class C {
+	float z;
+	int x = 1;
+}
+
+class E extends C {
+    float z = x;
+}
+
+
+{
+C c, d;
+E e;
+c = new C();
+d = new C();
+e = new E();
+
+println("Test meme nom type diff");
+println("c.z = ", c.z, "e.z = ", e.z);
+}
