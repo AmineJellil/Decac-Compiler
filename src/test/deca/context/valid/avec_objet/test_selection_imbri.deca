@@ -1,0 +1,14 @@
+class C {
+    int x = 1;
+}
+
+class D {
+    C c = new C();
+}
+
+{
+C c = new C();
+D d = new D();
+println("c.x = ", c.x);
+println("d.c.x = ", d.c.x);
+}
