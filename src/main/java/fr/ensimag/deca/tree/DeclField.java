@@ -1,12 +1,15 @@
 package fr.ensimag.deca.tree;
 
+import java.io.PrintStream;
+
+import org.apache.commons.lang.Validate;
+
 import fr.ensimag.deca.DecacCompiler;
 import fr.ensimag.deca.context.ClassDefinition;
 import fr.ensimag.deca.context.ContextualError;
 import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.context.FieldDefinition;
-import fr.ensimag.deca.context.EnvironmentExp.DoubleDefException;
-import fr.ensimag.deca.context.VariableDefinition;
+import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import fr.ensimag.ima.pseudocode.DAddr;
 import fr.ensimag.ima.pseudocode.GPRegister;
@@ -14,11 +17,6 @@ import fr.ensimag.ima.pseudocode.Register;
 import fr.ensimag.ima.pseudocode.RegisterOffset;
 import fr.ensimag.ima.pseudocode.instructions.LOAD;
 import fr.ensimag.ima.pseudocode.instructions.STORE;
-import fr.ensimag.deca.context.Type;
-import fr.ensimag.deca.context.FieldDefinition;
-import org.apache.commons.lang.Validate;
-
-import java.io.PrintStream;
 
 /**
  * @author gl55
@@ -66,7 +64,7 @@ public class DeclField extends AbstractDeclField {
         }
 
 
-        int nb_field = currentClass.getNumberOfFields();
+        int nb_field = currentClass.getNumberOfFields() + 1;
 
         FieldDefinition fieldDef = new FieldDefinition(fieldType, fieldName.getLocation(), visibility, currentClass, nb_field);
 
