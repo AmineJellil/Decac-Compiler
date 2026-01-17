@@ -12,6 +12,7 @@ public final class RegistreGestion{
     private int limit;
     PileGestion Pg;
     DecacCompiler compiler;
+    private int maxUsed = 1;
 
     private int courant;
     public RegistreGestion(int limit,PileGestion Pg,DecacCompiler compiler) {
@@ -19,16 +20,31 @@ public final class RegistreGestion{
         this.Pg = Pg;
         this.compiler = compiler;
 
+        resetForMethod();
+    }
+
+    public void resetForMethod() {
         this.courant = 2;
+        this.maxUsed = 1;
+    }
+
+    public int getNbSavedUsed() {
+        return Math.max(0, maxUsed - 1);
+    }
+
+    public int getMaxUsedIndex() {
+        return maxUsed;
     }
 
     public GPRegister getRegistre(){
         if (courant < limit) {
             GPRegister r = Register.getR(courant);
+            maxUsed = Math.max(maxUsed, courant);
             courant++;
             return r;
         }
         GPRegister r = Register.getR(limit - 1);
+        maxUsed = Math.max(maxUsed, courant);
         compiler.addInstruction(new PUSH(r));
         Pg.pushpile();                        
         courant++;

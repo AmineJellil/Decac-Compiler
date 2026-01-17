@@ -10,7 +10,8 @@ class A {
     protected int x;
     float y;
 
-    void B(int val) {
+    void B(int val, int va, int v) {
+        int k;
         y = val;
     }
 }
@@ -18,5 +19,5 @@ class A {
 {
     int y = 5;
     A x;
-    x.B(y);
+    x.B(y,y,y);
 }

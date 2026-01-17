@@ -56,10 +56,9 @@ public class MethodBody extends AbstractMethodBody {
 
         PileGestion pg = compiler.getPileGestion();
         pg.init();
+        compiler.getRegistreGestion().resetForMethod();
 
         int nbLocalvars = declVariables.size();
-        //int stackSize = nbLocalvars + 10; //tmp
-        //compiler.addInstruction(new TSTO(stackSize));
 
         if (nbLocalvars > 0) {
             compiler.addInstruction(new ADDSP(nbLocalvars));
@@ -79,7 +78,19 @@ public class MethodBody extends AbstractMethodBody {
             compiler.addInstruction(new SUBSP(nbLocalvars));
             pg.sub(nbLocalvars);
         }
+
+        int nSaved = compiler.getRegistreGestion().getNbSavedUsed();
+        for (int i = nSaved - 1; i >= 0; i--) {
+            compiler.addInstruction(new POP(Register.getR(2 + i)));
+        }
         compiler.addInstruction(new RTS());
+
+
+        for (int i = nSaved - 1; i >= 0; i--) {
+            tmp_prog.addFirst(new PUSH(Register.getR(2 + i)));
+        }
+        pg.add(nSaved);
+
         int d = pg.getMax();
         tmp_prog.addFirst(new BOV(new Label("pile_pleine")));
         tmp_prog.addFirst(new TSTO(d), "taille maximale de la pile");
