@@ -305,20 +305,24 @@ class Math {
 
     // arcsin(x)=arctan(x/racine(1-x*x)) donc y a rien à faire HAHA!!
      float arcsinApprox(float x) {
-        // signe
-        int signe = 1;
-        float resultat;
-        if (x < 0.0) { x = -x; signe = -1; }
+         // signe
+         int signe = 1;
+         float resultat;
+         float temp;
+         float temp2;
+         if (x < 0.0) { x = -x; signe = -1; }
 
-        if (x > 0.5) {
-            resultat = PI_2 - 2.0 * arcsinApprox(racine((1.0 - x) / 2));
-        } else {
-            resultat = arctanApprox(x / racine(1 - x*x));
-        }
+         if (x > 0.5) {
+             temp = racine((1.0 - x) / 2.0);
+             temp2 = arcsinApprox(temp);
+             resultat = PI_2 - 2.0 * temp2;
+         } else {
+             resultat = arctanApprox(x / racine(1.0 - x*x));
+         }
 
-        if (signe < 0) {resultat = -resultat;}
-        return resultat;
-    }
+         if (signe < 0) {resultat = -resultat;}
+         return resultat;
+     }
 
 
 

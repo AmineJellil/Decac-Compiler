@@ -110,9 +110,9 @@ public class DeclClass extends AbstractDeclClass {
         this.declFields.verifyListDeclField(compiler, classDef);
         this.declMethods.verifyListDeclMethod(compiler, classDef);
         int N1 = parentClass.getClassDefinition().getNumberOfMethods();
-        System.out.println("Nombre de methods pere : " + N1);
+        //System.out.println("Nombre de methods pere : " + N1);
         int N2 = className.getClassDefinition().getNumberOfMethods();
-        System.out.println("Nombre de methods : " + N2);
+        //System.out.println("Nombre de methods : " + N2);
     }
     
     @Override
@@ -177,20 +177,20 @@ public class DeclClass extends AbstractDeclClass {
     protected void codeGenDeclClassVTable(DecacCompiler compiler) {
         compiler.addComment("Construction de la table des methodes de " + className.getName());
         int offset = compiler.getPileGestion().getGb();
-        System.out.println(offset);
+        //System.out.println(offset);
         className.getClassDefinition().setOperand(new RegisterOffset( offset, Register.GB));
         GPRegister R0 = Register.getR(0);
-        System.out.println(parentClass.getName());
-        System.out.println(parentClass.getClassDefinition().getOperand());
-        System.out.println(((ClassDefinition)compiler.environmentType.defOfType(parentClass.getName())).getOperand());
+        //System.out.println(parentClass.getName());
+        //System.out.println(parentClass.getClassDefinition().getOperand());
+        //System.out.println(((ClassDefinition)compiler.environmentType.defOfType(parentClass.getName())).getOperand());
         compiler.addInstruction(new LEA(parentClass.getClassDefinition().getOperand(), R0));
         compiler.addInstruction(new STORE(R0, new RegisterOffset( offset, Register.GB)));
         GPRegister R1 = Register.getR(1);
         compiler.addInstruction(new LEA(parentClass.getClassDefinition().getOperand(), R1));
         int N1 = parentClass.getClassDefinition().getNumberOfMethods();
-        System.out.println("Nombre de methods pere : " + N1);
+        //System.out.println("Nombre de methods pere : " + N1);
         int N2 = className.getClassDefinition().getNumberOfMethods();
-        System.out.println("Nombre de methods : " + N2);
+        //System.out.println("Nombre de methods : " + N2);
         for (int i = 1; i<=N1; i++) {
             compiler.addInstruction(new LOAD(new RegisterOffset( i, R1), R0));
             compiler.addInstruction(new STORE(R0, new RegisterOffset( offset + i, Register.GB)));
