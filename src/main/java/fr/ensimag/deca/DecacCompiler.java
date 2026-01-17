@@ -106,14 +106,14 @@ public class DecacCompiler {
      * fr.ensimag.ima.pseudocode.IMAProgram#add(fr.ensimag.ima.pseudocode.AbstractLine)
      */
     public void add(AbstractLine line) {
-        program.add(line);
+        current_program.add(line);
     }
 
     /**
      * @see fr.ensimag.ima.pseudocode.IMAProgram#addComment(java.lang.String)
      */
     public void addComment(String comment) {
-        program.addComment(comment);
+        current_program.addComment(comment);
     }
 
     /**
@@ -121,7 +121,7 @@ public class DecacCompiler {
      * fr.ensimag.ima.pseudocode.IMAProgram#addLabel(fr.ensimag.ima.pseudocode.Label)
      */
     public void addLabel(Label label) {
-        program.addLabel(label);
+        current_program.addLabel(label);
     }
 
     /**
@@ -129,7 +129,7 @@ public class DecacCompiler {
      * fr.ensimag.ima.pseudocode.IMAProgram#addInstruction(fr.ensimag.ima.pseudocode.Instruction)
      */
     public void addInstruction(Instruction instruction) {
-        program.addInstruction(instruction);
+        current_program.addInstruction(instruction);
     }
 
     /**
@@ -138,17 +138,24 @@ public class DecacCompiler {
      * java.lang.String)
      */
     public void addInstruction(Instruction instruction, String comment) {
-        program.addInstruction(instruction, comment);
+        current_program.addInstruction(instruction, comment);
     }
     
     public void addFirst(Instruction i) {
-        program.addFirst(i);
+        current_program.addFirst(i);
     }
     public void addFirst(Instruction i, String comment) {
-        program.addFirst(i, comment);
+        current_program.addFirst(i, comment);
     }
     public void addFirstComment(String comment) {
-        program.addFirst(new Line(comment));
+        current_program.addFirst(new Line(comment));
+    }
+    public IMAProgram getProgram(){
+        return current_program;
+    }
+
+    public void setProgram(IMAProgram p) {
+        this.current_program = p;
     }
 
     /**
@@ -165,6 +172,7 @@ public class DecacCompiler {
      * The main program. Every instruction generated will eventually end up here.
      */
     private final IMAProgram program = new IMAProgram();
+    private IMAProgram current_program = program;
  
 
     /** The global environment for types (and the symbolTable) */

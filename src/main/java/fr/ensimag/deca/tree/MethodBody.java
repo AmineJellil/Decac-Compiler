@@ -24,6 +24,8 @@ import fr.ensimag.ima.pseudocode.instructions.POP;
 import fr.ensimag.ima.pseudocode.instructions.RTS;
 import fr.ensimag.ima.pseudocode.instructions.SUBSP;
 import fr.ensimag.ima.pseudocode.InlinePortion;
+import fr.ensimag.ima.pseudocode.IMAProgram;
+import fr.ensimag.deca.codegen.PileGestion;
 
 public class MethodBody extends AbstractMethodBody {
 
@@ -48,13 +50,20 @@ public class MethodBody extends AbstractMethodBody {
         // throw new UnsupportedOperationException("not yet implemented");
         Label endLabel = new Label("fin." + className.getName() + "." + methodNameSm.getName());
         compiler.setCurrentMethodEndLabel(endLabel);
+        IMAProgram ancien = compiler.getProgram();
+        IMAProgram tmp_prog = new IMAProgram();
+        compiler.setProgram(tmp_prog);    
+
+        PileGestion pg = compiler.getPileGestion();
+        pg.init();
+
         int nbLocalvars = declVariables.size();
-        int stackSize = nbLocalvars + 10; //tmp
-        compiler.addInstruction(new TSTO(stackSize));
-        compiler.addInstruction(new BOV(new Label("pile_pleine")));
+        //int stackSize = nbLocalvars + 10; //tmp
+        //compiler.addInstruction(new TSTO(stackSize));
 
         if (nbLocalvars > 0) {
             compiler.addInstruction(new ADDSP(nbLocalvars));
+            pg.add(nbLocalvars);
         }
         declVariables.codeGenListDeclVar(compiler);
 
@@ -68,8 +77,15 @@ public class MethodBody extends AbstractMethodBody {
         compiler.addLabel(endLabel);
         if (nbLocalvars > 0) {
             compiler.addInstruction(new SUBSP(nbLocalvars));
+            pg.sub(nbLocalvars);
         }
         compiler.addInstruction(new RTS());
+        int d = pg.getMax();
+        tmp_prog.addFirst(new BOV(new Label("pile_pleine")));
+        tmp_prog.addFirst(new TSTO(d), "taille maximale de la pile");
+        
+        compiler.setProgram(ancien);
+        ancien.append(tmp_prog);
     }
 
     @Override
