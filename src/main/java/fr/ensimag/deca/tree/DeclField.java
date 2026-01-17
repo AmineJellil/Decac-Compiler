@@ -58,11 +58,6 @@ public class DeclField extends AbstractDeclField {
                     fieldName.getLocation());
         }
 
-        if (members.get(fieldName.getName()) != null) {
-            throw new ContextualError("L'attribut " + fieldName.getName() + " est deja defini dans cette classe",
-                    fieldName.getLocation());
-        }
-
 
         int nb_field = currentClass.getNumberOfFields() + 1;
 

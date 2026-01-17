@@ -1,0 +1,15 @@
+class C{
+    int x;
+    int y =1;
+    int getX(){
+        return x;
+    }
+    void incrX(){
+        x = x+1;
+    }
+}
+
+class D extends C {
+    int z;
+    int x = 3;
+}
