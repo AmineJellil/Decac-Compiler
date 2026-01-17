@@ -1,5 +1,6 @@
 package fr.ensimag.deca.tree;
 import fr.ensimag.deca.context.ClassDefinition;
+import fr.ensimag.ima.pseudocode.instructions.RTS;
 import org.apache.log4j.Logger;
 
 import fr.ensimag.deca.DecacCompiler;
@@ -91,9 +92,7 @@ public class ListDeclClass extends TreeList<AbstractDeclClass> {
     }
 
     public void codeGenListDeclClass(DecacCompiler compiler) {
-        compiler.addComment("Code de Object.equals (builtin)");
         compiler.addLabel(new Label("code.Object.equals"));
-        compiler.addInstruction(new LOAD(0, Register.R0));
         compiler.addInstruction(new RTS());
         for (AbstractDeclClass Class : getList()){
             Class.codeGenDeclClass(compiler);

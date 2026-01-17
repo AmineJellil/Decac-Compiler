@@ -1,0 +1,22 @@
+class C {
+	int x;
+	int y=1;
+	int getX() {
+		return x;
+	}
+void incrX() {
+	x = x+1;
+}
+}
+
+{
+C c, d;
+
+c = new C();
+d = new C();
+println(c.y, d.y);
+c.y = 2;
+println(c.y, d.y);
+d.y = 2;
+println(c.y, d.y);
+}
