@@ -76,5 +76,17 @@ public class ClassType extends Type {
         return false;
     }
 
+    @Override
+    public boolean assignCompatible(Type otherType) {
+        if (this.sameType(otherType)) {
+            return true;
+        }
+        
+        if (otherType.isClass()) {
+            return this.isSubClassOf((ClassType) otherType);
+        }
+
+        return false;
+    }
 
 }

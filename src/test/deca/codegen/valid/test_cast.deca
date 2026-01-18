@@ -1,0 +1,48 @@
+// Description:
+//    Test complet pour l'operateur Cast
+//
+// Resultats:
+//    Test 1 (Int -> Float): 5.00000e+00
+//    Test 2 (Float -> Int): 9
+//    Test 3 : Succes
+//    Test 4 : Erreur
+//
+
+class A {
+}
+
+class B extends A {
+    int x = 123;
+}
+
+class C extends A {
+}
+
+{
+    float f;
+    int i;
+    A a_b = new B();
+    A a_a = new A();
+    B b;
+    C c;
+
+    println("--- Test 1: Int -> Float ---");
+    f = (float) (5);
+    println("(float) 5 = ", f);
+
+    println("--- Test 2: Float -> Int ---");
+    i = (int) (9.99);
+    println("(int) 9.99 = ", i);
+
+    println("--- Test 3 ---");
+    b = (B) (a_b);
+    println("b.x =  (123): ", b.x);
+
+    println("--- Test 4 ---");
+    println("Il faut avoir d'Erreur");
+    
+
+     c = (C) (a_b); 
+    
+    println("il n'y pasd'erreur (FAUX)");
+}
