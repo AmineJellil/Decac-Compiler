@@ -1,0 +1,38 @@
+// On vérifie l'identité sin^2+cos^2=1
+
+#include "Math.decah"
+{
+    Math m = new Math();
+    float x;
+    x = 1000;
+    print("x = 1000 : ");
+    println(m.cos(x)*m.cos(x)+m.sin(x)*m.sin(x));
+
+    x = 3000;
+    print("x = 3000 : ");
+    println(m.cos(x)*m.cos(x)+m.sin(x)*m.sin(x));
+
+    x = 10;
+    print("x = 10 : ");
+    println(m.cos(x)*m.cos(x)+m.sin(x)*m.sin(x));
+
+    x = 15;
+    print("x = 15 : ");
+    println(m.cos(x)*m.cos(x)+m.sin(x)*m.sin(x));
+
+    x = 7;
+    print("x = 7 : ");
+    println(m.cos(x)*m.cos(x)+m.sin(x)*m.sin(x));
+
+    x = 150;
+    print("x = 150 : ");
+    println(m.cos(x)*m.cos(x)+m.sin(x)*m.sin(x));
+
+    x = 17;
+    print("x = 17 : ");
+    println(m.cos(x)*m.cos(x)+m.sin(x)*m.sin(x));
+
+    x = 2200;
+    print("x = 2200 : ");
+    println(m.cos(x)*m.cos(x)+m.sin(x)*m.sin(x));
+}
