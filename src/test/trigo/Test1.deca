@@ -28,8 +28,8 @@
     print("x = 150 : ");
     println(m.cos(x)*m.cos(x)+m.sin(x)*m.sin(x));
 
-    x = 17;
-    print("x = 17 : ");
+    x = 70000999;
+    print("x = 70000999 : ");
     println(m.cos(x)*m.cos(x)+m.sin(x)*m.sin(x));
 
     x = 2200;

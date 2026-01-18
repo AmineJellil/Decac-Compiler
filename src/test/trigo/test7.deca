@@ -1,0 +1,20 @@
+// on verifie que arcsin est l'integrale de 1/racine(1-t^2) par Riemann
+
+#include "Math.decah"
+{
+    int n=1000;
+    float x; 
+    int k=0;
+    float S=0;
+    Math m=new Math();
+    float val_the;
+    x=0.99; //notre flottant 
+    while(k<=n){
+        S=S+1/m.racine(1-(k*x/n)*(k*x/n));
+        k=k+1;
+    }
+    S=S*x/n;
+    val_the=m.asin(x);
+    print("l'ecart est : ");
+    println(m.abs((val_the-S)));
+}
