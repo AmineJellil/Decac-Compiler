@@ -13,12 +13,24 @@ import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.tools.IndentPrintStream;
 import fr.ensimag.ima.pseudocode.GPRegister;
 import org.apache.commons.lang.Validate;
+import fr.ensimag.ima.pseudocode.Label;
+import fr.ensimag.ima.pseudocode.instructions.CMP;
+import fr.ensimag.ima.pseudocode.NullOperand;
+import fr.ensimag.ima.pseudocode.instructions.BEQ;
+import fr.ensimag.ima.pseudocode.instructions.LOAD;
+import fr.ensimag.ima.pseudocode.DAddr;
+import fr.ensimag.ima.pseudocode.Register;
+import fr.ensimag.ima.pseudocode.RegisterOffset;
+import fr.ensimag.ima.pseudocode.instructions.BNE;
+import fr.ensimag.ima.pseudocode.instructions.BRA;
+import fr.ensimag.ima.pseudocode.instructions.LEA;
+
 /**
  *
  * @author gl55
  * @date 01/01/2026
  */
-public class InstanceOf extends AbstractReadExpr {
+public class InstanceOf extends AbstractExpr {
 
     private AbstractExpr expression;
     private AbstractIdentifier typeIdentifier;
@@ -72,7 +84,40 @@ public class InstanceOf extends AbstractReadExpr {
 
     @Override
     public void codeGenExpr(DecacCompiler compiler, GPRegister targetReg) {
-        throw new UnsupportedOperationException("not yet implemented");
+        //throw new UnsupportedOperationException("not yet implemented");
+        expression.codeGenExpr(compiler, targetReg);
+        Label L_loop = compiler.getLabelGestion().create("loop_instanceOf");
+        Label L_vrai = compiler.getLabelGestion().create("vrai_instanceOf");
+        Label L_end = compiler.getLabelGestion().create("end_instanceOf");
+        Label L_faux= compiler.getLabelGestion().create("faux_instanceOf");
+
+        compiler.addInstruction(new CMP(new NullOperand(), targetReg));
+        compiler.addInstruction(new BEQ(L_end));
+
+        GPRegister r = compiler.getRegistreGestion().getRegistre();
+
+        compiler.addInstruction(new LOAD(new RegisterOffset(0, targetReg), r));
+        ClassDefinition targetClassDef = (ClassDefinition) compiler.environmentType.defOfType(typeIdentifier.getName());
+        DAddr targetClassAddr = targetClassDef.getOperand();
+
+        compiler.addLabel(L_loop);
+        compiler.addInstruction(new LEA(targetClassAddr, Register.R0));
+        compiler.addInstruction(new CMP(Register.R0, r));
+        compiler.addInstruction(new BEQ(L_vrai));
+        compiler.addInstruction(new LOAD(new RegisterOffset(0, r), r));
+        compiler.addInstruction(new CMP(new NullOperand(), r));
+
+        compiler.addInstruction(new BNE(L_loop));
+
+        compiler.addInstruction(new LOAD(0, targetReg));
+        compiler.addInstruction(new BRA(L_end));
+
+        compiler.addLabel(L_vrai);
+        compiler.addInstruction(new LOAD(1, targetReg));
+
+        compiler.addLabel(L_end);
+        
+        compiler.getRegistreGestion().freeRegistre(r);
     }
 
 }
