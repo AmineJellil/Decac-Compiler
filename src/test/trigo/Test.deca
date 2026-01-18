@@ -2,6 +2,6 @@
 {
     Math m = new Math();
     float x;
-    x = 1;
-    println(m.asin(x));
+    x = 1000;
+    println(m.cos(x)*m.cos(x)+m.sin(x)*m.sin(x));
 }

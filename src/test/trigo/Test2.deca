@@ -1,0 +1,47 @@
+// valeurs de arctan 
+
+#include "Math.decah"
+{
+    Math m = new Math();
+    float x;
+    int i;
+    float a;
+    float theta;
+    float u;
+
+    x = -10;
+    print("x = -10 : ");
+    println(m.atan(x));
+
+    x = -100;
+    print("x = -100 : ");
+    println(m.atan(x));
+
+    x = -1000;
+    print("x = -1000 : ");
+    println(m.atan(x));
+
+    x = 0;
+    print("x = 0 : ");
+    println(m.atan(x));
+
+    x = 0.7853981634;
+    print("x = 0.7853981634 : ");
+    println(m.atan(x));
+
+    x = 1;
+    print("x = 1 : ");
+    println(m.atan(x));
+
+    x = 10;
+    print("x = 10 : ");
+    println(m.atan(x));
+
+    x = 100;
+    print("x = 100 : ");
+    println(m.atan(x));
+
+    x = 10000;
+    print("x = 10000 : ");
+    println(m.atan(x));
+}
