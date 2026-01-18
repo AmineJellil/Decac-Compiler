@@ -1,15 +1,29 @@
 package fr.ensimag.deca.tree;
 
-import fr.ensimag.deca.DecacCompiler;
-import fr.ensimag.deca.context.*;
-import fr.ensimag.deca.tools.DecacInternalError;
-import fr.ensimag.deca.tools.IndentPrintStream;
-import fr.ensimag.deca.tools.SymbolTable.Symbol;
-import fr.ensimag.ima.pseudocode.*;
-import fr.ensimag.ima.pseudocode.instructions.*;
+import java.io.PrintStream;
+
 import org.apache.commons.lang.Validate;
 
-import java.io.PrintStream;
+import fr.ensimag.deca.DecacCompiler;
+import fr.ensimag.deca.context.ClassDefinition;
+import fr.ensimag.deca.context.ContextualError;
+import fr.ensimag.deca.context.EnvironmentExp;
+import fr.ensimag.deca.context.Type;
+import fr.ensimag.deca.tools.IndentPrintStream;
+import fr.ensimag.ima.pseudocode.GPRegister;
+import fr.ensimag.ima.pseudocode.Label;
+import fr.ensimag.ima.pseudocode.NullOperand;
+import fr.ensimag.ima.pseudocode.Register;
+import fr.ensimag.ima.pseudocode.RegisterOffset;
+import fr.ensimag.ima.pseudocode.instructions.BEQ;
+import fr.ensimag.ima.pseudocode.instructions.BRA;
+import fr.ensimag.ima.pseudocode.instructions.CMP;
+import fr.ensimag.ima.pseudocode.instructions.ERROR;
+import fr.ensimag.ima.pseudocode.instructions.FLOAT;
+import fr.ensimag.ima.pseudocode.instructions.INT;
+import fr.ensimag.ima.pseudocode.instructions.LEA;
+import fr.ensimag.ima.pseudocode.instructions.LOAD;
+import fr.ensimag.ima.pseudocode.instructions.WSTR;
 
 public class Cast extends AbstractExpr {
 
@@ -63,6 +77,38 @@ public class Cast extends AbstractExpr {
 
     @Override
     public void codeGenExpr(DecacCompiler compiler, GPRegister reg) {
-        throw new UnsupportedOperationException("not yet implemented");
+    //throw new UnsupportedOperationException("not yet implemented");
+    expr.codeGenExpr(compiler, reg);
+    Type exprType = expr.getType();
+    Type t = type.getType();
+    if (exprType.sameType(t) || (t.isClass() && exprType.isClass() && compiler.environmentType.assign_compatible(t, exprType))) {
+        return;
     }
+    else if (exprType.isInt() && t.isFloat()) {
+        compiler.addInstruction(new FLOAT(reg, reg));
+    }
+    else if (exprType.isFloat() && t.isInt()) {
+        compiler.addInstruction(new INT(reg, reg));
+    }
+    else if (exprType.isClass() && t.isClass()) {
+        Label loop_label =compiler.getLabelGestion().create("loop_label");
+        Label error_label =compiler.getLabelGestion().create("error_label");
+        Label end_label =compiler.getLabelGestion().create("end_label");
+        compiler.addInstruction(new CMP(new NullOperand(), reg));
+        compiler.addInstruction(new BEQ(end_label));
+        compiler.addInstruction(new LEA(type.getClassDefinition().getOperand(), Register.R0));
+        compiler.addInstruction(new LOAD(new RegisterOffset(0, reg), Register.R1));
+        compiler.addLabel(loop_label);
+        compiler.addInstruction(new CMP(Register.R0, Register.R1));
+        compiler.addInstruction(new BEQ(end_label));
+        compiler.addInstruction(new LOAD(new RegisterOffset(0, Register.R1), Register.R1));
+        compiler.addInstruction(new CMP(new NullOperand(), Register.R1));
+        compiler.addInstruction(new BEQ(error_label));
+        compiler.addInstruction(new BRA(loop_label));
+        compiler.addLabel(error_label);
+        compiler.addInstruction(new WSTR("ERREUR: Cast invalide"));
+        compiler.addInstruction(new ERROR());
+        compiler.addLabel(end_label);
+    }
+}
 }
