@@ -46,7 +46,7 @@ class C extends A {
     println("Il faut avoir d'Erreur");
 
 
-     c = (C) (a_b); 
+    c = (C) (a_b); 
     
     println("il n'y pasd'erreur (FAUX)");
 }

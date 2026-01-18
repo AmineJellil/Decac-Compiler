@@ -90,8 +90,10 @@ public class MethodBody extends AbstractMethodBody {
         pg.add(nSaved);
 
         int d = pg.getMax()+nbLocalvars;
-        tmp_prog.addFirst(new BOV(new Label("pile_pleine")));
-        tmp_prog.addFirst(new TSTO(d), "taille maximale de la pile");
+        if (!compiler.getCompilerOptions().getNoCheck()) {
+            tmp_prog.addFirst(new BOV(new Label("pile_pleine")));
+            tmp_prog.addFirst(new TSTO(d), "taille maximale de la pile");
+        }
         
         compiler.setProgram(ancien);
         ancien.append(tmp_prog);
