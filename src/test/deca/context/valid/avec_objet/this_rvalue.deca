@@ -1,0 +1,15 @@
+// Description:
+//    un class simple utilisant This
+//
+// Resultats:
+//
+// Historique:
+//    cree le 14/01/2026
+
+
+class A {
+    int x;
+    A set() {
+        return this;
+    }
+}

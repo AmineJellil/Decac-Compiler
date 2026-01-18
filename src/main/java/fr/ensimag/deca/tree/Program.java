@@ -109,6 +109,11 @@ public class Program extends AbstractProgram {
             compiler.addInstruction(new WSTR("Erreur : débordement arithmétique sur les flottants"));
             compiler.addInstruction(new WNL());
             compiler.addInstruction(new ERROR());
+            Label deref_null = new Label("deref_null");
+            compiler.addLabel(deref_null);
+            compiler.addInstruction(new WSTR("Erreur : dereferencement de null"));
+            compiler.addInstruction(new WNL());
+            compiler.addInstruction(new ERROR());
         }
         Label io_error = new Label("io_error");
         compiler.addLabel(io_error);
@@ -116,11 +121,6 @@ public class Program extends AbstractProgram {
         compiler.addInstruction(new WNL());
         compiler.addInstruction(new ERROR());
 
-        Label deref_null = new Label("deref_null");
-        compiler.addLabel(deref_null);
-        compiler.addInstruction(new WSTR("Erreur : dereferencement de null"));
-        compiler.addInstruction(new WNL());
-        compiler.addInstruction(new ERROR());
 
     }
 

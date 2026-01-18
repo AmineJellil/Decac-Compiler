@@ -1,9 +1,9 @@
 // Description:
-//    Programme qui teste une classe s'appelant class
+//    Programme qui teste une classe nomme class
 //
 // Resultats:
 //mismatched input 'class' expecting IDENT
-
+//
 // Historique:
 //    cree le 15/01/2026
 

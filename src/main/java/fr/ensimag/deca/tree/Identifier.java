@@ -253,10 +253,8 @@ public class Identifier extends AbstractIdentifier {
         Definition identDef = this.getDefinition();
         if (identDef.isField()){
             FieldDefinition fieldDef = (FieldDefinition) identDef;
-            GPRegister r = compiler.getRegistreGestion().getRegistre();
-            compiler.addInstruction(new LOAD(new RegisterOffset(-2, Register.LB), r));
-            compiler.addInstruction(new LOAD(new RegisterOffset(fieldDef.getIndex(), r), reg));
-            compiler.getRegistreGestion().freeRegistre(r);
+            compiler.addInstruction(new LOAD(new RegisterOffset(-2, Register.LB), reg));
+            compiler.addInstruction(new LOAD(new RegisterOffset(fieldDef.getIndex(), reg), reg));
         }
         else {
             compiler.addInstruction(new LOAD(getExpDefinition().getOperand(), reg));

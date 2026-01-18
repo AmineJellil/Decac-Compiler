@@ -1,0 +1,20 @@
+// Description:
+//    Programme qui teste une redefintion d'une classe
+//
+// Resultats:
+//La classe A est deja definie.
+//
+// Historique:
+//    cree le 17/01/2026
+
+class A {
+    int f(int x) {
+        return 1;
+    }
+}
+
+class A {
+    float g(int x, boolean a) {
+        return 1.0;
+    }
+}

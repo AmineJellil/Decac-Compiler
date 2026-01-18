@@ -1,0 +1,20 @@
+// Description:
+//    Programme qui teste une classe qui definit deux fois la meme methode avec type de retour different
+//
+// Resultats:
+//Le type de retour de la methode f n'est pas compatible avec celui de la super classe
+//
+// Historique:
+//    cree le 17/01/2026
+
+class A {
+    int f() {
+        return 1;
+    }
+}
+
+class B extends A {
+    float f() {
+        return 1.0;
+    }
+}

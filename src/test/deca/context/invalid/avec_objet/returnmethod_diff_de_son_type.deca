@@ -1,0 +1,13 @@
+// Description:
+//  Type non compatible pour l'affectation
+//
+// Resultats:
+//Erreur de Double definition
+//
+// Historique:
+//    cree le 17/01/2026
+
+class A {
+    int f(){return 3.4;}
+}
+

@@ -13,11 +13,17 @@ class A {
     void B(int val, int va, int v) {
         int k;
         y = val;
+        println(val);
     }
 }
 
 {
     int y = 5;
-    A x;
+    if (y == 5){
+        printlnx(y);
+    }else{
+        println(y);
+    }
+    A x = new A();
     x.B(y,y,y);
 }

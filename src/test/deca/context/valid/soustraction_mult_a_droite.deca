@@ -1,0 +1,17 @@
+// Description:
+//    programme qui contient une soustraction avec multiplication a droite
+//
+// Resultats:
+// 14
+//
+// Historique:
+//    cree le 18/01/2026
+
+{
+    int a = 20;
+    int b = 2;
+    int c = 3;
+
+    int d = a - b * c;
+    print(d);
+}

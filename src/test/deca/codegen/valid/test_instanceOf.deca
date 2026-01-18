@@ -1,0 +1,47 @@
+// Description:
+//    Test complet pour l'operateur instanceof
+//
+// Resultats:
+//    Test 1 (B is A): Vrai
+//    Test 2 (A is B): Faux
+//    Test 3 (B is Object): Vrai
+//    Test 4 (Exact Type): Vrai
+//
+
+
+class A {
+}
+
+class B extends A {
+}
+
+{
+    A a = new A();
+    B b = new B();
+
+
+    if (b instanceof A) {
+        println("Test 1 (B instanceof A): Vrai");
+    } else {
+        println("Test 1 (B instanceof A): Faux");
+    }
+
+    if (a instanceof B) {
+        println("Test 2 (A instanceof B): Vrai");
+    } else {
+        println("Test 2 (A instanceof B): Faux");
+    }
+
+    if (b instanceof Object) {
+        println("Test 3 (B instanceof Object): Vrai");
+    } else {
+        println("Test 3 (B instanceof Object): Faux");
+    }
+
+    if (a instanceof A) {
+        println("Test 4 (A instanceof A): Vrai");
+    } else {
+        println("Test 4 (A instanceof A): Faux");
+    }
+    
+}

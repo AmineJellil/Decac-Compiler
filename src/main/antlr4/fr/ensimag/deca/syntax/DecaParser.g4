@@ -309,7 +309,8 @@ inequality_expr returns[AbstractExpr tree]
     | e1=inequality_expr INSTANCEOF type {
             assert($e1.tree != null);
             assert($type.tree != null);
-            // @Oussama : Optional TODO : Programme complet
+            $tree = new InstanceOf($e1.tree, $type.tree);
+            setLocation($tree, $INSTANCEOF);
         }
     ;
 
@@ -607,6 +608,13 @@ decl_method[ListDeclMethod l]
             setLocation(declMethod, $ident.start);
         }
       | ASM OPARENT code=multi_line_string CPARENT SEMI {
+            StringLiteral asmCodeLit = new StringLiteral($code.text);
+            asmCodeLit.setLocation($code.location);
+            AbstractMethodBody methodBody = new MethodAsmBody(asmCodeLit);
+            methodBody.setLocation($code.location);
+            AbstractDeclMethod declMethod = new DeclMethod($type.tree, $ident.tree, $params.tree, methodBody);
+            $l.add(declMethod);
+            setLocation(declMethod, $ident.start);
         }
       ) {
         }
