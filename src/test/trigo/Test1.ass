@@ -2546,7 +2546,6 @@ code.Math.arctanApprox:
 	PUSH R3
 	PUSH R4
 	PUSH R5
-	PUSH R6
 	ADDSP #7
 	LOAD #1, R2
 	STORE R2, 3(LB)
@@ -2643,10 +2642,11 @@ lable318_Fin:
 lable315_if_else:
 lable316_if_end:
 	LOAD 4(LB), R2
+	LOAD #16, R3
+	CMP #0, R3
+	BEQ division_zero
+	QUO R3, R2
 	FLOAT R2, R2
-	LOAD #0x1.0p4, R3
-	DIV R3, R2
-	BOV overflow_error
 	STORE R2, 5(LB)
 	ADDSP #2
 	LOAD -2(LB), R2	; chargement de l'adresse de l'objet this
@@ -2664,16 +2664,16 @@ lable316_if_end:
 	STORE R2, 6(LB)
 	LOAD -3(LB), R2
 	LOAD 5(LB), R3
-	LOAD #0x1.0p0, R4
-	LOAD 5(LB), R5
-	LOAD -3(LB), R6
-	MUL R6, R5
-	BOV overflow_error
-	ADD R5, R4
-	BOV overflow_error
-	DIV R4, R3
-	BOV overflow_error
 	SUB R3, R2
+	BOV overflow_error
+	LOAD #0x1.0p0, R3
+	LOAD 5(LB), R4
+	LOAD -3(LB), R5
+	MUL R5, R4
+	BOV overflow_error
+	ADD R4, R3
+	BOV overflow_error
+	DIV R3, R2
 	BOV overflow_error
 	STORE R2, 7(LB)
 	LOAD 6(LB), R2
@@ -2729,7 +2729,6 @@ lable322_if_end:
 	ERROR
 fin.Math.arctanApprox:
 	SUBSP #7
-	POP R6
 	POP R5
 	POP R4
 	POP R3

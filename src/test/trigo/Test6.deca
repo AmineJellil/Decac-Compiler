@@ -1,0 +1,25 @@
+// Test dérivée de asin : (asin(x+h)-asin(x))/h ≈ 1/sqrt(1-x^2) pour x dans ]-1,1[
+#include "Math.decah"
+{
+    Math m = new Math();
+    float x;
+    float h = 1.0/10000000.0;
+    float taux, derivtheo;
+    float ecartmax = 0;
+    float xmax = 0;
+
+    x = -0.9;
+    while (x < 0.9) {
+        taux = (m.asin(x + h) - m.asin(x)) / h;
+        derivtheo = 1.0 / m.racine(1.0 - x*x);
+
+        if (m.abs(derivtheo - taux) > ecartmax) {
+            ecartmax = m.abs(derivtheo - taux);
+            xmax = x;
+        }
+        x = x + 0.1;
+    }
+
+    println(ecartmax);
+    println(xmax);
+}

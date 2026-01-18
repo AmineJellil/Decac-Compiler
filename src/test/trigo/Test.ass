@@ -73,7 +73,8 @@
 	STORE R2, 0(SP)	; empilement de l'objet
 	CMP #null, R2	; test si l'objet n'est pas null
 	BEQ deref_null	; saut vers erreur déréférencement null
-	LOAD 4(GB), R2
+	LOAD #100, R2
+	FLOAT R2, R2
 	STORE R2, -1(SP)	; empilement d'un argument
 	LOAD 0(SP), R2	; adresse de l'objet
 	LOAD 0(R2), R2	; accès à la VTable
@@ -81,51 +82,23 @@
 	BSR R2
 	SUBSP #2
 	LOAD R0, R2
+	LOAD R2, R1
+	WFLOAT
+	WNL
 	ADDSP #2
-	LOAD 3(GB), R3
-	STORE R3, 0(SP)	; empilement de l'objet
-	CMP #null, R3	; test si l'objet n'est pas null
+	LOAD 3(GB), R2
+	STORE R2, 0(SP)	; empilement de l'objet
+	CMP #null, R2	; test si l'objet n'est pas null
 	BEQ deref_null	; saut vers erreur déréférencement null
-	LOAD 4(GB), R3
-	STORE R3, -1(SP)	; empilement d'un argument
-	LOAD 0(SP), R3	; adresse de l'objet
-	LOAD 0(R3), R3	; accès à la VTable
-	LOAD 16(R3), R3	; accès à la méthode
-	BSR R3
+	LOAD #100, R2
+	FLOAT R2, R2
+	STORE R2, -1(SP)	; empilement d'un argument
+	LOAD 0(SP), R2	; adresse de l'objet
+	LOAD 0(R2), R2	; accès à la VTable
+	LOAD 15(R2), R2	; accès à la méthode
+	BSR R2
 	SUBSP #2
-	LOAD R0, R3
-	MUL R3, R2
-	BOV overflow_error
-	ADDSP #2
-	LOAD 3(GB), R3
-	STORE R3, 0(SP)	; empilement de l'objet
-	CMP #null, R3	; test si l'objet n'est pas null
-	BEQ deref_null	; saut vers erreur déréférencement null
-	LOAD 4(GB), R3
-	STORE R3, -1(SP)	; empilement d'un argument
-	LOAD 0(SP), R3	; adresse de l'objet
-	LOAD 0(R3), R3	; accès à la VTable
-	LOAD 15(R3), R3	; accès à la méthode
-	BSR R3
-	SUBSP #2
-	LOAD R0, R3
-	ADDSP #2
-	LOAD 3(GB), R4
-	STORE R4, 0(SP)	; empilement de l'objet
-	CMP #null, R4	; test si l'objet n'est pas null
-	BEQ deref_null	; saut vers erreur déréférencement null
-	LOAD 4(GB), R4
-	STORE R4, -1(SP)	; empilement d'un argument
-	LOAD 0(SP), R4	; adresse de l'objet
-	LOAD 0(R4), R4	; accès à la VTable
-	LOAD 15(R4), R4	; accès à la méthode
-	BSR R4
-	SUBSP #2
-	LOAD R0, R4
-	MUL R4, R3
-	BOV overflow_error
-	ADD R3, R2
-	BOV overflow_error
+	LOAD R0, R2
 	LOAD R2, R1
 	WFLOAT
 	WNL
@@ -1404,6 +1377,14 @@ code.Math.sinApprox:
 	SUBSP #2
 	LOAD R0, R2
 	STORE R2, 3(LB)
+	LOAD #0, R2
+	STORE R2, 5(LB)
+	LOAD 3(LB), R2
+	LOAD #4, R3
+	CMP #0, R3
+	BEQ division_zero
+	REM R3, R2
+	STORE R2, 15(LB)
 	LOAD -3(LB), R2
 	LOAD 3(LB), R3
 	FLOAT R3, R3
@@ -1414,14 +1395,6 @@ code.Math.sinApprox:
 	SUB R3, R2
 	BOV overflow_error
 	STORE R2, 4(LB)
-	LOAD #0, R2
-	STORE R2, 5(LB)
-	LOAD 3(LB), R2
-	LOAD #4, R3
-	CMP #0, R3
-	BEQ division_zero
-	REM R3, R2
-	STORE R2, 15(LB)
 	LOAD 15(LB), R2
 	LOAD #0, R3
 	CMP R3, R2
@@ -1695,13 +1668,13 @@ fin.Math.sinApprox:
 	POP R2
 	RTS
 code.Math.cosApprox:
-	TSTO #16	; taille maximale de la pile
+	TSTO #17	; taille maximale de la pile
 	BOV pile_pleine
 	PUSH R2
 	PUSH R3
 	PUSH R4
 	PUSH R5
-	ADDSP #12
+	ADDSP #13
 	ADDSP #2
 	LOAD -2(LB), R2	; chargement de l'adresse de l'objet this
 	STORE R2, 0(SP)	; empilement de l'objet
@@ -1720,6 +1693,14 @@ code.Math.cosApprox:
 	SUBSP #2
 	LOAD R0, R2
 	STORE R2, 3(LB)
+	LOAD #1, R2
+	STORE R2, 14(LB)
+	LOAD 3(LB), R2
+	LOAD #4, R3
+	CMP #0, R3
+	BEQ division_zero
+	REM R3, R2
+	STORE R2, 15(LB)
 	LOAD -3(LB), R2
 	LOAD 3(LB), R3
 	FLOAT R3, R3
@@ -1730,13 +1711,7 @@ code.Math.cosApprox:
 	SUB R3, R2
 	BOV overflow_error
 	STORE R2, 4(LB)
-	LOAD 3(LB), R2
-	LOAD #4, R3
-	CMP #0, R3
-	BEQ division_zero
-	REM R3, R2
-	STORE R2, 14(LB)
-	LOAD 14(LB), R2
+	LOAD 15(LB), R2
 	LOAD #0, R3
 	CMP R3, R2
 	BLT lable273_Vrai
@@ -1747,10 +1722,10 @@ lable273_Vrai:
 lable274_Fin:
 	CMP #0, R2
 	BEQ lable271_if_else
-	LOAD 14(LB), R3
+	LOAD 15(LB), R3
 	LOAD #4, R4
 	ADD R4, R3
-	STORE R3, 14(LB)
+	STORE R3, 15(LB)
 	BRA lable272_if_end
 lable271_if_else:
 lable272_if_end:
@@ -1768,6 +1743,9 @@ lable278_Fin:
 	LOAD 4(LB), R3
 	OPP R3, R3
 	STORE R3, 4(LB)
+	LOAD #1, R3
+	OPP R3, R3
+	STORE R3, 14(LB)
 	BRA lable276_if_end
 lable275_if_else:
 lable276_if_end:
@@ -1936,7 +1914,8 @@ lable288_if_end:
 	BOV overflow_error
 	STORE R2, 13(LB)
 	LOAD 14(LB), R2
-	LOAD #0, R3
+	LOAD #1, R3
+	OPP R3, R3
 	CMP R3, R2
 	BEQ lable293_Vrai
 	LOAD #0, R2
@@ -1946,52 +1925,69 @@ lable293_Vrai:
 lable294_Fin:
 	CMP #0, R2
 	BEQ lable291_if_else
-	LOAD 13(LB), R0
-	BRA fin.Math.cosApprox
+	LOAD 12(LB), R3
+	OPP R3, R3
+	STORE R3, 12(LB)
 	BRA lable292_if_end
 lable291_if_else:
-	LOAD 14(LB), R3
-	LOAD #1, R4
-	CMP R4, R3
-	BEQ lable297_Vrai
+lable292_if_end:
+	LOAD 15(LB), R2
 	LOAD #0, R3
+	CMP R3, R2
+	BEQ lable297_Vrai
+	LOAD #0, R2
 	BRA lable298_Fin
 lable297_Vrai:
-	LOAD #1, R3
+	LOAD #1, R2
 lable298_Fin:
-	CMP #0, R3
+	CMP #0, R2
 	BEQ lable295_if_else
-	LOAD 12(LB), R0
-	OPP R0, R0
+	LOAD 13(LB), R0
 	BRA fin.Math.cosApprox
 	BRA lable296_if_end
 lable295_if_else:
-	LOAD 14(LB), R4
-	LOAD #2, R5
-	CMP R5, R4
+	LOAD 15(LB), R3
+	LOAD #1, R4
+	CMP R4, R3
 	BEQ lable301_Vrai
-	LOAD #0, R4
+	LOAD #0, R3
 	BRA lable302_Fin
 lable301_Vrai:
-	LOAD #1, R4
+	LOAD #1, R3
 lable302_Fin:
-	CMP #0, R4
+	CMP #0, R3
 	BEQ lable299_if_else
-	LOAD 13(LB), R0
+	LOAD 12(LB), R0
 	OPP R0, R0
 	BRA fin.Math.cosApprox
 	BRA lable300_if_end
 lable299_if_else:
+	LOAD 15(LB), R4
+	LOAD #2, R5
+	CMP R5, R4
+	BEQ lable305_Vrai
+	LOAD #0, R4
+	BRA lable306_Fin
+lable305_Vrai:
+	LOAD #1, R4
+lable306_Fin:
+	CMP #0, R4
+	BEQ lable303_if_else
+	LOAD 13(LB), R0
+	OPP R0, R0
+	BRA fin.Math.cosApprox
+	BRA lable304_if_end
+lable303_if_else:
 	LOAD 12(LB), R0
 	BRA fin.Math.cosApprox
+lable304_if_end:
 lable300_if_end:
 lable296_if_end:
-lable292_if_end:
 	WSTR "Erreur : sortie de la methode Math.cosApprox sans return"
 	WNL
 	ERROR
 fin.Math.cosApprox:
-	SUBSP #12
+	SUBSP #13
 	POP R5
 	POP R4
 	POP R3
@@ -2090,36 +2086,13 @@ code.Math.arctanApprox:
 	PUSH R3
 	PUSH R4
 	PUSH R5
-	PUSH R6
 	ADDSP #7
 	LOAD #1, R2
 	STORE R2, 3(LB)
 	LOAD -3(LB), R2
 	LOAD #0x0.0p0, R3
 	CMP R3, R2
-	BLT lable305_Vrai
-	LOAD #0, R2
-	BRA lable306_Fin
-lable305_Vrai:
-	LOAD #1, R2
-lable306_Fin:
-	CMP #0, R2
-	BEQ lable303_if_else
-	LOAD -3(LB), R3
-	OPP R3, R3
-	STORE R3, -3(LB)
-	LOAD #1, R3
-	OPP R3, R3
-	STORE R3, 3(LB)
-	BRA lable304_if_end
-lable303_if_else:
-lable304_if_end:
-	LOAD #0, R2
-	STORE R2, 9(LB)
-	LOAD -3(LB), R2
-	LOAD #0x1.0p0, R3
-	CMP R3, R2
-	BGT lable309_Vrai
+	BLT lable309_Vrai
 	LOAD #0, R2
 	BRA lable310_Fin
 lable309_Vrai:
@@ -2127,6 +2100,28 @@ lable309_Vrai:
 lable310_Fin:
 	CMP #0, R2
 	BEQ lable307_if_else
+	LOAD -3(LB), R3
+	OPP R3, R3
+	STORE R3, -3(LB)
+	LOAD #1, R3
+	OPP R3, R3
+	STORE R3, 3(LB)
+	BRA lable308_if_end
+lable307_if_else:
+lable308_if_end:
+	LOAD #0, R2
+	STORE R2, 9(LB)
+	LOAD -3(LB), R2
+	LOAD #0x1.0p0, R3
+	CMP R3, R2
+	BGT lable313_Vrai
+	LOAD #0, R2
+	BRA lable314_Fin
+lable313_Vrai:
+	LOAD #1, R2
+lable314_Fin:
+	CMP #0, R2
+	BEQ lable311_if_else
 	LOAD #0x1.0p0, R3
 	LOAD -3(LB), R4
 	DIV R4, R3
@@ -2134,9 +2129,9 @@ lable310_Fin:
 	STORE R3, -3(LB)
 	LOAD #1, R3
 	STORE R3, 9(LB)
-	BRA lable308_if_end
-lable307_if_else:
-lable308_if_end:
+	BRA lable312_if_end
+lable311_if_else:
+lable312_if_end:
 	ADDSP #2
 	LOAD -2(LB), R2	; chargement de l'adresse de l'objet this
 	STORE R2, 0(SP)	; empilement de l'objet
@@ -2157,23 +2152,7 @@ lable308_if_end:
 	LOAD 4(LB), R2
 	LOAD #0, R3
 	CMP R3, R2
-	BLT lable313_Vrai
-	LOAD #0, R2
-	BRA lable314_Fin
-lable313_Vrai:
-	LOAD #1, R2
-lable314_Fin:
-	CMP #0, R2
-	BEQ lable311_if_else
-	LOAD #0, R3
-	STORE R3, 4(LB)
-	BRA lable312_if_end
-lable311_if_else:
-lable312_if_end:
-	LOAD 4(LB), R2
-	LOAD #16, R3
-	CMP R3, R2
-	BGT lable317_Vrai
+	BLT lable317_Vrai
 	LOAD #0, R2
 	BRA lable318_Fin
 lable317_Vrai:
@@ -2181,16 +2160,33 @@ lable317_Vrai:
 lable318_Fin:
 	CMP #0, R2
 	BEQ lable315_if_else
-	LOAD #16, R3
+	LOAD #0, R3
 	STORE R3, 4(LB)
 	BRA lable316_if_end
 lable315_if_else:
 lable316_if_end:
 	LOAD 4(LB), R2
+	LOAD #16, R3
+	CMP R3, R2
+	BGT lable321_Vrai
+	LOAD #0, R2
+	BRA lable322_Fin
+lable321_Vrai:
+	LOAD #1, R2
+lable322_Fin:
+	CMP #0, R2
+	BEQ lable319_if_else
+	LOAD #16, R3
+	STORE R3, 4(LB)
+	BRA lable320_if_end
+lable319_if_else:
+lable320_if_end:
+	LOAD 4(LB), R2
+	LOAD #16, R3
+	CMP #0, R3
+	BEQ division_zero
+	QUO R3, R2
 	FLOAT R2, R2
-	LOAD #0x1.0p4, R3
-	DIV R3, R2
-	BOV overflow_error
 	STORE R2, 5(LB)
 	ADDSP #2
 	LOAD -2(LB), R2	; chargement de l'adresse de l'objet this
@@ -2208,16 +2204,16 @@ lable316_if_end:
 	STORE R2, 6(LB)
 	LOAD -3(LB), R2
 	LOAD 5(LB), R3
-	LOAD #0x1.0p0, R4
-	LOAD 5(LB), R5
-	LOAD -3(LB), R6
-	MUL R6, R5
-	BOV overflow_error
-	ADD R5, R4
-	BOV overflow_error
-	DIV R4, R3
-	BOV overflow_error
 	SUB R3, R2
+	BOV overflow_error
+	LOAD #0x1.0p0, R3
+	LOAD 5(LB), R4
+	LOAD -3(LB), R5
+	MUL R5, R4
+	BOV overflow_error
+	ADD R4, R3
+	BOV overflow_error
+	DIV R3, R2
 	BOV overflow_error
 	STORE R2, 7(LB)
 	LOAD 6(LB), R2
@@ -2239,33 +2235,33 @@ lable316_if_end:
 	STORE R2, 8(LB)
 	LOAD 9(LB), R2
 	CMP #0, R2
-	BEQ lable319_if_else
+	BEQ lable323_if_else
 	LOAD -2(LB), R4
 	LOAD 2(R4), R3
 	LOAD 8(LB), R4
 	SUB R4, R3
 	BOV overflow_error
 	STORE R3, 8(LB)
-	BRA lable320_if_end
-lable319_if_else:
-lable320_if_end:
+	BRA lable324_if_end
+lable323_if_else:
+lable324_if_end:
 	LOAD 3(LB), R2
 	LOAD #0, R3
 	CMP R3, R2
-	BLT lable323_Vrai
+	BLT lable327_Vrai
 	LOAD #0, R2
-	BRA lable324_Fin
-lable323_Vrai:
+	BRA lable328_Fin
+lable327_Vrai:
 	LOAD #1, R2
-lable324_Fin:
+lable328_Fin:
 	CMP #0, R2
-	BEQ lable321_if_else
+	BEQ lable325_if_else
 	LOAD 8(LB), R3
 	OPP R3, R3
 	STORE R3, 8(LB)
-	BRA lable322_if_end
-lable321_if_else:
-lable322_if_end:
+	BRA lable326_if_end
+lable325_if_else:
+lable326_if_end:
 	LOAD 8(LB), R0
 	BRA fin.Math.arctanApprox
 	WSTR "Erreur : sortie de la methode Math.arctanApprox sans return"
@@ -2273,7 +2269,6 @@ lable322_if_end:
 	ERROR
 fin.Math.arctanApprox:
 	SUBSP #7
-	POP R6
 	POP R5
 	POP R4
 	POP R3
@@ -2293,27 +2288,7 @@ code.Math.arcsinApprox:
 	LOAD -3(LB), R2
 	LOAD #0x0.0p0, R3
 	CMP R3, R2
-	BLT lable327_Vrai
-	LOAD #0, R2
-	BRA lable328_Fin
-lable327_Vrai:
-	LOAD #1, R2
-lable328_Fin:
-	CMP #0, R2
-	BEQ lable325_if_else
-	LOAD -3(LB), R3
-	OPP R3, R3
-	STORE R3, -3(LB)
-	LOAD #1, R3
-	OPP R3, R3
-	STORE R3, 3(LB)
-	BRA lable326_if_end
-lable325_if_else:
-lable326_if_end:
-	LOAD -3(LB), R2
-	LOAD #0x1.0p-1, R3
-	CMP R3, R2
-	BGT lable331_Vrai
+	BLT lable331_Vrai
 	LOAD #0, R2
 	BRA lable332_Fin
 lable331_Vrai:
@@ -2321,6 +2296,26 @@ lable331_Vrai:
 lable332_Fin:
 	CMP #0, R2
 	BEQ lable329_if_else
+	LOAD -3(LB), R3
+	OPP R3, R3
+	STORE R3, -3(LB)
+	LOAD #1, R3
+	OPP R3, R3
+	STORE R3, 3(LB)
+	BRA lable330_if_end
+lable329_if_else:
+lable330_if_end:
+	LOAD -3(LB), R2
+	LOAD #0x1.0p-1, R3
+	CMP R3, R2
+	BGT lable335_Vrai
+	LOAD #0, R2
+	BRA lable336_Fin
+lable335_Vrai:
+	LOAD #1, R2
+lable336_Fin:
+	CMP #0, R2
+	BEQ lable333_if_else
 	ADDSP #2
 	LOAD -2(LB), R3	; chargement de l'adresse de l'objet this
 	STORE R3, 0(SP)	; empilement de l'objet
@@ -2364,8 +2359,8 @@ lable332_Fin:
 	SUB R4, R3
 	BOV overflow_error
 	STORE R3, 4(LB)
-	BRA lable330_if_end
-lable329_if_else:
+	BRA lable334_if_end
+lable333_if_else:
 	ADDSP #2
 	LOAD -2(LB), R3	; chargement de l'adresse de l'objet this
 	STORE R3, 0(SP)	; empilement de l'objet
@@ -2401,24 +2396,24 @@ lable329_if_else:
 	SUBSP #2
 	LOAD R0, R3
 	STORE R3, 4(LB)
-lable330_if_end:
+lable334_if_end:
 	LOAD 3(LB), R2
 	LOAD #0, R3
 	CMP R3, R2
-	BLT lable335_Vrai
+	BLT lable339_Vrai
 	LOAD #0, R2
-	BRA lable336_Fin
-lable335_Vrai:
+	BRA lable340_Fin
+lable339_Vrai:
 	LOAD #1, R2
-lable336_Fin:
+lable340_Fin:
 	CMP #0, R2
-	BEQ lable333_if_else
+	BEQ lable337_if_else
 	LOAD 4(LB), R3
 	OPP R3, R3
 	STORE R3, 4(LB)
-	BRA lable334_if_end
-lable333_if_else:
-lable334_if_end:
+	BRA lable338_if_end
+lable337_if_else:
+lable338_if_end:
 	LOAD 4(LB), R0
 	BRA fin.Math.arcsinApprox
 	WSTR "Erreur : sortie de la methode Math.arcsinApprox sans return"
@@ -2542,24 +2537,7 @@ code.Math.exposant:
 	LOAD -3(LB), R2
 	LOAD #0x0.0p0, R3
 	CMP R3, R2
-	BEQ lable339_Vrai
-	LOAD #0, R2
-	BRA lable340_Fin
-lable339_Vrai:
-	LOAD #1, R2
-lable340_Fin:
-	CMP #0, R2
-	BEQ lable337_if_else
-	LOAD #149, R0
-	OPP R0, R0
-	BRA fin.Math.exposant
-	BRA lable338_if_end
-lable337_if_else:
-lable338_if_end:
-	LOAD -3(LB), R2
-	LOAD #0x1.0p0, R3
-	CMP R3, R2
-	BGE lable343_Vrai
+	BEQ lable343_Vrai
 	LOAD #0, R2
 	BRA lable344_Fin
 lable343_Vrai:
@@ -2567,45 +2545,23 @@ lable343_Vrai:
 lable344_Fin:
 	CMP #0, R2
 	BEQ lable341_if_else
-lable345_while_cond:
-	ADDSP #3
-	LOAD -2(LB), R3	; chargement de l'adresse de l'objet this
-	STORE R3, 0(SP)	; empilement de l'objet
-	CMP #null, R3	; test si l'objet n'est pas null
-	BEQ deref_null	; saut vers erreur déréférencement null
-	LOAD #2, R3
-	FLOAT R3, R3
-	STORE R3, -1(SP)	; empilement d'un argument
-	LOAD 3(LB), R3
-	STORE R3, -2(SP)	; empilement d'un argument
-	LOAD 0(SP), R3	; adresse de l'objet
-	LOAD 0(R3), R3	; accès à la VTable
-	LOAD 20(R3), R3	; accès à la méthode
-	BSR R3
-	SUBSP #3
-	LOAD R0, R3
-	LOAD -3(LB), R4
-	CMP R4, R3
-	BLE lable347_Vrai
-	LOAD #0, R3
-	BRA lable348_Fin
-lable347_Vrai:
-	LOAD #1, R3
-lable348_Fin:
-	CMP #0, R3
-	BEQ lable346_while_end
-	LOAD 3(LB), R3
-	LOAD #1, R4
-	ADD R4, R3
-	STORE R3, 3(LB)
-	BRA lable345_while_cond
-lable346_while_end:
-	LOAD 3(LB), R0
-	LOAD #1, R3
-	SUB R3, R0
+	LOAD #149, R0
+	OPP R0, R0
 	BRA fin.Math.exposant
 	BRA lable342_if_end
 lable341_if_else:
+lable342_if_end:
+	LOAD -3(LB), R2
+	LOAD #0x1.0p0, R3
+	CMP R3, R2
+	BGE lable347_Vrai
+	LOAD #0, R2
+	BRA lable348_Fin
+lable347_Vrai:
+	LOAD #1, R2
+lable348_Fin:
+	CMP #0, R2
+	BEQ lable345_if_else
 lable349_while_cond:
 	ADDSP #3
 	LOAD -2(LB), R3	; chargement de l'adresse de l'objet this
@@ -2625,7 +2581,7 @@ lable349_while_cond:
 	LOAD R0, R3
 	LOAD -3(LB), R4
 	CMP R4, R3
-	BGT lable351_Vrai
+	BLE lable351_Vrai
 	LOAD #0, R3
 	BRA lable352_Fin
 lable351_Vrai:
@@ -2635,13 +2591,52 @@ lable352_Fin:
 	BEQ lable350_while_end
 	LOAD 3(LB), R3
 	LOAD #1, R4
-	SUB R4, R3
+	ADD R4, R3
 	STORE R3, 3(LB)
 	BRA lable349_while_cond
 lable350_while_end:
 	LOAD 3(LB), R0
+	LOAD #1, R3
+	SUB R3, R0
 	BRA fin.Math.exposant
-lable342_if_end:
+	BRA lable346_if_end
+lable345_if_else:
+lable353_while_cond:
+	ADDSP #3
+	LOAD -2(LB), R3	; chargement de l'adresse de l'objet this
+	STORE R3, 0(SP)	; empilement de l'objet
+	CMP #null, R3	; test si l'objet n'est pas null
+	BEQ deref_null	; saut vers erreur déréférencement null
+	LOAD #2, R3
+	FLOAT R3, R3
+	STORE R3, -1(SP)	; empilement d'un argument
+	LOAD 3(LB), R3
+	STORE R3, -2(SP)	; empilement d'un argument
+	LOAD 0(SP), R3	; adresse de l'objet
+	LOAD 0(R3), R3	; accès à la VTable
+	LOAD 20(R3), R3	; accès à la méthode
+	BSR R3
+	SUBSP #3
+	LOAD R0, R3
+	LOAD -3(LB), R4
+	CMP R4, R3
+	BGT lable355_Vrai
+	LOAD #0, R3
+	BRA lable356_Fin
+lable355_Vrai:
+	LOAD #1, R3
+lable356_Fin:
+	CMP #0, R3
+	BEQ lable354_while_end
+	LOAD 3(LB), R3
+	LOAD #1, R4
+	SUB R4, R3
+	STORE R3, 3(LB)
+	BRA lable353_while_cond
+lable354_while_end:
+	LOAD 3(LB), R0
+	BRA fin.Math.exposant
+lable346_if_end:
 	WSTR "Erreur : sortie de la methode Math.exposant sans return"
 	WNL
 	ERROR
@@ -2663,19 +2658,19 @@ code.Math.puiss:
 	LOAD -4(LB), R2
 	LOAD #0, R3
 	CMP R3, R2
-	BEQ lable355_Vrai
+	BEQ lable359_Vrai
 	LOAD #0, R2
-	BRA lable356_Fin
-lable355_Vrai:
+	BRA lable360_Fin
+lable359_Vrai:
 	LOAD #1, R2
-lable356_Fin:
+lable360_Fin:
 	CMP #0, R2
-	BEQ lable353_if_else
+	BEQ lable357_if_else
 	LOAD #1, R0
 	FLOAT R0, R0
 	BRA fin.Math.puiss
-	BRA lable354_if_end
-lable353_if_else:
+	BRA lable358_if_end
+lable357_if_else:
 	LOAD -4(LB), R3
 	LOAD #2, R4
 	CMP #0, R4
@@ -2683,14 +2678,14 @@ lable353_if_else:
 	REM R4, R3
 	LOAD #0, R4
 	CMP R4, R3
-	BEQ lable359_Vrai
+	BEQ lable363_Vrai
 	LOAD #0, R3
-	BRA lable360_Fin
-lable359_Vrai:
+	BRA lable364_Fin
+lable363_Vrai:
 	LOAD #1, R3
-lable360_Fin:
+lable364_Fin:
 	CMP #0, R3
-	BEQ lable357_if_else
+	BEQ lable361_if_else
 	ADDSP #3
 	LOAD -2(LB), R4	; chargement de l'adresse de l'objet this
 	STORE R4, 0(SP)	; empilement de l'objet
@@ -2716,19 +2711,19 @@ lable360_Fin:
 	MUL R4, R0
 	BOV overflow_error
 	BRA fin.Math.puiss
-	BRA lable358_if_end
-lable357_if_else:
+	BRA lable362_if_end
+lable361_if_else:
 	LOAD -4(LB), R4
 	LOAD #0, R5
 	CMP R5, R4
-	BLT lable363_Vrai
+	BLT lable367_Vrai
 	LOAD #0, R4
-	BRA lable364_Fin
-lable363_Vrai:
+	BRA lable368_Fin
+lable367_Vrai:
 	LOAD #1, R4
-lable364_Fin:
+lable368_Fin:
 	CMP #0, R4
-	BEQ lable361_if_else
+	BEQ lable365_if_else
 	ADDSP #3
 	LOAD -2(LB), R5	; chargement de l'adresse de l'objet this
 	STORE R5, 0(SP)	; empilement de l'objet
@@ -2759,8 +2754,8 @@ lable364_Fin:
 	DIV R5, R0
 	BOV overflow_error
 	BRA fin.Math.puiss
-	BRA lable362_if_end
-lable361_if_else:
+	BRA lable366_if_end
+lable365_if_else:
 	ADDSP #3
 	LOAD -2(LB), R5	; chargement de l'adresse de l'objet this
 	STORE R5, 0(SP)	; empilement de l'objet
@@ -2791,9 +2786,9 @@ lable361_if_else:
 	MUL R5, R0
 	BOV overflow_error
 	BRA fin.Math.puiss
+lable366_if_end:
 lable362_if_end:
 lable358_if_end:
-lable354_if_end:
 	WSTR "Erreur : sortie de la methode Math.puiss sans return"
 	WNL
 	ERROR
@@ -2814,19 +2809,19 @@ code.Math.ulp:
 	LOAD -3(LB), R2
 	LOAD -3(LB), R3
 	CMP R3, R2
-	BNE lable367_Vrai
+	BNE lable371_Vrai
 	LOAD #0, R2
-	BRA lable368_Fin
-lable367_Vrai:
+	BRA lable372_Fin
+lable371_Vrai:
 	LOAD #1, R2
-lable368_Fin:
+lable372_Fin:
 	CMP #0, R2
-	BEQ lable365_if_else
+	BEQ lable369_if_else
 	LOAD -3(LB), R0
 	BRA fin.Math.ulp
-	BRA lable366_if_end
-lable365_if_else:
-lable366_if_end:
+	BRA lable370_if_end
+lable369_if_else:
+lable370_if_end:
 	ADDSP #2
 	LOAD -2(LB), R2	; chargement de l'adresse de l'objet this
 	STORE R2, 0(SP)	; empilement de l'objet
@@ -2844,42 +2839,19 @@ lable366_if_end:
 	LOAD 3(LB), R2
 	LOAD #0x0.0p0, R3
 	CMP R3, R2
-	BNE lable373_Vrai
+	BNE lable377_Vrai
 	LOAD #0, R2
-	BRA lable374_Fin
-lable373_Vrai:
+	BRA lable378_Fin
+lable377_Vrai:
 	LOAD #1, R2
-lable374_Fin:
+lable378_Fin:
 	CMP #0, R2
-	BEQ lable371_Faux
+	BEQ lable375_Faux
 	LOAD 3(LB), R2
 	LOAD 3(LB), R3
 	ADD R3, R2
 	BOV overflow_error
 	LOAD 3(LB), R3
-	CMP R3, R2
-	BEQ lable375_Vrai
-	LOAD #0, R2
-	BRA lable376_Fin
-lable375_Vrai:
-	LOAD #1, R2
-lable376_Fin:
-	CMP #0, R2
-	BEQ lable371_Faux
-	LOAD #1, R2
-	BRA lable372_Fin
-lable371_Faux:
-	LOAD #0, R2
-lable372_Fin:
-	CMP #0, R2
-	BEQ lable369_if_else
-	LOAD 3(LB), R0
-	BRA fin.Math.ulp
-	BRA lable370_if_end
-lable369_if_else:
-lable370_if_end:
-	LOAD 3(LB), R2
-	LOAD #0x0.0p0, R3
 	CMP R3, R2
 	BEQ lable379_Vrai
 	LOAD #0, R2
@@ -2888,45 +2860,23 @@ lable379_Vrai:
 	LOAD #1, R2
 lable380_Fin:
 	CMP #0, R2
-	BEQ lable377_if_else
-	ADDSP #3
-	LOAD -2(LB), R0	; chargement de l'adresse de l'objet this
-	STORE R0, 0(SP)	; empilement de l'objet
-	CMP #null, R0	; test si l'objet n'est pas null
-	BEQ deref_null	; saut vers erreur déréférencement null
-	LOAD #0x1.0p1, R0
-	STORE R0, -1(SP)	; empilement d'un argument
-	LOAD #149, R0
-	OPP R0, R0
-	STORE R0, -2(SP)	; empilement d'un argument
-	LOAD 0(SP), R0	; adresse de l'objet
-	LOAD 0(R0), R0	; accès à la VTable
-	LOAD 20(R0), R0	; accès à la méthode
-	BSR R0
-	SUBSP #3
+	BEQ lable375_Faux
+	LOAD #1, R2
+	BRA lable376_Fin
+lable375_Faux:
+	LOAD #0, R2
+lable376_Fin:
+	CMP #0, R2
+	BEQ lable373_if_else
+	LOAD 3(LB), R0
 	BRA fin.Math.ulp
-	BRA lable378_if_end
-lable377_if_else:
-lable378_if_end:
+	BRA lable374_if_end
+lable373_if_else:
+lable374_if_end:
 	LOAD 3(LB), R2
-	ADDSP #3
-	LOAD -2(LB), R3	; chargement de l'adresse de l'objet this
-	STORE R3, 0(SP)	; empilement de l'objet
-	CMP #null, R3	; test si l'objet n'est pas null
-	BEQ deref_null	; saut vers erreur déréférencement null
-	LOAD #0x1.0p1, R3
-	STORE R3, -1(SP)	; empilement d'un argument
-	LOAD #126, R3
-	OPP R3, R3
-	STORE R3, -2(SP)	; empilement d'un argument
-	LOAD 0(SP), R3	; adresse de l'objet
-	LOAD 0(R3), R3	; accès à la VTable
-	LOAD 20(R3), R3	; accès à la méthode
-	BSR R3
-	SUBSP #3
-	LOAD R0, R3
+	LOAD #0x0.0p0, R3
 	CMP R3, R2
-	BLT lable383_Vrai
+	BEQ lable383_Vrai
 	LOAD #0, R2
 	BRA lable384_Fin
 lable383_Vrai:
@@ -2953,6 +2903,51 @@ lable384_Fin:
 	BRA lable382_if_end
 lable381_if_else:
 lable382_if_end:
+	LOAD 3(LB), R2
+	ADDSP #3
+	LOAD -2(LB), R3	; chargement de l'adresse de l'objet this
+	STORE R3, 0(SP)	; empilement de l'objet
+	CMP #null, R3	; test si l'objet n'est pas null
+	BEQ deref_null	; saut vers erreur déréférencement null
+	LOAD #0x1.0p1, R3
+	STORE R3, -1(SP)	; empilement d'un argument
+	LOAD #126, R3
+	OPP R3, R3
+	STORE R3, -2(SP)	; empilement d'un argument
+	LOAD 0(SP), R3	; adresse de l'objet
+	LOAD 0(R3), R3	; accès à la VTable
+	LOAD 20(R3), R3	; accès à la méthode
+	BSR R3
+	SUBSP #3
+	LOAD R0, R3
+	CMP R3, R2
+	BLT lable387_Vrai
+	LOAD #0, R2
+	BRA lable388_Fin
+lable387_Vrai:
+	LOAD #1, R2
+lable388_Fin:
+	CMP #0, R2
+	BEQ lable385_if_else
+	ADDSP #3
+	LOAD -2(LB), R0	; chargement de l'adresse de l'objet this
+	STORE R0, 0(SP)	; empilement de l'objet
+	CMP #null, R0	; test si l'objet n'est pas null
+	BEQ deref_null	; saut vers erreur déréférencement null
+	LOAD #0x1.0p1, R0
+	STORE R0, -1(SP)	; empilement d'un argument
+	LOAD #149, R0
+	OPP R0, R0
+	STORE R0, -2(SP)	; empilement d'un argument
+	LOAD 0(SP), R0	; adresse de l'objet
+	LOAD 0(R0), R0	; accès à la VTable
+	LOAD 20(R0), R0	; accès à la méthode
+	BSR R0
+	SUBSP #3
+	BRA fin.Math.ulp
+	BRA lable386_if_end
+lable385_if_else:
+lable386_if_end:
 	ADDSP #2
 	LOAD -2(LB), R2	; chargement de l'adresse de l'objet this
 	STORE R2, 0(SP)	; empilement de l'objet

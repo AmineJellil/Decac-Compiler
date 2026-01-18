@@ -3,5 +3,6 @@
     Math m = new Math();
     float x;
     x = 1000;
-    println(m.cos(x)*m.cos(x)+m.sin(x)*m.sin(x));
+    println(m.cos(100));
+    println(m.sin(100));
 }
