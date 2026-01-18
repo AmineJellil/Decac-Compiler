@@ -1,0 +1,12 @@
+// Description:
+//    Programme divise en deux programmes non fonctionnelle
+//    mais leur union est non fonctionnelle
+//
+// Resultats:
+// Erreur syntaxique : token recognition error at: '#include'
+//
+// Historique:
+//    cree le 18/01/2026
+
+#include "hello_debut_split.decah"
+#include "hello_fin_split.decah"
