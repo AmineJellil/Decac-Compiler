@@ -10,16 +10,15 @@
 	STORE R0, 2(GB)
 ; Code du programme principal
 ; Variables declarations:
-	LOAD #1, R2
+	LOAD #3, R2
 	STORE R2, 3(GB)
-	LOAD #2, R2
+	LOAD #5, R2
 	STORE R2, 4(GB)
 ; Beginning of main instructions:
-	LOAD #5, R2
-	STORE R2, 3(GB)
+	LOAD 3(GB), R2
 	LOAD 4(GB), R3
 	CMP R3, R2
-	BGT lable3_Vrai
+	BLT lable3_Vrai
 	LOAD #0, R2
 	BRA lable4_Fin
 lable3_Vrai:
@@ -30,21 +29,8 @@ lable4_Fin:
 	LOAD 3(GB), R3
 	LOAD R3, R1
 	WINT
-	WSTR " >"
-	LOAD 4(GB), R3
-	LOAD R3, R1
-	WINT
-	WNL
 	BRA lable2_if_end
 lable1_if_else:
-	LOAD 3(GB), R3
-	LOAD R3, R1
-	WINT
-	WSTR " < "
-	LOAD 4(GB), R3
-	LOAD R3, R1
-	WINT
-	WNL
 lable2_if_end:
 	HALT
 ; Code des classes

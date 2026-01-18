@@ -10,19 +10,30 @@
 	STORE R0, 2(GB)
 ; Code du programme principal
 ; Variables declarations:
-	LOAD #0x1.2ced32p126, R2
+	LOAD #5, R2
 	STORE R2, 3(GB)
-	LOAD #3000000, R2
+	LOAD #2, R2
 	STORE R2, 4(GB)
 ; Beginning of main instructions:
 	LOAD 3(GB), R2
 	LOAD 4(GB), R3
-	FLOAT R3, R3
-	MUL R3, R2
-	BOV overflow_error
-	LOAD R2, R1
-	WFLOAT
-	WNL
+	SUB R3, R2
+	LOAD #0, R3
+	CMP R3, R2
+	BGT lable3_Vrai
+	LOAD #0, R2
+	BRA lable4_Fin
+lable3_Vrai:
+	LOAD #1, R2
+lable4_Fin:
+	CMP #0, R2
+	BEQ lable1_if_else
+	LOAD 3(GB), R3
+	LOAD R3, R1
+	WINT
+	BRA lable2_if_end
+lable1_if_else:
+lable2_if_end:
 	HALT
 ; Code des classes
 code.Object.equals:

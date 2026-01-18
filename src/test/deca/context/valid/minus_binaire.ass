@@ -1,6 +1,7 @@
 ; Debut du programme principal
-	TSTO #2	; taille maximale de la pile
-	ADDSP #2	; variables globales
+	TSTO #5	; taille maximale de la pile
+	BOV pile_pleine
+	ADDSP #5	; variables globales
 ; Construction des tables des methodes
 ; Construction de la table des methodes de Object
 	LOAD #null, R0
@@ -9,17 +10,40 @@
 	STORE R0, 2(GB)
 ; Code du programme principal
 ; Variables declarations:
+	LOAD #10, R2
+	STORE R2, 3(GB)
+	LOAD #3, R2
+	STORE R2, 4(GB)
 ; Beginning of main instructions:
-	WSTR "Hello"
-	WNL
-	WSTR "World"
-	WNL
+	LOAD 3(GB), R2
+	LOAD 4(GB), R3
+	SUB R3, R2
+	STORE R2, 5(GB)
+	LOAD 5(GB), R2
+	LOAD R2, R1
+	WINT
 	HALT
 ; Code des classes
 code.Object.equals:
 	RTS
 ; end main program
 ; Messages d'erreurs
+tas_plein:
+	WSTR "Erreur : allocation impossible, tas plein"
+	WNL
+	ERROR
+pile_pleine:
+	WSTR "Erreur : pile pleine"
+	WNL
+	ERROR
+division_zero:
+	WSTR "Erreur : division zero"
+	WNL
+	ERROR
+overflow_error:
+	WSTR "Erreur : débordement arithmétique sur les flottants"
+	WNL
+	ERROR
 io_error:
 	WSTR "Erreur : lecture (valeur entrée pas dans le type attendu)"
 	WNL

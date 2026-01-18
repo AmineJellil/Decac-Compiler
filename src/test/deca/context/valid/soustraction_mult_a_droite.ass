@@ -1,7 +1,7 @@
 ; Debut du programme principal
-	TSTO #2	; taille maximale de la pile
+	TSTO #6	; taille maximale de la pile
 	BOV pile_pleine
-	ADDSP #2	; variables globales
+	ADDSP #6	; variables globales
 ; Construction des tables des methodes
 ; Construction de la table des methodes de Object
 	LOAD #null, R0
@@ -10,11 +10,22 @@
 	STORE R0, 2(GB)
 ; Code du programme principal
 ; Variables declarations:
+	LOAD #20, R2
+	STORE R2, 3(GB)
+	LOAD #2, R2
+	STORE R2, 4(GB)
+	LOAD #3, R2
+	STORE R2, 5(GB)
+	LOAD 3(GB), R2
+	LOAD 4(GB), R3
+	LOAD 5(GB), R4
+	MUL R4, R3
+	SUB R3, R2
+	STORE R2, 6(GB)
 ; Beginning of main instructions:
-	WSTR "Hello"
-	WNL
-	WSTR "World"
-	WNL
+	LOAD 6(GB), R2
+	LOAD R2, R1
+	WINT
 	HALT
 ; Code des classes
 code.Object.equals:
