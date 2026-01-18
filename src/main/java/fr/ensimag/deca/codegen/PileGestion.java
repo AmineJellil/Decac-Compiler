@@ -1,5 +1,11 @@
 package fr.ensimag.deca.codegen;
 
+/**
+ * Class pour la gestion de la pile lors de la generation de code.
+ *
+ * @author gl55
+ * @date 01/01/2026
+ */
 public final class PileGestion{
     private int cur = 0;
     private int max = 0;

@@ -13,6 +13,13 @@ import org.apache.commons.lang.Validate;
 import fr.ensimag.ima.pseudocode.Label;
 import fr.ensimag.ima.pseudocode.Register;
 
+
+/**
+ * Return.
+ *  
+ * @author gl55
+ * @date 13/01/2026
+ */
 public class Return extends AbstractInst {
 
     private AbstractExpr expression;

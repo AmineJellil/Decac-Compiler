@@ -17,6 +17,13 @@ import  fr.ensimag.deca.tree.Visibility;
 import fr.ensimag.ima.pseudocode.*;
 import fr.ensimag.ima.pseudocode.instructions.*;
 
+
+/**
+ * Selection
+ *  
+ * @author gl55
+ * @date 13/01/2026
+ */
 public class Selection extends AbstractLValue {
 
     final private AbstractExpr instance;
