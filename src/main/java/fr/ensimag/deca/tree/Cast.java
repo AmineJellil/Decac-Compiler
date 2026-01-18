@@ -106,8 +106,10 @@ public class Cast extends AbstractExpr {
         compiler.addInstruction(new BEQ(error_label));
         compiler.addInstruction(new BRA(loop_label));
         compiler.addLabel(error_label);
-        compiler.addInstruction(new WSTR("ERREUR: Cast invalide"));
-        compiler.addInstruction(new ERROR());
+        if(!compiler.getCompilerOptions().getNoCheck()){
+            compiler.addInstruction(new WSTR("ERREUR: Cast invalide"));
+            compiler.addInstruction(new ERROR());
+        }   
         compiler.addLabel(end_label);
     }
 }
