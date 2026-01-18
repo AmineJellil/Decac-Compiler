@@ -1,0 +1,25 @@
+// Description:
+//    Methode retournant un objet de type Object
+//
+// Resultats:
+//   1
+//
+// Historique:
+//    cree le 18/01/2026
+
+class B {
+    int x = 1;
+}
+
+class A {
+    Object f(){
+        return new B();
+    }
+}
+
+{
+    A a = new A();
+    Object b = a.f();
+    B bb = (B) (b);
+    println(bb.x);
+}
