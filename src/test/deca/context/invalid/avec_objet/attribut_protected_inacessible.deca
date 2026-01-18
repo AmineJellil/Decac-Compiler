@@ -1,0 +1,20 @@
+// Description:
+//    Programme qui teste une classe qui veut acceder a un champs protected inaccessible
+//
+// Resultats:
+//L'attribut protected n'est pas accessible (Type de l'objet incompatible)
+//
+// Historique:
+//    cree le 17/01/2026
+
+
+
+class A {
+    protected int x;
+}
+
+class B extends A {
+    void f(A a) {
+        a.x = 1;   
+    }
+}

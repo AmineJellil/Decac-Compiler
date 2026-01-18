@@ -1,0 +1,19 @@
+// Description:
+//    Programme qui teste une classe qui veut acceder a un champs protected
+//
+// Resultats:
+//L'attribut protected n'est pas accessible depuis ce contexte (pas une sous-classe)
+//
+// Historique:
+//    cree le 17/01/2026
+
+
+class A {
+    protected int x;
+}
+
+class C {
+    void f(A a) {
+        a.x = 1;   
+    }
+}

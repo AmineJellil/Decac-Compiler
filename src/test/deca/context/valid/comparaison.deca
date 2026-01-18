@@ -1,0 +1,17 @@
+// Description:
+//    programme qui contient une comparaison
+//
+// Resultats:
+// 3
+//
+// Historique:
+//    cree le 18/01/2026
+
+
+{
+    int a = 3;
+    int b = 5;
+    if (a < b) {
+        print(a);
+    }
+}

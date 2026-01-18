@@ -19,6 +19,11 @@ class A {
 
 {
     int y = 5;
+    if (y == 5){
+        printlnx(y);
+    }else{
+        println(y);
+    }
     A x = new A();
     x.B(y,y,y);
 }
