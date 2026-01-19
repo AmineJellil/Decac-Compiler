@@ -54,3 +54,8 @@ do
 echo "$i"
 test_context "$i"
 done
+for i in ./src/test/deca/codegen/valid/*.deca 
+do
+echo "$i"
+test_context "$i"
+done
