@@ -2,8 +2,6 @@ package fr.ensimag.deca.tree;
 
 import java.io.PrintStream;
 
-import fr.ensimag.ima.pseudocode.*;
-import fr.ensimag.ima.pseudocode.instructions.LOAD;
 import org.apache.commons.lang.Validate;
 
 import fr.ensimag.deca.DecacCompiler;
@@ -13,6 +11,10 @@ import fr.ensimag.deca.context.EnvironmentExp;
 import fr.ensimag.deca.context.EnvironmentExp.DoubleDefException;
 import fr.ensimag.deca.context.VariableDefinition;
 import fr.ensimag.deca.tools.IndentPrintStream;
+import fr.ensimag.ima.pseudocode.DAddr;
+import fr.ensimag.ima.pseudocode.GPRegister;
+import fr.ensimag.ima.pseudocode.Register;
+import fr.ensimag.ima.pseudocode.RegisterOffset;
 import fr.ensimag.ima.pseudocode.instructions.STORE;
 
 /**
@@ -36,7 +38,7 @@ public class DeclVar extends AbstractDeclVar {
 
     @Override
     protected void verifyDeclVar(DecacCompiler compiler,
-            EnvironmentExp localEnv, ClassDefinition currentClass)
+                                 EnvironmentExp localEnv, ClassDefinition currentClass)
             throws ContextualError {
 
         type.verifyType(compiler);
@@ -90,23 +92,13 @@ public class DeclVar extends AbstractDeclVar {
 
         varName.getExpDefinition().setOperand(addr);
 
-        GPRegister r = compiler.getRegistreGestion().getRegistre();
         if(initialization.isInitialization()){
+            GPRegister r = compiler.getRegistreGestion().getRegistre();
 
             initialization.codeGenInitialization(compiler, r);
             compiler.addInstruction(new STORE(r, addr));
 
             compiler.getRegistreGestion().freeRegistre(r);
-        } else {
-            if (type.getType().isFloat()) {
-                compiler.addInstruction(new LOAD(new ImmediateFloat(0.0f), r));
-            } else if (type.getType().isClass()) {
-                compiler.addInstruction(new LOAD(new NullOperand(), r));
-            } else {
-                // Pour int, boolean et objets (null)
-                compiler.addInstruction(new LOAD(new ImmediateInteger(0), r));
-            }
-            compiler.addInstruction(new STORE(r, addr));
         }
     }
 }
