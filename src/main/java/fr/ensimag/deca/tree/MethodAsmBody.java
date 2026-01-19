@@ -11,7 +11,12 @@ import fr.ensimag.deca.context.Type;
 import fr.ensimag.deca.tools.SymbolTable.Symbol;
 import fr.ensimag.ima.pseudocode.InlinePortion;
 
-
+/**
+ * MethodBody en assembleur
+ *  
+ * @author gl55
+ * @date 13/01/2026
+ */
 public class MethodAsmBody extends AbstractMethodBody {
 
     private StringLiteral asmCode;

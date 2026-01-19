@@ -120,7 +120,6 @@ public class MethodCall extends AbstractExpr {
         compiler.addInstruction(new ADDSP(new ImmediateInteger(taille))); // test
         PileGestion pg = compiler.getPileGestion();
         instance.codeGenExpr(compiler, reg);
-        // compiler.addInstruction(new PUSH(reg), "empilement de l'objet");
         compiler.addInstruction(new STORE(reg, new RegisterOffset(0, Register.SP)), "empilement de l'objet");
         pg.pushpile();
         if(!compiler.getCompilerOptions().getNoCheck()){
@@ -130,18 +129,15 @@ public class MethodCall extends AbstractExpr {
         int spIndex = 1;
         for(AbstractExpr arg: arguments.getList()) {
             arg.codeGenExpr(compiler, reg);
-            // compiler.addInstruction(new PUSH(reg), "empilement d'un argument");
             compiler.addInstruction(new STORE(reg, new RegisterOffset(-spIndex, Register.SP)), "empilement d'un argument");
             pg.pushpile();
             spIndex++;
         }
-        // compiler.addInstruction(new LOAD(new RegisterOffset(arguments.size(), Register.SP), reg), "adresse de l'objet");
         compiler.addInstruction(new LOAD(new RegisterOffset(0, Register.SP), reg), "adresse de l'objet");
         compiler.addInstruction(new LOAD(new RegisterOffset(0, reg), reg), "accès à la VTable");
         int index = methodName.getMethodDefinition().getIndex();
         compiler.addInstruction(new LOAD(new RegisterOffset(index, reg), reg), "accès à la méthode");
         pg.add(2);
-        //compiler.addInstruction(new BSR(new RegisterOffset(0, reg)));
         compiler.addInstruction(new BSR(reg));
         pg.sub(2);
         compiler.addInstruction(new SUBSP(new ImmediateInteger(taille)));

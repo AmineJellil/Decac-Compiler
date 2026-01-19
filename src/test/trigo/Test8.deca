@@ -1,0 +1,22 @@
+// test des cas limites de arctan 
+#include "Math.decah"
+{
+    Math m = new Math();
+    float x;
+    float y;
+    x = 1.0e-10;
+    y = m.atan(x);
+    print("atan(1e-10) - 1e-10 = ");
+    println(y - x);
+
+    x = 1.0e10;
+    y = m.atan(x);
+    print("atan(1e10) - PI/2 = ");
+    println(y - m.PI_2);
+
+    x = -1.0e10;
+    y = m.atan(x);
+    print("atan(-1e10) + PI/2 = ");
+    println(y + m.PI_2);
+
+}

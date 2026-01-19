@@ -19,11 +19,11 @@ class A {
 
 {
     int y = 5;
+    A x = new A();
     if (y == 5){
         printlnx(y);
     }else{
         println(y);
     }
-    A x = new A();
     x.B(y,y,y);
 }

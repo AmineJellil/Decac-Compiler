@@ -27,6 +27,12 @@ import fr.ensimag.ima.pseudocode.InlinePortion;
 import fr.ensimag.ima.pseudocode.IMAProgram;
 import fr.ensimag.deca.codegen.PileGestion;
 
+/**
+ * MethodBosy standard
+ *  
+ * @author gl55
+ * @date 13/01/2026
+ */
 public class MethodBody extends AbstractMethodBody {
 
     final private ListDeclVar declVariables;

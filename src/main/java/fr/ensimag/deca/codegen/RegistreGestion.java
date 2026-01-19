@@ -8,6 +8,12 @@ import fr.ensimag.ima.pseudocode.Register;
 import fr.ensimag.ima.pseudocode.instructions.POP;
 import fr.ensimag.ima.pseudocode.instructions.PUSH;
 
+/**
+ * Class pour l'allocation et la liberation des registres.
+ *
+ * @author gl55
+ * @date 01/01/2026
+ */
 public final class RegistreGestion{
     private int limit;
     PileGestion Pg;

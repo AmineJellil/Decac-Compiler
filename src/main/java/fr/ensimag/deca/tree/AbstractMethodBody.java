@@ -9,6 +9,12 @@ import fr.ensimag.deca.tools.IndentPrintStream;
 import fr.ensimag.deca.tools.SymbolTable.Symbol;
 import java.io.PrintStream;
 
+/**
+ * Class MethodBody
+ *
+ * @author gl55
+ * @date 13/01/2026
+ */
 public abstract class AbstractMethodBody extends Tree {
 
     protected abstract void verifyBody(DecacCompiler compiler, EnvironmentExp localEnv,
