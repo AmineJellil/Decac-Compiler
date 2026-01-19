@@ -44,7 +44,7 @@ do
 echo "$i"
 test_synt "$i"
 done
-for i in ./src/test/deca/syntax/valid/avec_objet/*.deca
+for i in ./src/test/deca/syntax/valid/avec_objets/*.deca
 do
 echo "$i"
 test_synt "$i"

@@ -24,11 +24,12 @@ public abstract class AbstractOpExactCmp extends AbstractOpCmp {
         //throw new UnsupportedOperationException("not yet implemented");
         Type leftType = getLeftOperand().verifyExpr(compiler, localEnv, currentClass);
         Type rightType = getRightOperand().verifyExpr(compiler, localEnv, currentClass);
-        if (!(leftType.isInt() || leftType.isFloat() || leftType.isBoolean()) || !(rightType.isInt() || rightType.isFloat() || rightType.isBoolean())){
-            throw new ContextualError("Comparaison invalide : types incompatibles " +leftType+ " et " +rightType+  " (règle 3.33)", getLocation());
+        if (!(leftType.isInt() || leftType.isFloat() || leftType.isBoolean() || leftType.isClassOrNull())
+                || !(rightType.isInt() || rightType.isFloat() || rightType.isBoolean() || rightType.isClassOrNull())){
+            throw new ContextualError("Comparaison invalide 1/3 : types incompatibles " +leftType+ " et " +rightType+  " (règle 3.33)", getLocation());
         }
-        else if ((leftType.isBoolean() && !(rightType.isBoolean()) || (rightType.isBoolean() && !(leftType.isBoolean())))){
-            throw new ContextualError("Comparaison invalide : types incompatibles " +leftType+ " et " +rightType+  " (règle 3.33)", getLocation());
+        else if (((leftType.isBoolean() && !(rightType.isBoolean()) || (rightType.isBoolean() && !(leftType.isBoolean()))) && !(leftType.isClassOrNull() || rightType.isClassOrNull()))){
+            throw new ContextualError("Comparaison invalide 2/3 : types incompatibles " +leftType+ " et " +rightType+  " (règle 3.33)", getLocation());
         }
         if (leftType.isInt() && rightType.isFloat()){
             ConvFloat conv = new ConvFloat(getLeftOperand());

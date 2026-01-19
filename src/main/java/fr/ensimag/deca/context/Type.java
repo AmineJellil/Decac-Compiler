@@ -19,6 +19,9 @@ public abstract class Type {
         else if(this.isInt() && type2.isFloat()){
             return true;
         }
+        else if(this.isClassOrNull() || this.isClassOrNull()){
+            return true;
+        }
         return false;
     }
 
