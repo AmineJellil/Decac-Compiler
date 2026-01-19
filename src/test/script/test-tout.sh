@@ -52,5 +52,5 @@ done
 for i in ./src/test/deca/context/valid/avec_objet/*.deca
 do
 echo "$i"
-test_synt "$i"
+test_context "$i"
 done
