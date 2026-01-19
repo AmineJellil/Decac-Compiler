@@ -1,0 +1,32 @@
+#include "Math.decah"
+{
+    Math m = new Math();
+    float x;
+
+    // Valeurs simples
+    x = 0;     print("asin(0) = ");     println(m.asin(x));
+    x = 0.5;   print("asin(0.5) = ");   println(m.asin(x));
+    x = -0.5;  print("asin(-0.5) = ");  println(m.asin(x));
+    x = 1;     print("asin(1) = ");     println(m.asin(x));
+    x = -1;    print("asin(-1) = ");    println(m.asin(x));
+
+    // Très proche de 0
+    x = 1.0e-30;  print("asin(1e-30) = ");  println(m.asin(x));
+    x = -1.0e-30; print("asin(-1e-30) = "); println(m.asin(x));
+
+    // Très proche de +1 
+    x = 0.99999994;  print("asin(0.99999994) = ");  println(m.asin(x));
+    x = 0.9999999;   print("asin(0.9999999) = ");   println(m.asin(x));
+    x = 0.999999;    print("asin(0.999999) = ");    println(m.asin(x));
+
+    // Très proche de -1
+    x = -0.99999994; print("asin(-0.99999994) = "); println(m.asin(x));
+    x = -0.9999999;  print("asin(-0.9999999) = ");  println(m.asin(x));
+    x = -0.999999;   print("asin(-0.999999) = ");   println(m.asin(x));
+
+    // Hors domaine (doit être NaN/erreur/valeur spéciale)
+    x = 1.000001;  print("asin(1.000001) = ");  println(m.asin(x));
+    x = -1.000001; print("asin(-1.000001) = "); println(m.asin(x));
+    x = 2;         print("asin(2) = ");         println(m.asin(x));
+    x = -2;        print("asin(-2) = ");        println(m.asin(x));
+}

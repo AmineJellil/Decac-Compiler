@@ -3,13 +3,13 @@
 {
     Math m = new Math();
     float x;
-    float h = 1.00000e-7;
+    float h = 1.00000e-8;
     float taux, derivtheo;
     float ecartmax = 0;
     float xmax = 0;
-
+    print("Test derivee de sin, l'ecart max est : ");
     x = 0;
-    while (x < 50) {
+    while (x < 500) {
         taux = (m.sin(x + h) - m.sin(x)) / h;
         derivtheo = m.cos(x);
 
@@ -21,5 +21,6 @@
     }
 
     println(ecartmax);
+    print("atteint en : ");
     println(xmax);
 }

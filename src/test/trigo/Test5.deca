@@ -7,7 +7,7 @@
     float taux, derivtheo;
     float ecartmax = 0;
     float xmax = 0;
-
+    print("Test derivee de cos, l'ecart max est : ");
     x = 0;
     while (x < 500) {
         taux = (m.cos(x + h) - m.cos(x)) / h;
@@ -21,5 +21,6 @@
     }
 
     println(ecartmax);
+    print("atteint en : ");
     println(xmax);
 }

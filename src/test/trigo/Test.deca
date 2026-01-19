@@ -2,7 +2,7 @@
 {
     Math m = new Math();
     float x;
-    x = 1000;
-    println(m.cos(100));
-    println(m.sin(100));
+    int y;
+    x = 10.1;
+    println(m.sin(700000));
 }
