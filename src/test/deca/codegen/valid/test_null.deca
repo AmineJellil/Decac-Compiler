@@ -1,0 +1,59 @@
+// Description:
+//    Test sur null
+//
+// Resultats:
+//   b is false
+//   d.c is false
+//   d.b is null
+//   a is null
+//   a is not null
+//
+// Historique:
+//    cree le 18/01/2026
+
+
+class A {
+    boolean c;
+    B b;
+}
+
+class B {
+    int x = 1;
+}
+
+{
+    A d = new A();
+    boolean b;
+    A a;
+    if (b == false) {
+        println("b is false");
+    } else {
+        println("KO");
+    }
+    if (d.c == false) {
+        println("d.c is false");
+    } else {
+        println("KO");
+    }
+
+    if ( d.b == null ) {
+        println("d.b is null");
+    } else {
+        println("KO");
+    }
+
+    if ( a == null ) {
+        println("a is null");
+    } else {
+        println("KO");
+    }
+
+    a = new A();
+
+    if ( a != null ) {
+        println("a is not null");
+    } else {
+        println("KO");
+    }
+
+}

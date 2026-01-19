@@ -144,6 +144,8 @@ public class DeclField extends AbstractDeclField {
         GPRegister r = Register.getR(0);
         if (fieldName.getType().isFloat()) {
             compiler.addInstruction(new LOAD(new ImmediateFloat(0.0f), Register.getR(0)));
+        } else if (fieldName.getType().isClass()) {
+            compiler.addInstruction(new LOAD(new NullOperand(), Register.getR(0)));
         } else {
             // Pour int, boolean et objets (null)
             compiler.addInstruction(new LOAD(new ImmediateInteger(0), Register.getR(0)));
