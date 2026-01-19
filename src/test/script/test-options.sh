@@ -147,14 +147,59 @@ $CMD -d -d -d test.deca
 if [ -f "test.ass" ]; then echo "   -> [OK]"; fi
 
 echo ""
+echo "[7.4] Debug (-d -d -d -d):"
+$CMD -d -d -d -d test.deca
+if [ -f "test.ass" ]; then echo "   -> [OK]"; fi
+
+echo ""
 echo "[8] Parallel (-P):"
 $CMD -P test.deca test2.deca
 if [ -f "test2.ass" ]; then
      echo "   -> [OK]"
 fi
 
+echo ""
+echo "[9] sans arguamnt:"
+$CMD
+
 rm -f test.deca test2.deca test.ass test2.ass
 
+echo ""
+echo "========================================"
+echo "ERREURS"
+echo "========================================"
+
+cp test.deca tmp.txt
+echo ""
+echo "[10] sans .deca:"
+$CMD tmp.txt
+
+echo ""
+echo "[11] Registers (-r 20):"
+$CMD -r 20 test.deca
+
+echo ""
+echo "[12] Registers (-r X):"
+$CMD -r X test.deca
+
+echo ""
+echo "[13] Registers (-r):"
+$CMD test.deca -r
+
+echo ""
+echo "[14] inconnu:"
+$CMD test.deca -L
+
+echo ""
+echo "[15] -b n'est pas seul:"
+$CMD test.deca -b -w
+
+echo ""
+echo "[16] -p -v:"
+$CMD test.deca -p -v
+
+
+rm -f test.deca test2.deca test.ass test2.ass  tmp.txt
 echo ""
 echo "========================================"
 echo "FIN"
