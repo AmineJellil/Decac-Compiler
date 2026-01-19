@@ -84,8 +84,7 @@ public class DeclMethod extends AbstractDeclMethod {
         try {
             members.declare(name, methodDef);
         } catch (EnvironmentExp.DoubleDefException e) {
-            throw new ContextualError("La methode " + name + " est deja definie dans cette classe",
-                    methodName.getLocation());
+            throw new ContextualError("Erreur de Double definition ", this.getLocation());
         }
 
         methodName.setDefinition(methodDef);

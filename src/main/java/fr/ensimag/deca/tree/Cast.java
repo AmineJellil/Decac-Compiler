@@ -25,6 +25,12 @@ import fr.ensimag.ima.pseudocode.instructions.LEA;
 import fr.ensimag.ima.pseudocode.instructions.LOAD;
 import fr.ensimag.ima.pseudocode.instructions.WSTR;
 
+/**
+ * Cast
+ *  
+ * @author gl55
+ * @date 13/01/2026
+ */
 public class Cast extends AbstractExpr {
 
     private AbstractIdentifier type;

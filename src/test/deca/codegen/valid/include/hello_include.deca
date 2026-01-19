@@ -1,0 +1,13 @@
+// Description:
+//    Programme divise en deux programmes non fonctionnelle
+//    mais leur union est fonctionnelle
+//
+// Resultats:
+//    Hello
+//    World
+//
+// Historique:
+//    cree le 18/01/2026
+
+#include "hello_debut.deca"
+#include "hello_fin.deca"
