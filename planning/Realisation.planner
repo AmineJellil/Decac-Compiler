@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<project name="Projet GL" company="Ensimag" manager="" phase="" project-start="20251215T000000Z" mrproject-version="2" calendar="1">
+<project name="Projet GL" company="Ensimag" manager="" phase="" project-start="20251215T000000Z" mrproject-version="2" calendar="2">
   <properties/>
   <phases/>
   <calendars>
@@ -9,6 +9,16 @@
       <day-type id="2" name="Use base" description="Use day from base calendar"/>
     </day-types>
     <calendar id="1" name="Default">
+      <default-week mon="0" tue="0" wed="0" thu="0" fri="0" sat="1" sun="1"/>
+      <overridden-day-types>
+        <overridden-day-type id="0">
+          <interval start="0800" end="1200"/>
+          <interval start="1300" end="1700"/>
+        </overridden-day-type>
+      </overridden-day-types>
+      <days/>
+    </calendar>
+    <calendar id="2" name="Default">
       <default-week mon="0" tue="0" wed="0" thu="0" fri="0" sat="1" sun="1"/>
       <overridden-day-types>
         <overridden-day-type id="0">
@@ -29,82 +39,195 @@
         <day date="20251231" type="day-type" id="1"/>
       </days>
     </calendar>
-    <calendar id="2" name="Default">
-      <default-week mon="0" tue="0" wed="0" thu="0" fri="0" sat="1" sun="1"/>
-      <overridden-day-types>
-        <overridden-day-type id="0">
-          <interval start="0800" end="1200"/>
-          <interval start="1300" end="1700"/>
-        </overridden-day-type>
-      </overridden-day-types>
-      <days/>
-    </calendar>
   </calendars>
   <tasks>
-    <task id="1" name="Analyse lexicosyntaxique" note="" work="230400" duration="57600" start="20251215T000000Z" end="20251216T170000Z" work-start="20251215T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
-      <task id="2" name="Lexeur" note="" work="115200" duration="57600" start="20251215T000000Z" end="20251216T170000Z" work-start="20251215T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
-      <task id="3" name="Parseur" note="" work="115200" duration="57600" start="20251215T000000Z" end="20251216T170000Z" work-start="20251215T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
+    <!-- Analyse lexicographique: 1d, Dec 16, Bo, 100% -->
+    <task id="1" name="Analyse lexicographique" note="" work="28800" duration="28800" start="20251216T000000Z" end="20251216T170000Z" work-start="20251216T080000Z" percent-complete="100" priority="0" type="normal" scheduling="fixed-work">
+      <task id="2" name="Lexeur" note="" work="28800" duration="28800" start="20251216T000000Z" end="20251216T170000Z" work-start="20251216T080000Z" percent-complete="100" priority="0" type="normal" scheduling="fixed-work">
+        <constraint type="must-start-on" time="20251216T000000Z"/>
+      </task>
     </task>
-    <task id="4" name="Compilateur g&#xE9;rant Hello World" note="" work="301500" duration="87300" start="20251216T170000Z" end="20251222T081500Z" work-start="20251217T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+    
+    <!-- Compilateur gérant Hello World: 8d 2h, Dec 16 - Jan 5, 100% -->
+    <task id="3" name="Compilateur gérant Hello World" note="" work="234000" duration="432000" start="20251216T000000Z" end="20260105T170000Z" work-start="20251216T080000Z" percent-complete="100" priority="0" type="normal" scheduling="fixed-work">
       <predecessors>
         <predecessor id="1" predecessor-id="1" type="FS"/>
       </predecessors>
-      <task id="5" name="Tests" note="" work="77400" duration="77400" start="20251216T170000Z" end="20251219T143000Z" work-start="20251217T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
-      <task id="6" name="Analyse contextuelle" note="" work="81000" duration="81000" start="20251216T170000Z" end="20251219T153000Z" work-start="20251217T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
-      <task id="7" name="G&#xE9;n&#xE9;ration de code" note="" work="87300" duration="87300" start="20251216T170000Z" end="20251222T081500Z" work-start="20251217T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
-      <task id="8" name="..." note="" work="55800" duration="55800" start="20251216T170000Z" end="20251218T163000Z" work-start="20251217T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
-    </task>
-    <task id="9" name="Compilateur sans objet" note="" work="214200" duration="128700" start="20251222T081500Z" end="20260107T120000Z" work-start="20251222T081500Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
-      <predecessors>
-        <predecessor id="1" predecessor-id="4" type="FS"/>
-      </predecessors>
-      <task id="10" name="..." note="" work="57600" duration="57600" start="20251222T081500Z" end="20260105T081500Z" work-start="20251222T081500Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
-      <task id="11" name="" note="" work="27900" duration="27900" start="20260105T081500Z" end="20260105T170000Z" work-start="20260105T081500Z" percent-complete="14" priority="0" type="normal" scheduling="fixed-work">
+      <!-- Parseur: 2h, Dec 18, Am, 100% -->
+      <task id="4" name="Parseur" note="" work="7200" duration="7200" start="20251218T000000Z" end="20251218T100000Z" work-start="20251218T080000Z" percent-complete="100" priority="0" type="normal" scheduling="fixed-work">
+        <constraint type="must-start-on" time="20251218T000000Z"/>
+      </task>
+      <!-- Analyse contextuelle: 2d, Dec 16, Mo+Ous, 100% -->
+      <task id="5" name="Analyse contextuelle" note="" work="57600" duration="28800" start="20251216T000000Z" end="20251216T170000Z" work-start="20251216T080000Z" percent-complete="100" priority="0" type="normal" scheduling="fixed-work">
+        <constraint type="must-start-on" time="20251216T000000Z"/>
+      </task>
+      <!-- Génération de code (DONNÉ): 3d, Dec 17-19, 100% -->
+      <task id="6" name="Génération de code (DONNÉ)" note="" work="86400" duration="86400" start="20251217T000000Z" end="20251219T170000Z" work-start="20251217T080000Z" percent-complete="100" priority="0" type="normal" scheduling="fixed-work">
         <predecessors>
-          <predecessor id="1" predecessor-id="10" type="FS"/>
+          <predecessor id="1" predecessor-id="5" type="FS"/>
         </predecessors>
       </task>
-      <task id="12" name="..." note="" work="128700" duration="128700" start="20251222T081500Z" end="20260107T120000Z" work-start="20251222T081500Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
+      <!-- Options du compilateur: 1d, Jan 5, Bo, 100% -->
+      <task id="7" name="Options du compilateur" note="" work="28800" duration="28800" start="20260105T000000Z" end="20260105T170000Z" work-start="20260105T080000Z" percent-complete="100" priority="0" type="normal" scheduling="fixed-work">
+        <constraint type="must-start-on" time="20260105T000000Z"/>
+      </task>
+      <!-- Tests: 1d, Jan 5, Ous, 100% -->
+      <task id="8" name="Tests" note="" work="28800" duration="28800" start="20260105T000000Z" end="20260105T170000Z" work-start="20260105T080000Z" percent-complete="100" priority="0" type="normal" scheduling="fixed-work">
+        <constraint type="must-start-on" time="20260105T000000Z"/>
+      </task>
+      <!-- Mise à jour du rendu final: 1d 1h 36min, Jan 5, All, 0% -->
+      <task id="9" name="Mise à jour du rendu final" note="" work="144000" duration="34560" start="20260105T000000Z" end="20260106T113600Z" work-start="20260105T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+        <constraint type="must-start-on" time="20260105T000000Z"/>
+      </task>
     </task>
-    <task id="13" name="Compilateur pour la totalit&#xE9; du langage" note="" work="86400" duration="86400" start="20251215T000000Z" end="20251217T170000Z" work-start="20251215T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work"/>
-    <task id="14" name="Rendu version interm&#xE9;diaire" note="" work="0" duration="0" start="20260112T000000Z" end="20260112T000000Z" work-start="20260112T080000Z" percent-complete="0" priority="0" type="milestone" scheduling="fixed-work">
+    
+    <!-- Compilateur sans objet: 12d 1h, Jan 5-12, 100% -->
+    <task id="10" name="Compilateur sans objet" note="" work="349200" duration="172800" start="20260105T000000Z" end="20260112T170000Z" work-start="20260105T080000Z" percent-complete="100" priority="0" type="normal" scheduling="fixed-work">
+      <predecessors>
+        <predecessor id="1" predecessor-id="3" type="FS"/>
+      </predecessors>
+      <!-- Parseur: 4d, Jan 5-8, Ous, 98% -->
+      <task id="11" name="Parseur" note="" work="115200" duration="115200" start="20260105T000000Z" end="20260108T170000Z" work-start="20260105T080000Z" percent-complete="98" priority="0" type="normal" scheduling="fixed-work">
+        <constraint type="must-start-on" time="20260105T000000Z"/>
+      </task>
+      <!-- Analyse contextuelle: 4d, Jan 5-6, Am+Oth, 100% -->
+      <task id="12" name="Analyse contextuelle" note="" work="115200" duration="57600" start="20260105T000000Z" end="20260106T170000Z" work-start="20260105T080000Z" percent-complete="100" priority="0" type="normal" scheduling="fixed-work">
+        <constraint type="must-start-on" time="20260105T000000Z"/>
+      </task>
+      <!-- Génération de code: 3d, Jan 6-7, Bo+Mo, 99% -->
+      <task id="13" name="Génération de code" note="" work="86400" duration="43200" start="20260106T000000Z" end="20260107T120000Z" work-start="20260106T080000Z" percent-complete="99" priority="0" type="normal" scheduling="fixed-work">
+        <constraint type="must-start-on" time="20260106T000000Z"/>
+        <predecessors>
+          <predecessor id="1" predecessor-id="12" type="FS"/>
+        </predecessors>
+      </task>
+      <!-- Tests: 1d 1h 36min, Jan 9, All, 75% -->
+      <task id="14" name="Tests" note="" work="144000" duration="34560" start="20260109T000000Z" end="20260109T113600Z" work-start="20260109T080000Z" percent-complete="75" priority="0" type="normal" scheduling="fixed-work">
+        <constraint type="must-start-on" time="20260109T000000Z"/>
+      </task>
+      <!-- Mise à jour du rendu final: 1h 13min, Jan 12, All, 0% -->
+      <task id="15" name="Mise à jour du rendu final" note="" work="18000" duration="4380" start="20260112T000000Z" end="20260112T091500Z" work-start="20260112T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+        <constraint type="must-start-on" time="20260112T000000Z"/>
+      </task>
+    </task>
+    
+    <!-- Compilateur avec Objets: 12d, Jan 12-15, 20% -->
+    <task id="16" name="Compilateur avec Objets" note="" work="345600" duration="86400" start="20260112T000000Z" end="20260115T170000Z" work-start="20260112T080000Z" percent-complete="20" priority="0" type="normal" scheduling="fixed-work">
+      <predecessors>
+        <predecessor id="1" predecessor-id="10" type="FS"/>
+      </predecessors>
+      <!-- Parseur: 2d, Jan 12-13, Am, 50% -->
+      <task id="17" name="Parseur" note="" work="57600" duration="57600" start="20260112T000000Z" end="20260113T170000Z" work-start="20260112T080000Z" percent-complete="50" priority="0" type="normal" scheduling="fixed-work">
+        <constraint type="must-start-on" time="20260112T000000Z"/>
+      </task>
+      <!-- Analyse contextuelle: 3d, Jan 13-14, Bo+Mo, 0% -->
+      <task id="18" name="Analyse contextuelle" note="" work="86400" duration="43200" start="20260113T000000Z" end="20260114T120000Z" work-start="20260113T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+        <constraint type="must-start-on" time="20260113T000000Z"/>
+      </task>
+      <!-- Génération du code: 4d, Jan 13-14, Oth+Ous, 0% -->
+      <task id="19" name="Génération du code" note="" work="115200" duration="57600" start="20260113T000000Z" end="20260114T170000Z" work-start="20260113T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+        <constraint type="must-start-on" time="20260113T000000Z"/>
+      </task>
+      <!-- Tests: 2d, Jan 15, Am+Bo+Mo+Ous, 0% -->
+      <task id="20" name="Tests" note="" work="57600" duration="14400" start="20260115T000000Z" end="20260115T120000Z" work-start="20260115T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+        <constraint type="must-start-on" time="20260115T000000Z"/>
+      </task>
+      <!-- Mise à jour du rendu final: 1d 1h 36min, Jan 12, All, 0% -->
+      <task id="21" name="Mise à jour du rendu final" note="" work="144000" duration="34560" start="20260112T000000Z" end="20260112T113600Z" work-start="20260112T080000Z" percent-complete="0" priority="0" type="normal" scheduling="fixed-work">
+        <constraint type="must-start-on" time="20260112T000000Z"/>
+      </task>
+    </task>
+    
+    <!-- Extension TRIGO: 17d, Jan 5-27, Mo, 45% -->
+    <task id="22" name="Extension TRIGO" note="" work="489600" duration="489600" start="20260105T000000Z" end="20260127T170000Z" work-start="20260105T080000Z" percent-complete="45" priority="0" type="normal" scheduling="fixed-work">
+      <constraint type="must-start-on" time="20260105T000000Z"/>
+    </task>
+    
+    <!-- Rendu Version Intermédiaire: Jan 12, 100% -->
+    <task id="23" name="Rendu Version Intermédiaire" note="" work="0" duration="0" start="20260112T000000Z" end="20260112T000000Z" work-start="20260112T080000Z" percent-complete="100" priority="0" type="milestone" scheduling="fixed-work">
       <constraint type="must-start-on" time="20260112T000000Z"/>
     </task>
-    <task id="15" name="Rendu Final" note="" work="0" duration="0" start="20260119T000000Z" end="20260119T000000Z" work-start="20260119T080000Z" percent-complete="0" priority="0" type="milestone" scheduling="fixed-work">
+    
+    <!-- Rendu Final: Jan 19, 0% -->
+    <task id="24" name="Rendu Final" note="" work="0" duration="0" start="20260119T000000Z" end="20260119T000000Z" work-start="20260119T080000Z" percent-complete="0" priority="0" type="milestone" scheduling="fixed-work">
       <constraint type="must-start-on" time="20260119T000000Z"/>
     </task>
-    <task id="16" name="Rendu Bilan" note="" work="0" duration="0" start="20260121T000000Z" end="20260121T000000Z" work-start="20260121T080000Z" percent-complete="0" priority="0" type="milestone" scheduling="fixed-work">
+    
+    <!-- Rendu Bilan: Jan 21, 0% -->
+    <task id="25" name="Rendu Bilan" note="" work="0" duration="0" start="20260121T000000Z" end="20260121T000000Z" work-start="20260121T080000Z" percent-complete="0" priority="0" type="milestone" scheduling="fixed-work">
       <constraint type="must-start-on" time="20260121T000000Z"/>
     </task>
-    <task id="17" name="Rendu documentation" note="" work="0" duration="0" start="20260112T000000Z" end="20260112T000000Z" work-start="20260112T080000Z" percent-complete="0" priority="0" type="milestone" scheduling="fixed-work">
-      <constraint type="must-start-on" time="20260112T000000Z"/>
+    
+    <!-- Rendu documentation: Jan 22, 0% -->
+    <task id="26" name="Rendu documentation" note="" work="0" duration="0" start="20260122T000000Z" end="20260122T000000Z" work-start="20260122T080000Z" percent-complete="0" priority="0" type="milestone" scheduling="fixed-work">
+      <constraint type="must-start-on" time="20260122T000000Z"/>
     </task>
-    <task id="18" name="Soutenance" note="" work="0" duration="0" start="20260122T000000Z" end="20260122T000000Z" work-start="20260122T080000Z" percent-complete="0" priority="0" type="milestone" scheduling="fixed-work">
+    
+    <!-- Soutenance: Jan 22, 0% -->
+    <task id="27" name="Soutenance" note="" work="0" duration="0" start="20260122T000000Z" end="20260122T000000Z" work-start="20260122T080000Z" percent-complete="0" priority="0" type="milestone" scheduling="fixed-work">
       <constraint type="must-start-on" time="20260122T000000Z"/>
     </task>
   </tasks>
+  
   <resource-groups/>
   <resources>
-    <resource id="1" name="Etudiant 5" short-name="E5" type="1" units="0" email="" note="" std-rate="0"/>
-    <resource id="2" name="Etudiant 4" short-name="E4" type="1" units="0" email="" note="" std-rate="0"/>
-    <resource id="3" name="Etudiant 3" short-name="E3" type="1" units="0" email="" note="" std-rate="0"/>
-    <resource id="4" name="Etudiant 2" short-name="E2" type="1" units="0" email="" note="" std-rate="0"/>
-    <resource id="5" name="Etudiant 1" short-name="E1" type="1" units="0" email="" note="" std-rate="0"/>
+    <resource id="1" name="Othmane" short-name="Oth" type="1" units="0" email="" note="" std-rate="0"/>
+    <resource id="2" name="Mohammed" short-name="Mo" type="1" units="0" email="" note="" std-rate="0"/>
+    <resource id="3" name="Amine" short-name="Am" type="1" units="0" email="" note="" std-rate="0"/>
+    <resource id="4" name="Oussama" short-name="Ous" type="1" units="0" email="" note="" std-rate="0"/>
+    <resource id="5" name="Bora" short-name="Bo" type="1" units="0" email="" note="" std-rate="0"/>
   </resources>
+  
   <allocations>
-    <allocation task-id="4" resource-id="1" units="100"/>
-    <allocation task-id="9" resource-id="2" units="100"/>
-    <allocation task-id="4" resource-id="2" units="100"/>
-    <allocation task-id="3" resource-id="2" units="100"/>
-    <allocation task-id="9" resource-id="3" units="100"/>
-    <allocation task-id="4" resource-id="3" units="100"/>
-    <allocation task-id="3" resource-id="3" units="100"/>
-    <allocation task-id="7" resource-id="4" units="100"/>
-    <allocation task-id="9" resource-id="4" units="100"/>
-    <allocation task-id="4" resource-id="4" units="100"/>
-    <allocation task-id="2" resource-id="4" units="100"/>
-    <allocation task-id="9" resource-id="5" units="100"/>
-    <allocation task-id="4" resource-id="5" units="100"/>
+    <!-- Analyse lexicographique - Bo -->
     <allocation task-id="2" resource-id="5" units="100"/>
+    
+    <!-- Compilateur gérant Hello World -->
+    <allocation task-id="4" resource-id="3" units="100"/>
+    <allocation task-id="5" resource-id="2" units="100"/>
+    <allocation task-id="5" resource-id="4" units="100"/>
+    <allocation task-id="7" resource-id="5" units="100"/>
+    <allocation task-id="8" resource-id="4" units="100"/>
+    <allocation task-id="9" resource-id="1" units="100"/>
+    <allocation task-id="9" resource-id="2" units="100"/>
+    <allocation task-id="9" resource-id="3" units="100"/>
+    <allocation task-id="9" resource-id="4" units="100"/>
+    <allocation task-id="9" resource-id="5" units="100"/>
+    
+    <!-- Compilateur sans objet -->
+    <allocation task-id="11" resource-id="4" units="100"/>
+    <allocation task-id="12" resource-id="3" units="100"/>
+    <allocation task-id="12" resource-id="1" units="100"/>
+    <allocation task-id="13" resource-id="5" units="100"/>
+    <allocation task-id="13" resource-id="2" units="100"/>
+    <allocation task-id="14" resource-id="1" units="100"/>
+    <allocation task-id="14" resource-id="2" units="100"/>
+    <allocation task-id="14" resource-id="3" units="100"/>
+    <allocation task-id="14" resource-id="4" units="100"/>
+    <allocation task-id="14" resource-id="5" units="100"/>
+    <allocation task-id="15" resource-id="1" units="100"/>
+    <allocation task-id="15" resource-id="2" units="100"/>
+    <allocation task-id="15" resource-id="3" units="100"/>
+    <allocation task-id="15" resource-id="4" units="100"/>
+    <allocation task-id="15" resource-id="5" units="100"/>
+    
+    <!-- Compilateur avec Objets -->
+    <allocation task-id="17" resource-id="3" units="100"/>
+    <allocation task-id="18" resource-id="5" units="100"/>
+    <allocation task-id="18" resource-id="2" units="100"/>
+    <allocation task-id="19" resource-id="1" units="100"/>
+    <allocation task-id="19" resource-id="4" units="100"/>
+    <allocation task-id="20" resource-id="3" units="100"/>
+    <allocation task-id="20" resource-id="5" units="100"/>
+    <allocation task-id="20" resource-id="2" units="100"/>
+    <allocation task-id="20" resource-id="4" units="100"/>
+    <allocation task-id="21" resource-id="1" units="100"/>
+    <allocation task-id="21" resource-id="2" units="100"/>
+    <allocation task-id="21" resource-id="3" units="100"/>
+    <allocation task-id="21" resource-id="4" units="100"/>
+    <allocation task-id="21" resource-id="5" units="100"/>
+    
+    <!-- Extension TRIGO - Mo -->
+    <allocation task-id="22" resource-id="2" units="100"/>
   </allocations>
 </project>
