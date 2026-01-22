@@ -1,0 +1,49 @@
+#include "Math.decah"
+{
+    Math m = new Math();
+
+    float x0  = 0.0;
+    float x1  = 0.05;
+    float x2  = 0.10;
+    float x3  = 0.20;
+    float x4  = 0.30;
+    float x5  = 0.40;
+    float x6  = 0.50;
+    float x7  = 0.70;
+    float x8  = 0.90;
+    float x9  = 1.10;
+    float x10 = 1.30;
+    float x11 = 1.50;
+    float x12 = 1.70;
+    float x13 = 2.00;
+    float x14 = 2.30;
+    float x15 = 2.60;
+    float x16 = 3.00;
+    float x17 = 3.50;
+    float x18 = 4.00;
+    float x19 = 5.00;
+
+    println("=== Test de 20 valeurs de sinus (positives) ===");
+
+    print("x0  = "); print(x0);  print("  sin(x0)  = "); println(m.sin(x0));
+    print("x1  = "); print(x1);  print("  sin(x1)  = "); println(m.sin(x1));
+    print("x2  = "); print(x2);  print("  sin(x2)  = "); println(m.sin(x2));
+    print("x3  = "); print(x3);  print("  sin(x3)  = "); println(m.sin(x3));
+    print("x4  = "); print(x4);  print("  sin(x4)  = "); println(m.sin(x4));
+    print("x5  = "); print(x5);  print("  sin(x5)  = "); println(m.sin(x5));
+    print("x6  = "); print(x6);  print("  sin(x6)  = "); println(m.sin(x6));
+    print("x7  = "); print(x7);  print("  sin(x7)  = "); println(m.sin(x7));
+    print("x8  = "); print(x8);  print("  sin(x8)  = "); println(m.sin(x8));
+    print("x9  = "); print(x9);  print("  sin(x9)  = "); println(m.sin(x9));
+
+    print("x10 = "); print(x10); print("  sin(x10) = "); println(m.sin(x10));
+    print("x11 = "); print(x11); print("  sin(x11) = "); println(m.sin(x11));
+    print("x12 = "); print(x12); print("  sin(x12) = "); println(m.sin(x12));
+    print("x13 = "); print(x13); print("  sin(x13) = "); println(m.sin(x13));
+    print("x14 = "); print(x14); print("  sin(x14) = "); println(m.sin(x14));
+    print("x15 = "); print(x15); print("  sin(x15) = "); println(m.sin(x15));
+    print("x16 = "); print(x16); print("  sin(x16) = "); println(m.sin(x16));
+    print("x17 = "); print(x17); print("  sin(x17) = "); println(m.sin(x17));
+    print("x18 = "); print(x18); print("  sin(x18) = "); println(m.sin(x18));
+    print("x19 = "); print(x19); print("  sin(x19) = "); println(m.sin(x19));
+}
