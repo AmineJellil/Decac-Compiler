@@ -1,0 +1,72 @@
+#include "Math.decah"
+{
+    Math m = new Math();
+
+    float x0  = 2.0;
+    float x1  = 2.3;
+    float x2  = 2.6;
+    float x3  = 2.9;
+    float x4  = 3.2;
+    float x5  = 3.5;
+    float x6  = 3.8;
+    float x7  = 4.1;
+    float x8  = 4.4;
+    float x9  = 4.7;
+
+    float x10 = 5.0;
+    float x11 = 5.3;
+    float x12 = 5.6;
+    float x13 = 5.9;
+    float x14 = 6.2;
+    float x15 = 6.5;
+    float x16 = 6.8;
+    float x17 = 7.1;
+    float x18 = 7.4;
+    float x19 = 7.7;
+
+    float x20 = 8.0;
+    float x21 = 8.3;
+    float x22 = 8.6;
+    float x23 = 8.9;
+    float x24 = 9.2;
+    float x25 = 9.5;
+    float x26 = 9.8;
+    float x27 = 10.1;
+    float x28 = 10.4;
+    float x29 = 10.7;
+
+    println("=== Test de 30 valeurs de cosinus (positives, un peu grandes) ===");
+
+    print("x0  = "); print(x0);  print("  cos(x0)  = "); println(m.cos(x0));
+    print("x1  = "); print(x1);  print("  cos(x1)  = "); println(m.cos(x1));
+    print("x2  = "); print(x2);  print("  cos(x2)  = "); println(m.cos(x2));
+    print("x3  = "); print(x3);  print("  cos(x3)  = "); println(m.cos(x3));
+    print("x4  = "); print(x4);  print("  cos(x4)  = "); println(m.cos(x4));
+    print("x5  = "); print(x5);  print("  cos(x5)  = "); println(m.cos(x5));
+    print("x6  = "); print(x6);  print("  cos(x6)  = "); println(m.cos(x6));
+    print("x7  = "); print(x7);  print("  cos(x7)  = "); println(m.cos(x7));
+    print("x8  = "); print(x8);  print("  cos(x8)  = "); println(m.cos(x8));
+    print("x9  = "); print(x9);  print("  cos(x9)  = "); println(m.cos(x9));
+
+    print("x10 = "); print(x10); print("  cos(x10) = "); println(m.cos(x10));
+    print("x11 = "); print(x11); print("  cos(x11) = "); println(m.cos(x11));
+    print("x12 = "); print(x12); print("  cos(x12) = "); println(m.cos(x12));
+    print("x13 = "); print(x13); print("  cos(x13) = "); println(m.cos(x13));
+    print("x14 = "); print(x14); print("  cos(x14) = "); println(m.cos(x14));
+    print("x15 = "); print(x15); print("  cos(x15) = "); println(m.cos(x15));
+    print("x16 = "); print(x16); print("  cos(x16) = "); println(m.cos(x16));
+    print("x17 = "); print(x17); print("  cos(x17) = "); println(m.cos(x17));
+    print("x18 = "); print(x18); print("  cos(x18) = "); println(m.cos(x18));
+    print("x19 = "); print(x19); print("  cos(x19) = "); println(m.cos(x19));
+
+    print("x20 = "); print(x20); print("  cos(x20) = "); println(m.cos(x20));
+    print("x21 = "); print(x21); print("  cos(x21) = "); println(m.cos(x21));
+    print("x22 = "); print(x22); print("  cos(x22) = "); println(m.cos(x22));
+    print("x23 = "); print(x23); print("  cos(x23) = "); println(m.cos(x23));
+    print("x24 = "); print(x24); print("  cos(x24) = "); println(m.cos(x24));
+    print("x25 = "); print(x25); print("  cos(x25) = "); println(m.cos(x25));
+    print("x26 = "); print(x26); print("  cos(x26) = "); println(m.cos(x26));
+    print("x27 = "); print(x27); print("  cos(x27) = "); println(m.cos(x27));
+    print("x28 = "); print(x28); print("  cos(x28) = "); println(m.cos(x28));
+    print("x29 = "); print(x29); print("  cos(x29) = "); println(m.cos(x29));
+}
