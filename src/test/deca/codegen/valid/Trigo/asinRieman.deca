@@ -1,0 +1,21 @@
+// on verifie que arcsin est l'integrale de 1/racine(1-t^2) par Riemann
+
+#include "Math.decah"
+{
+    int n=2000;
+    float x; 
+    int k=0;
+    float S=0;
+    Math m=new Math();
+    float val_the;
+    print("Entrer x entre -1 et 1 exclus: ");
+    x = readFloat();
+    while(k<=n){
+        S=S+1/m.racine(1-(k*x/n)*(k*x/n));
+        k=k+1;
+    }
+    S=S*x/n;
+    val_the=m.asin(x);
+    print("L'ecart entre asin et l'intégrale de sa dérivée est : ");
+    println(m.abs((val_the-S)));
+}
