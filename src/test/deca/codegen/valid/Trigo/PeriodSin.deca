@@ -1,0 +1,37 @@
+// max | sin(x + 2*pi) - sin(x) | sur 1000 valeurs entre 0 et 100
+
+#include "Math.decah"
+{
+    Math m = new Math();
+
+    int n = 1000;
+    int k = 0;
+
+    float PI = 3.1415927;
+    float DEUX_PI = 2.0 * PI;
+
+    float x;
+    float s1;
+    float s2;
+    float ecart;
+    float ecart_max = 0.0;
+
+    while (k <= n) {
+        x = 100.0 * k / n;
+
+        s1 = m.sin(x);
+        s2 = m.sin(x + DEUX_PI);
+
+        ecart = s2 - s1;
+        if (ecart < 0.0) { ecart = -ecart; }
+
+        if (ecart > ecart_max) {
+            ecart_max = ecart;
+        }
+
+        k = k + 1;
+    }
+
+    print("Max |sin(x+2pi) - sin(x)| sur 1000 valeurs dans [0,100] = ");
+    println(ecart_max);
+}
