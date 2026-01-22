@@ -1,0 +1,22 @@
+// on veut s'assurer de la dérivée de arctan
+#include "Math.decah"
+{
+    float x;
+    float derivtheo;
+    Math m=new Math();
+    float taux;
+    float ecartmax=0;
+    float xmax=0;
+    print("Test derivee de arctan, l'ecart max est : ");
+    x=0;
+    while(x<1000){
+        taux=1000.0*(m.atan(x+1.0/1000.0)-m.atan(x));
+        derivtheo=1.0/(1.0+x*x);
+        if(m.abs(derivtheo-taux)>ecartmax){ecartmax=m.abs(derivtheo-taux);
+        xmax=x;}
+        x=x+1;
+    }
+    println(ecartmax);
+    print("atteint en : ");
+    println(xmax);
+}
