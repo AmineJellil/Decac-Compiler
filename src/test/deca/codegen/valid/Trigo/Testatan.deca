@@ -1,0 +1,87 @@
+// valeurs de arctan (20 valeurs positives)
+
+#include "Math.decah"
+{
+    Math m = new Math();
+    float x;
+
+    x = 0.0;
+    print("x = 0 : ");
+    println(m.atan(x));
+
+    x = 0.05;
+    print("x = 0.05 : ");
+    println(m.atan(x));
+
+    x = 0.1;
+    print("x = 0.1 : ");
+    println(m.atan(x));
+
+    x = 0.2;
+    print("x = 0.2 : ");
+    println(m.atan(x));
+
+    x = 0.3;
+    print("x = 0.3 : ");
+    println(m.atan(x));
+
+    x = 0.4;
+    print("x = 0.4 : ");
+    println(m.atan(x));
+
+    x = 0.5;
+    print("x = 0.5 : ");
+    println(m.atan(x));
+
+    x = 0.7;
+    print("x = 0.7 : ");
+    println(m.atan(x));
+
+    x = 1.0;
+    print("x = 1 : ");
+    println(m.atan(x));
+
+    x = 1.3;
+    print("x = 1.3 : ");
+    println(m.atan(x));
+
+    x = 2.0;
+    print("x = 2 : ");
+    println(m.atan(x));
+
+    x = 3.0;
+    print("x = 3 : ");
+    println(m.atan(x));
+
+    x = 4.0;
+    print("x = 4 : ");
+    println(m.atan(x));
+
+    x = 5.0;
+    print("x = 5 : ");
+    println(m.atan(x));
+
+    x = 7.0;
+    print("x = 7 : ");
+    println(m.atan(x));
+
+    x = 10.0;
+    print("x = 10 : ");
+    println(m.atan(x));
+
+    x = 20.0;
+    print("x = 20 : ");
+    println(m.atan(x));
+
+    x = 50.0;
+    print("x = 50 : ");
+    println(m.atan(x));
+
+    x = 100.0;
+    print("x = 100 : ");
+    println(m.atan(x));
+
+    x = 1000.0;
+    print("x = 1000 : ");
+    println(m.atan(x));
+}
