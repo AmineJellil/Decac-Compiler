@@ -1,0 +1,108 @@
+#include "Math.decah"
+{
+    Math m = new Math();
+    float x;
+
+    // 1) zero
+    x = 0.0;
+    print("ulp(0) = ");
+    println(m.ulp(x));              // attendu: 2^-149 (plus petit subnormal)
+
+    // 2) plus petit subnormal
+    x = m.puiss(2.0, -149);
+    print("x = 2^-149, ulp(x) = ");
+    println(m.ulp(x));              // attendu: 2^-149
+
+    // 3) autre subnormal
+    x = m.puiss(2.0, -148);
+    print("x = 2^-148, ulp(x) = ");
+    println(m.ulp(x));              // attendu: 2^-149
+
+    // 4) subnormal "plus grand"
+    x = m.puiss(2.0, -140);
+    print("x = 2^-140, ulp(x) = ");
+    println(m.ulp(x));              // attendu: 2^-149
+
+    // 5) juste en dessous du plus petit normal (reste subnormal)
+    x = m.puiss(2.0, -126) - m.puiss(2.0, -149);
+    print("x = 2^-126 - 2^-149, ulp(x) = ");
+    println(m.ulp(x));              // attendu: 2^-149
+
+    // 6) plus petit normal
+    x = m.puiss(2.0, -126);
+    print("x = 2^-126, ulp(x) = ");
+    println(m.ulp(x));              // attendu: 2^-149 (car pas = 2^(emin-23)=2^(-126-23))
+
+    // 7) normal : 2^-125
+    x = m.puiss(2.0, -125);
+    print("x = 2^-125, ulp(x) = ");
+    println(m.ulp(x));              // attendu: 2^(-125-23)=2^-148
+
+    // 8) normal : 2^-120
+    x = m.puiss(2.0, -120);
+    print("x = 2^-120, ulp(x) = ");
+    println(m.ulp(x));              // attendu: 2^(-120-23)=2^-143
+
+    // 9) 0.5 = 2^-1
+    x = 0.5;
+    print("ulp(0.5) = ");
+    println(m.ulp(x));              // attendu: 2^(-1-23)=2^-24
+
+    // 10) 1 = 2^0
+    x = 1.0;
+    print("ulp(1) = ");
+    println(m.ulp(x));              // attendu: 2^(0-23)=2^-23
+
+    // 11) 1.5 (meme exposant que 1)
+    x = 1.5;
+    print("ulp(1.5) = ");
+    println(m.ulp(x));              // attendu: 2^-23
+
+    // 12) 2 = 2^1
+    x = 2.0;
+    print("ulp(2) = ");
+    println(m.ulp(x));              // attendu: 2^(1-23)=2^-22
+
+    // 13) 3.0 (exposant 1)
+    x = 3.0;
+    print("ulp(3) = ");
+    println(m.ulp(x));              // attendu: 2^-22
+
+    // 14) 4 = 2^2
+    x = 4.0;
+    print("ulp(4) = ");
+    println(m.ulp(x));              // attendu: 2^(2-23)=2^-21
+
+    // 15) 8 = 2^3
+    x = 8.0;
+    print("ulp(8) = ");
+    println(m.ulp(x));              // attendu: 2^(3-23)=2^-20
+
+    // 16) 16 = 2^4
+    x = 16.0;
+    print("ulp(16) = ");
+    println(m.ulp(x));              // attendu: 2^(4-23)=2^-19
+
+    // 17) 1024 = 2^10
+    x = 1024.0;
+    print("ulp(1024) = ");
+    println(m.ulp(x));              // attendu: 2^(10-23)=2^-13
+
+    // 18) 1e6 (proche de 2^19.93, donc pas ~ 2^(19-23)=2^-4 ou 2^(20-23)=2^-3)
+    x = 1000000.0;
+    print("ulp(1e6) = ");
+    println(m.ulp(x));              // attendu: proche de 2^-4 (=0.0625) ou 2^-3 (=0.125) selon exposant
+
+    // 19) pi approx (exposant 1 car pi in [2,4))
+    x = 3.1415926;
+    print("ulp(pi) = ");
+    println(m.ulp(x));              // attendu: 2^(1-23)=2^-22
+
+    // 20) signe : ulp(-x) = ulp(x)
+    x = -10.0;
+    print("ulp(-10) = ");
+    println(m.ulp(x));              // attendu: meme que ulp(10) ; 10 in [8,16) => exposant 3 => 2^-20
+    x = 10.0;
+    print("ulp(10) = ");
+    println(m.ulp(x));              // attendu: 2^(3-23)=2^-20
+}
