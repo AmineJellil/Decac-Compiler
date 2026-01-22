@@ -1,0 +1,28 @@
+// On verifie que arctan est l'integrale de 1/(1+t^2) par somme de Riemann
+
+#include "Math.decah"
+{
+    int n = 10000;
+    float x;
+    int k = 0;
+    float S = 0.0;
+    Math m = new Math();
+    float val_the;
+    float t;
+
+    print("Entrer x : ");
+    x = readFloat();
+
+    while (k <= n) {
+        t = (k * x) / n;
+        S = S + 1.0 / (1.0 + t * t);
+        k = k + 1;
+    }
+
+    S = S * x / n;
+
+    val_the = m.atan(x);
+
+    print("L'ecart entre arctan et l'intégrale de sa dérivée est : ");
+    println(m.abs(val_the - S));
+}
