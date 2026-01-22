@@ -1,0 +1,26 @@
+// Test dérivée de cos : (cos(x+h)-cos(x))/h --> -sin(x)
+#include "Math.decah"
+{
+    Math m = new Math();
+    float x;
+    float h = 1.0/100.0;
+    float taux, derivtheo;
+    float ecartmax = 0;
+    float xmax = 0;
+    print("Test derivee de cos, l'ecart max est : ");
+    x = 0;
+    while (x < 500) {
+        taux = (m.cos(x + h) - m.cos(x)) / h;
+        derivtheo = -m.sin(x);
+
+        if (m.abs(derivtheo - taux) > ecartmax) {
+            ecartmax = m.abs(derivtheo - taux);
+            xmax = x;
+        }
+        x = x + 1;
+    }
+
+    println(ecartmax);
+    print("atteint en : ");
+    println(xmax);
+}
