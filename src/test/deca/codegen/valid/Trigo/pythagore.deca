@@ -1,0 +1,43 @@
+#include "Math.decah"
+{
+    Math m = new Math();
+
+    float k;
+    float x;
+    float s;
+    float c;
+    float id;
+    float ecart;
+    float ecart_max;
+    float argmax=0.0;
+
+    println("=== Max de |(sin^2+cos^2) - 1| sur 1000 valeurs entre 0 et 500 ===");
+
+    ecart_max = 0.0;
+    k = 0;
+    while (k <= 500) {
+        x = k;
+        s = m.sin(x);
+        c = m.cos(x);
+        id = s * s + c * c;
+
+        ecart = id - 1.0;
+        if (ecart < 0.0) {
+            ecart = -ecart;
+        }
+
+        if (ecart > ecart_max) {
+            ecart_max = ecart;
+            argmax=k;
+        }
+
+        k = k + 0.5;
+    }
+
+    print("Ecart max = ");
+    println(ecart_max);
+
+    print(" en x = ");
+    println(argmax);
+
+}
