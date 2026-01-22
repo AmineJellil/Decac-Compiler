@@ -1,0 +1,37 @@
+// max | cos(x + 2*pi) - cos(x) | sur 1000 valeurs entre 0 et 100
+
+#include "Math.decah"
+{
+    Math m = new Math();
+
+    int n = 1000;
+    int k = 0;
+
+    float PI = 3.1415927;
+    float DEUX_PI = 2.0 * PI;
+
+    float x;
+    float c1;
+    float c2;
+    float ecart;
+    float ecart_max = 0.0;
+
+    while (k <= n) {
+        x = 100.0 * k / n;
+
+        c1 = m.cos(x);
+        c2 = m.cos(x + DEUX_PI);
+
+        ecart = c2 - c1;
+        if (ecart < 0.0) { ecart = -ecart; }
+
+        if (ecart > ecart_max) {
+            ecart_max = ecart;
+        }
+
+        k = k + 1;
+    }
+
+    print("Max |cos(x+2pi) - cos(x)| sur 1000 valeurs dans [0,100] = ");
+    println(ecart_max);
+}
