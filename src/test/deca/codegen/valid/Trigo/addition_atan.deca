@@ -1,0 +1,42 @@
+// TEST : Identite d'addition pour arctan
+// arctan(a) + arctan(b) ≈ arctan( (a+b)/(1-ab) )
+// 1000 couples (a,b) dans [0,0.95] et affichage de l'ecart maximal.
+
+#include "Math.decah"
+{
+    Math m = new Math();
+
+    int n = 1000;
+    int k = 0;
+
+    float a;
+    float b;
+    float gauche;
+    float droite;
+    float t;
+    float ecart;
+    float ecart_max = 0.0;
+
+    while (k < n) {
+        a = 0.95 * k /n;
+        b = 0.95 * ((37 * k) % n) / n;
+
+        // ici a*b <= 0.9025 donc 1 - a*b >= 0.0975 > 0 : pas de probleme de division
+        t = (a + b) / (1.0 - a * b);
+
+        gauche = m.atan(a) + m.atan(b);
+        droite = m.atan(t);
+
+        ecart = gauche - droite;
+        if (ecart < 0.0) { ecart = -ecart; }
+
+        if (ecart > ecart_max) {
+            ecart_max = ecart;
+        }
+
+        k = k + 1;
+    }
+
+    print("Ecart max sur 1000 couples (a,b) dans [0,0.95] : ");
+    println(ecart_max);
+}
