@@ -1,0 +1,27 @@
+// On verifie que sin(x) est l'integrale de cos(t) dt sur [0,x] par somme de Riemann
+
+#include "Math.decah"
+{
+    int n = 3000;
+    float x;
+    int k = 0;
+    float S = 0.0;
+    Math m = new Math();
+    float val_the;
+    float t;
+
+    print("Entrer x : ");
+    x = readFloat();
+
+    while (k <= n) {
+        t = (k * x) / n;
+        S = S + m.cos(t);
+        k = k + 1;
+    }
+
+    S = S * x / n;     // approx de ∫_0^x cos(t) dt
+    val_the = m.sin(x);
+
+    print("L'ecart entre sin(x) et l'intégrale de cos sur [0,x] est : ");
+    println(m.abs(val_the - S));
+}
